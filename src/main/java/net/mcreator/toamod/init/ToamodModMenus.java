@@ -68,7 +68,6 @@ public class ToamodModMenus {
 	public static final RegistryObject<MenuType<MilestonesMenuMenu>> MILESTONES_MENU = REGISTRY.register("milestones_menu", () -> IForgeMenuType.create(MilestonesMenuMenu::new));
 	public static final RegistryObject<MenuType<PlayerStatsMenuMenu>> PLAYER_STATS_MENU = REGISTRY.register("player_stats_menu", () -> IForgeMenuType.create(PlayerStatsMenuMenu::new));
 	public static final RegistryObject<MenuType<IllfangRngDropsMenuMenu>> ILLFANG_RNG_DROPS_MENU = REGISTRY.register("illfang_rng_drops_menu", () -> IForgeMenuType.create(IllfangRngDropsMenuMenu::new));
-	public static final RegistryObject<MenuType<ForgerGuiMenu>> FORGER_GUI = REGISTRY.register("forger_gui", () -> IForgeMenuType.create(ForgerGuiMenu::new));
 	public static final RegistryObject<MenuType<ForgerReforgeMenu>> FORGER_REFORGE = REGISTRY.register("forger_reforge", () -> IForgeMenuType.create(ForgerReforgeMenu::new));
 	public static final RegistryObject<MenuType<ForgerRunesMenu>> FORGER_RUNES = REGISTRY.register("forger_runes", () -> IForgeMenuType.create(ForgerRunesMenu::new));
 	public static final RegistryObject<MenuType<ForgerStarsMenu>> FORGER_STARS = REGISTRY.register("forger_stars", () -> IForgeMenuType.create(ForgerStarsMenu::new));
@@ -83,4 +82,5 @@ public class ToamodModMenus {
 	public static final RegistryObject<MenuType<ReaperMilestoneRewardGUIMenu>> REAPER_MILESTONE_REWARD_GUI = REGISTRY.register("reaper_milestone_reward_gui", () -> IForgeMenuType.create(ReaperMilestoneRewardGUIMenu::new));
 	public static final RegistryObject<MenuType<DwarfMilestoneRewardGUIMenu>> DWARF_MILESTONE_REWARD_GUI = REGISTRY.register("dwarf_milestone_reward_gui", () -> IForgeMenuType.create(DwarfMilestoneRewardGUIMenu::new));
 	public static final RegistryObject<MenuType<RngMeterMenu>> RNG_METER = REGISTRY.register("rng_meter", () -> IForgeMenuType.create(RngMeterMenu::new));
+	public static final RegistryObject<MenuType<ForgerGuiMenu>> FORGER_GUI = REGISTRY.register("forger_gui", () -> IForgeMenuType.create(ForgerGuiMenu::new));
 }

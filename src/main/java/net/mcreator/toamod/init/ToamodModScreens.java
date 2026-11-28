@@ -70,7 +70,6 @@ public class ToamodModScreens {
 			MenuScreens.register(ToamodModMenus.MILESTONES_MENU.get(), MilestonesMenuScreen::new);
 			MenuScreens.register(ToamodModMenus.PLAYER_STATS_MENU.get(), PlayerStatsMenuScreen::new);
 			MenuScreens.register(ToamodModMenus.ILLFANG_RNG_DROPS_MENU.get(), IllfangRngDropsMenuScreen::new);
-			MenuScreens.register(ToamodModMenus.FORGER_GUI.get(), ForgerGuiScreen::new);
 			MenuScreens.register(ToamodModMenus.FORGER_REFORGE.get(), ForgerReforgeScreen::new);
 			MenuScreens.register(ToamodModMenus.FORGER_RUNES.get(), ForgerRunesScreen::new);
 			MenuScreens.register(ToamodModMenus.FORGER_STARS.get(), ForgerStarsScreen::new);
@@ -85,6 +84,7 @@ public class ToamodModScreens {
 			MenuScreens.register(ToamodModMenus.REAPER_MILESTONE_REWARD_GUI.get(), ReaperMilestoneRewardGUIScreen::new);
 			MenuScreens.register(ToamodModMenus.DWARF_MILESTONE_REWARD_GUI.get(), DwarfMilestoneRewardGUIScreen::new);
 			MenuScreens.register(ToamodModMenus.RNG_METER.get(), RngMeterScreen::new);
+			MenuScreens.register(ToamodModMenus.FORGER_GUI.get(), ForgerGuiScreen::new);
 		});
 	}
 }

@@ -71,7 +71,7 @@ public class ForgerReforgeMenu extends ToaAbstractContainerRemovable implements 
 
 		System.out.println("After Init-Internal");
 		printInternalItems();
-		slotChanged(1, 0, 0)
+		//slotChanged(1, 0, 0);
 		
 	}
 
