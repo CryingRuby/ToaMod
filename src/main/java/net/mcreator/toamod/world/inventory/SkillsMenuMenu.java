@@ -87,9 +87,27 @@ public class SkillsMenuMenu extends ToaAbstractContainerRemovable implements Sup
 					});
 			}
 		}
-		for (int i = 0; i < slotCount-1; i++) {
+		for (int i = 0; i < 2; i++) {
 			final int slotid = i;
-			this.customSlots.put(slotid, this.addSlot(new SlotItemHandler(internal, slotid, 25 + 36 * i, 20) {
+			this.customSlots.put(slotid, this.addSlot(new SlotItemHandler(internal, slotid, 44 + 18 * i, 12) {
+				private final int slot = slotid;
+
+				@Override
+				public boolean mayPlace(ItemStack stack) {
+					return false;
+				}
+
+				@Override
+				public void onTake(Player entity, ItemStack stack) {
+					super.onTake(entity, stack);
+					slotChanged(slot, 1, 0);
+				}
+			}));
+		}
+		
+		for (int i = 0; i < 2; i++) {
+			final int slotid = i + 2;
+			this.customSlots.put(slotid, this.addSlot(new SlotItemHandler(internal, slotid, 98 + 18 * i, 12) {
 				private final int slot = slotid;
 
 				@Override
@@ -105,7 +123,7 @@ public class SkillsMenuMenu extends ToaAbstractContainerRemovable implements Sup
 			}));
 		}
 
-		this.customSlots.put(4, this.addSlot(new SlotItemHandler(internal, 4, 79, 52) {
+		this.customSlots.put(4, this.addSlot(new SlotItemHandler(internal, 4, 80, 48) {
 			private final int slot = 4;
 
 			@Override
@@ -119,8 +137,7 @@ public class SkillsMenuMenu extends ToaAbstractContainerRemovable implements Sup
 				slotChanged(slot, 1, 0);
 			}
 		}));
-		
-		
+
 		for (int si = 0; si < 3; ++si)
 			for (int sj = 0; sj < 9; ++sj)
 				this.addSlot(new Slot(inv, sj + (si + 1) * 9, 0 + 8 + sj * 18, 0 + 84 + si * 18));
@@ -221,30 +238,38 @@ public class SkillsMenuMenu extends ToaAbstractContainerRemovable implements Sup
 	private void slotChanged(int slotid, int ctype, int meta) {
 		if (world.isClientSide())
 			return;
+		clearIllegalVItems(entity);
+
 		BlockPos _bpos = BlockPos.containing(x, y, z);
 		MenuProvider menu = null;
-
 		switch (slotid) {
 			case 0 :
-				menu = createMenuToOpen("SkillRewardGUI", _bpos, SkillRewardGUIMenu.class, ToaSkillHandler.SkillType.COMBAT);
+				menu = createMenuToOpen("CombatSkillRewardGUI", _bpos, CombatSkillRewardGUIMenu.class);
 				break;
 			case 1 :
-				menu = createMenuToOpen("SkillRewardGUI", _bpos, SkillRewardGUIMenu.class, ToaSkillHandler.SkillType.MINING);
-
+				menu = createMenuToOpen("MiningSkillRewardGUI", _bpos, MiningSkillRewardGUIMenu.class);
 				break;
 			case 2 :
-				menu = createMenuToOpen("SkillRewardGUI", _bpos, SkillRewardGUIMenu.class, ToaSkillHandler.SkillType.MAGIC);
+				menu = createMenuToOpen("MagicSkillRewardGUI", _bpos, MagicSkillRewardGUIMenu.class);
 				break;
 			case 3 :
 				//TO-DO remove // when cooking skill release
-				//menu = createMenuToOpen("SkillRewardGUI", _bpos, SkillRewardGUIMenu.class, ToaSkillHandler.SkillType.COOKING);
+				//menu = createMenuToOpen("CookingSkillRewardGUI", _bpos, CookingSkillRewardGUIMenu.class);
 				break;
 			case 4 :
 				menu = createMenuToOpen("PlayerProfile", _bpos, PlayerProfileMenu.class);
+				System.out.println("Go Back to PlayerProfile, menu==null? " + (menu == null));
+				break;
 			default :
 				return;
 		}
-		NetworkHooks.openScreen((ServerPlayer) entity, menu, _bpos);
+		if (menu != null) {
+			System.out.println("Open Screen");
+			NetworkHooks.openScreen((ServerPlayer) entity, menu, _bpos);
+		}
+
+		//temp for now since cooking skill isn't there yet
+		refreshVisualItems();
 	}
 
 	private void refreshVisualItems() {
@@ -255,14 +280,14 @@ public class SkillsMenuMenu extends ToaAbstractContainerRemovable implements Sup
 			//Combat
 			{
 				setItem = new ItemStack(Items.DIAMOND_SWORD);
-				setVSkillItemTxt(setItem, lore, ToaSkillHandler.SkillType.COMBAT, (int) plyVars.skillAttackLvl, plyVars.skillAttackXp);
+				setVSkillItemTxt(setItem, lore, ToaSkillHandler.SkillType.COMBAT, (int) plyVars.skillCombatLvl, plyVars.skillCombatXp);
 				finalizeVItem(setItem, 0, lore);
 			}
 			//Mining
 			{
 				setItem = new ItemStack(Items.DIAMOND_PICKAXE);
 				lore = new ListTag();
-				setVSkillItemTxt(setItem, lore, ToaSkillHandler.SkillType.MINING, (int) plyVars.skillDefenseLvl, plyVars.skillDefenseXp);
+				setVSkillItemTxt(setItem, lore, ToaSkillHandler.SkillType.MINING, (int) plyVars.skillMiningLvl, plyVars.skillMiningXp);
 				finalizeVItem(setItem, 1, lore);
 			}
 			//Magic
@@ -300,13 +325,22 @@ public class SkillsMenuMenu extends ToaAbstractContainerRemovable implements Sup
 	private void setVSkillItemTxt(ItemStack setItem, ListTag lore, ToaSkillHandler.SkillType skillType, int skillLvl, double skillXp) {
 		double progress = skillXp / (double) ToaSkillHandler.XpForLevelUp[skillLvl];
 		setItem.setHoverName(Component.literal("§9" + skillType.Name + " " + ToaFormats.RomanNumbers[skillLvl]));
-		lore.add(StringTag.valueOf(StringTag.quoteAndEscape("§8Current level: " + skillLvl)));
 		lore.add(StringTag.valueOf(StringTag.quoteAndEscape("")));
 		lore.add(StringTag.valueOf(StringTag.quoteAndEscape(skillType.Description)));
 		lore.add(StringTag.valueOf(StringTag.quoteAndEscape("")));
-		lore.add(StringTag.valueOf(StringTag.quoteAndEscape("§7Progress to Level "+ ToaFormats.RomanNumbers[skillLvl] +": §e" + ToaFormats.doubleToString(progress * 100) + "%")));
+		lore.add(StringTag.valueOf(StringTag.quoteAndEscape("§7Progress to Level " + ToaFormats.RomanNumbers[skillLvl+1] + ": §e" + ToaFormats.doubleToString(progress * 100) + "%")));
 		lore.add(StringTag.valueOf(
 				StringTag.quoteAndEscape(ToaFormats.getPercentageLine(Math.min(progress, 1), 16) + " §e" + ToaFormats.formatWholeNumber((int) Math.floor(skillXp)) + "§6/§e" + ToaFormats.formatWholeNumber(ToaSkillHandler.XpForLevelUp[skillLvl]))));
+	}
+
+	@Override
+	public void removed(Player playerIn) {
+		if (world.isClientSide())
+			return;
+		super.removed(playerIn);
+		for (int i = 0; i < slotCount; i++) {
+			((Slot) customSlots.get(i)).set(ItemStack.EMPTY);
+		}
 	}
 
 	public Map<Integer, Slot> get() {

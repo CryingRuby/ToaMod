@@ -19,6 +19,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.server.level.ServerPlayer;
@@ -79,10 +80,6 @@ public class ToamodModVariables {
 			clone.magicdust = original.magicdust;
 			clone.bossesDefeated = original.bossesDefeated;
 			clone.gamemaster = original.gamemaster;
-			clone.skillAttackLvl = original.skillAttackLvl;
-			clone.skillAttackXp = original.skillAttackXp;
-			clone.skillDefenseLvl = original.skillDefenseLvl;
-			clone.skillDefenseXp = original.skillDefenseXp;
 			clone.skillMagicLvl = original.skillMagicLvl;
 			clone.skillMagicXp = original.skillMagicXp;
 			clone.skillCookingLvl = original.skillCookingLvl;
@@ -124,14 +121,19 @@ public class ToamodModVariables {
 			clone.magicFind = original.magicFind;
 			clone.miningFortune = original.miningFortune;
 			clone.bonusCookingXp = original.bonusCookingXp;
-			clone.IllfangRNGXp = original.IllfangRNGXp;
-			clone.IllfangRNGSelected = original.IllfangRNGSelected;
-			clone.Vitality = original.Vitality;
+			clone.illfangRNGXp = original.illfangRNGXp;
+			clone.illfangRNGSelectedItem = original.illfangRNGSelectedItem;
+			clone.vitality = original.vitality;
 			clone.empheiasSoulFound = original.empheiasSoulFound;
 			clone.merchSlotsUnlocked = original.merchSlotsUnlocked;
 			clone.merchMythicRScrolls = original.merchMythicRScrolls;
 			clone.lifeSteal = original.lifeSteal;
 			clone.fraction = original.fraction;
+			clone.skillCombatLvl = original.skillCombatLvl;
+			clone.skillCombatXp = original.skillCombatXp;
+			clone.skillMiningLvl = original.skillMiningLvl;
+			clone.skillMiningXp = original.skillMiningXp;
+			clone.artefactsInv = original.artefactsInv;
 			if (!event.isWasDeath()) {
 			}
 		}
@@ -314,13 +316,9 @@ public class ToamodModVariables {
 		public double magicdust = 15.0;
 		public double bossesDefeated = 0.0;
 		public boolean gamemaster = false;
-		public double skillAttackLvl = 0.0;
-		public double skillAttackXp = 0.0;
-		public double skillDefenseLvl = 0.0;
-		public double skillDefenseXp = 0.0;
 		public double skillMagicLvl = 0.0;
 		public double skillMagicXp = 0.0;
-		public double skillCookingLvl = 0;
+		public double skillCookingLvl = 0.0;
 		public double skillCookingXp = 0;
 		public double shieldAmountMax = 0;
 		public boolean outOfCombat = true;
@@ -359,14 +357,19 @@ public class ToamodModVariables {
 		public double magicFind = 0.0;
 		public double miningFortune = 0.0;
 		public double bonusCookingXp = 0.0;
-		public double IllfangRNGXp = 0;
-		public String IllfangRNGSelected = "\"\"";
-		public double Vitality = 0.0;
+		public double illfangRNGXp = 0;
+		public ItemStack illfangRNGSelectedItem = ItemStack.EMPTY;
+		public double vitality = 0.0;
 		public double empheiasSoulFound = 0.0;
 		public double merchSlotsUnlocked = 6.0;
 		public double merchMythicRScrolls = 0.0;
 		public double lifeSteal = 0;
 		public String fraction = "\"\"";
+		public double skillCombatLvl = 0.0;
+		public double skillCombatXp = 0;
+		public double skillMiningLvl = 0.0;
+		public double skillMiningXp = 0;
+		public ItemStack artefactsInv = ItemStack.EMPTY;
 
 		public void syncPlayerVariables(Entity entity) {
 			if (entity instanceof ServerPlayer serverPlayer)
@@ -382,10 +385,6 @@ public class ToamodModVariables {
 			nbt.putDouble("magicdust", magicdust);
 			nbt.putDouble("bossesDefeated", bossesDefeated);
 			nbt.putBoolean("gamemaster", gamemaster);
-			nbt.putDouble("skillAttackLvl", skillAttackLvl);
-			nbt.putDouble("skillAttackXp", skillAttackXp);
-			nbt.putDouble("skillDefenseLvl", skillDefenseLvl);
-			nbt.putDouble("skillDefenseXp", skillDefenseXp);
 			nbt.putDouble("skillMagicLvl", skillMagicLvl);
 			nbt.putDouble("skillMagicXp", skillMagicXp);
 			nbt.putDouble("skillCookingLvl", skillCookingLvl);
@@ -427,14 +426,19 @@ public class ToamodModVariables {
 			nbt.putDouble("magicFind", magicFind);
 			nbt.putDouble("miningFortune", miningFortune);
 			nbt.putDouble("bonusCookingXp", bonusCookingXp);
-			nbt.putDouble("IllfangRNGXp", IllfangRNGXp);
-			nbt.putString("IllfangRNGSelected", IllfangRNGSelected);
-			nbt.putDouble("Vitality", Vitality);
+			nbt.putDouble("illfangRNGXp", illfangRNGXp);
+			nbt.put("illfangRNGSelectedItem", illfangRNGSelectedItem.save(new CompoundTag()));
+			nbt.putDouble("vitality", vitality);
 			nbt.putDouble("empheiasSoulFound", empheiasSoulFound);
 			nbt.putDouble("merchSlotsUnlocked", merchSlotsUnlocked);
 			nbt.putDouble("merchMythicRScrolls", merchMythicRScrolls);
 			nbt.putDouble("lifeSteal", lifeSteal);
 			nbt.putString("fraction", fraction);
+			nbt.putDouble("skillCombatLvl", skillCombatLvl);
+			nbt.putDouble("skillCombatXp", skillCombatXp);
+			nbt.putDouble("skillMiningLvl", skillMiningLvl);
+			nbt.putDouble("skillMiningXp", skillMiningXp);
+			nbt.put("artefactsInv", artefactsInv.save(new CompoundTag()));
 			return nbt;
 		}
 
@@ -447,10 +451,6 @@ public class ToamodModVariables {
 			magicdust = nbt.getDouble("magicdust");
 			bossesDefeated = nbt.getDouble("bossesDefeated");
 			gamemaster = nbt.getBoolean("gamemaster");
-			skillAttackLvl = nbt.getDouble("skillAttackLvl");
-			skillAttackXp = nbt.getDouble("skillAttackXp");
-			skillDefenseLvl = nbt.getDouble("skillDefenseLvl");
-			skillDefenseXp = nbt.getDouble("skillDefenseXp");
 			skillMagicLvl = nbt.getDouble("skillMagicLvl");
 			skillMagicXp = nbt.getDouble("skillMagicXp");
 			skillCookingLvl = nbt.getDouble("skillCookingLvl");
@@ -492,14 +492,19 @@ public class ToamodModVariables {
 			magicFind = nbt.getDouble("magicFind");
 			miningFortune = nbt.getDouble("miningFortune");
 			bonusCookingXp = nbt.getDouble("bonusCookingXp");
-			IllfangRNGXp = nbt.getDouble("IllfangRNGXp");
-			IllfangRNGSelected = nbt.getString("IllfangRNGSelected");
-			Vitality = nbt.getDouble("Vitality");
+			illfangRNGXp = nbt.getDouble("illfangRNGXp");
+			illfangRNGSelectedItem = ItemStack.of(nbt.getCompound("illfangRNGSelectedItem"));
+			vitality = nbt.getDouble("vitality");
 			empheiasSoulFound = nbt.getDouble("empheiasSoulFound");
 			merchSlotsUnlocked = nbt.getDouble("merchSlotsUnlocked");
 			merchMythicRScrolls = nbt.getDouble("merchMythicRScrolls");
 			lifeSteal = nbt.getDouble("lifeSteal");
 			fraction = nbt.getString("fraction");
+			skillCombatLvl = nbt.getDouble("skillCombatLvl");
+			skillCombatXp = nbt.getDouble("skillCombatXp");
+			skillMiningLvl = nbt.getDouble("skillMiningLvl");
+			skillMiningXp = nbt.getDouble("skillMiningXp");
+			artefactsInv = ItemStack.of(nbt.getCompound("artefactsInv"));
 		}
 	}
 
@@ -531,10 +536,6 @@ public class ToamodModVariables {
 					variables.magicdust = message.data.magicdust;
 					variables.bossesDefeated = message.data.bossesDefeated;
 					variables.gamemaster = message.data.gamemaster;
-					variables.skillAttackLvl = message.data.skillAttackLvl;
-					variables.skillAttackXp = message.data.skillAttackXp;
-					variables.skillDefenseLvl = message.data.skillDefenseLvl;
-					variables.skillDefenseXp = message.data.skillDefenseXp;
 					variables.skillMagicLvl = message.data.skillMagicLvl;
 					variables.skillMagicXp = message.data.skillMagicXp;
 					variables.skillCookingLvl = message.data.skillCookingLvl;
@@ -576,14 +577,19 @@ public class ToamodModVariables {
 					variables.magicFind = message.data.magicFind;
 					variables.miningFortune = message.data.miningFortune;
 					variables.bonusCookingXp = message.data.bonusCookingXp;
-					variables.IllfangRNGXp = message.data.IllfangRNGXp;
-					variables.IllfangRNGSelected = message.data.IllfangRNGSelected;
-					variables.Vitality = message.data.Vitality;
+					variables.illfangRNGXp = message.data.illfangRNGXp;
+					variables.illfangRNGSelectedItem = message.data.illfangRNGSelectedItem;
+					variables.vitality = message.data.vitality;
 					variables.empheiasSoulFound = message.data.empheiasSoulFound;
 					variables.merchSlotsUnlocked = message.data.merchSlotsUnlocked;
 					variables.merchMythicRScrolls = message.data.merchMythicRScrolls;
 					variables.lifeSteal = message.data.lifeSteal;
 					variables.fraction = message.data.fraction;
+					variables.skillCombatLvl = message.data.skillCombatLvl;
+					variables.skillCombatXp = message.data.skillCombatXp;
+					variables.skillMiningLvl = message.data.skillMiningLvl;
+					variables.skillMiningXp = message.data.skillMiningXp;
+					variables.artefactsInv = message.data.artefactsInv;
 				}
 			});
 			context.setPacketHandled(true);

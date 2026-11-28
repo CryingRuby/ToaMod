@@ -15,7 +15,7 @@ public class CmdSetIllRngXpProcedure {
 		{
 			double _setval = DoubleArgumentType.getDouble(arguments, "value");
 			entity.getCapability(ToamodModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-				capability.IllfangRNGXp = _setval;
+				capability.illfangRNGXp = _setval;
 				capability.syncPlayerVariables(entity);
 			});
 		}

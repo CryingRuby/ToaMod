@@ -123,7 +123,7 @@
       "name": "IronOre",
       "type": "block",
       "compiles": true,
-      "locked_code": false,
+      "locked_code": true,
       "registry_name": "iron_ore",
       "metadata": {
         "files": [
@@ -4324,26 +4324,12 @@
       "name": "MilestonesMenu",
       "type": "gui",
       "compiles": true,
-      "locked_code": false,
+      "locked_code": true,
       "registry_name": "milestones_menu",
       "metadata": {
         "files": [
           "src/main/java/net/mcreator/toamod/world/inventory/MilestonesMenuMenu.java",
           "src/main/java/net/mcreator/toamod/client/gui/MilestonesMenuScreen.java"
-        ]
-      },
-      "path": "~/guis/PlayerProfile"
-    },
-    {
-      "name": "CollectionMenu",
-      "type": "gui",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "collection_menu",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/toamod/client/gui/CollectionMenuScreen.java",
-          "src/main/java/net/mcreator/toamod/world/inventory/CollectionMenuMenu.java"
         ]
       },
       "path": "~/guis/PlayerProfile"
@@ -4730,45 +4716,6 @@
       "path": "~/procedures/PlayerProfile"
     },
     {
-      "name": "OnBossCollectionMenuTick",
-      "type": "procedure",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "on_boss_collection_menu_tick",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/toamod/procedures/OnBossCollectionMenuTickProcedure.java"
-        ],
-        "dependencies": [
-          {
-            "name": "entity",
-            "type": "entity"
-          }
-        ]
-      },
-      "path": "~/procedures/PlayerProfile/BossCollectionMenu"
-    },
-    {
-      "name": "GetIllfangRNGXp",
-      "type": "procedure",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "get_illfang_rng_xp",
-      "metadata": {
-        "return_type": "number",
-        "files": [
-          "src/main/java/net/mcreator/toamod/procedures/GetIllfangRNGXpProcedure.java"
-        ],
-        "dependencies": [
-          {
-            "name": "entity",
-            "type": "entity"
-          }
-        ]
-      },
-      "path": "~/procedures/Other/RngMeter"
-    },
-    {
       "name": "CmdSetBossDef",
       "type": "procedure",
       "compiles": true,
@@ -4808,51 +4755,15 @@
       "name": "IllfangRngDropsMenu",
       "type": "gui",
       "compiles": true,
-      "locked_code": false,
+      "locked_code": true,
       "registry_name": "illfang_rng_drops_menu",
       "metadata": {
         "files": [
           "src/main/java/net/mcreator/toamod/client/gui/IllfangRngDropsMenuScreen.java",
-          "src/main/java/net/mcreator/toamod/world/inventory/IllfangRngDropsMenuMenu.java",
-          "src/main/java/net/mcreator/toamod/network/IllfangRngDropsMenuSlotMessage.java"
+          "src/main/java/net/mcreator/toamod/world/inventory/IllfangRngDropsMenuMenu.java"
         ]
       },
-      "path": "~/guis/PlayerProfile"
-    },
-    {
-      "name": "OnIllfangRngDropsButtonClicked",
-      "type": "procedure",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "on_illfang_rng_drops_button_clicked",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/toamod/procedures/OnIllfangRngDropsButtonClickedProcedure.java"
-        ],
-        "dependencies": [
-          {
-            "name": "entity",
-            "type": "entity"
-          },
-          {
-            "name": "x",
-            "type": "number"
-          },
-          {
-            "name": "y",
-            "type": "number"
-          },
-          {
-            "name": "z",
-            "type": "number"
-          },
-          {
-            "name": "world",
-            "type": "world"
-          }
-        ]
-      },
-      "path": "~/procedures/PlayerProfile/BossCollectionMenu"
+      "path": "~/guis/PlayerProfile/RngDrops"
     },
     {
       "name": "RedGoblinScale",
@@ -4881,77 +4792,6 @@
         ]
       },
       "path": "~/items/Special"
-    },
-    {
-      "name": "OnIllfangsRngDropsMenuTick",
-      "type": "procedure",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "on_illfangs_rng_drops_menu_tick",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/toamod/procedures/OnIllfangsRngDropsMenuTickProcedure.java"
-        ],
-        "dependencies": []
-      },
-      "path": "~/procedures/PlayerProfile/BossCollectionMenu/Illfang"
-    },
-    {
-      "name": "OnGoblinEggSpicesIllfangDropSelected",
-      "type": "procedure",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "on_goblin_egg_spices_illfang_drop_selected",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/toamod/procedures/OnGoblinEggSpicesIllfangDropSelectedProcedure.java"
-        ],
-        "dependencies": [
-          {
-            "name": "entity",
-            "type": "entity"
-          }
-        ]
-      },
-      "path": "~/procedures/PlayerProfile/BossCollectionMenu/Illfang"
-    },
-    {
-      "name": "OnIllfangsCutlassIllfangDropSelected",
-      "type": "procedure",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "on_illfangs_cutlass_illfang_drop_selected",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/toamod/procedures/OnIllfangsCutlassIllfangDropSelectedProcedure.java"
-        ],
-        "dependencies": [
-          {
-            "name": "entity",
-            "type": "entity"
-          }
-        ]
-      },
-      "path": "~/procedures/PlayerProfile/BossCollectionMenu/Illfang"
-    },
-    {
-      "name": "OnRareRuneIllfangDropSelected",
-      "type": "procedure",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "on_rare_rune_illfang_drop_selected",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/toamod/procedures/OnRareRuneIllfangDropSelectedProcedure.java"
-        ],
-        "dependencies": [
-          {
-            "name": "entity",
-            "type": "entity"
-          }
-        ]
-      },
-      "path": "~/procedures/PlayerProfile/BossCollectionMenu/Illfang"
     },
     {
       "name": "SetIllRngXp",
@@ -5030,101 +4870,6 @@
         ]
       },
       "path": "~/items/Special"
-    },
-    {
-      "name": "OnRedGoblinScaleIllfangDropSelected",
-      "type": "procedure",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "on_red_goblin_scale_illfang_drop_selected",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/toamod/procedures/OnRedGoblinScaleIllfangDropSelectedProcedure.java"
-        ],
-        "dependencies": [
-          {
-            "name": "entity",
-            "type": "entity"
-          }
-        ]
-      },
-      "path": "~/procedures/PlayerProfile/BossCollectionMenu/Illfang"
-    },
-    {
-      "name": "OnUncommanRuneIllfangDropSelected",
-      "type": "procedure",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "on_uncomman_rune_illfang_drop_selected",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/toamod/procedures/OnUncommanRuneIllfangDropSelectedProcedure.java"
-        ],
-        "dependencies": [
-          {
-            "name": "entity",
-            "type": "entity"
-          }
-        ]
-      },
-      "path": "~/procedures/PlayerProfile/BossCollectionMenu/Illfang"
-    },
-    {
-      "name": "OnBossKeyTier1IllfangDropSelected",
-      "type": "procedure",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "on_boss_key_tier_1_illfang_drop_selected",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/toamod/procedures/OnBossKeyTier1IllfangDropSelectedProcedure.java"
-        ],
-        "dependencies": [
-          {
-            "name": "entity",
-            "type": "entity"
-          }
-        ]
-      },
-      "path": "~/procedures/PlayerProfile/BossCollectionMenu/Illfang"
-    },
-    {
-      "name": "OnBossKeyTier2IllfangDropSelected",
-      "type": "procedure",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "on_boss_key_tier_2_illfang_drop_selected",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/toamod/procedures/OnBossKeyTier2IllfangDropSelectedProcedure.java"
-        ],
-        "dependencies": [
-          {
-            "name": "entity",
-            "type": "entity"
-          }
-        ]
-      },
-      "path": "~/procedures/PlayerProfile/BossCollectionMenu/Illfang"
-    },
-    {
-      "name": "OnBossKeyTier3IllfangDrop",
-      "type": "procedure",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "on_boss_key_tier_3_illfang_drop",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/toamod/procedures/OnBossKeyTier3IllfangDropProcedure.java"
-        ],
-        "dependencies": [
-          {
-            "name": "entity",
-            "type": "entity"
-          }
-        ]
-      },
-      "path": "~/procedures/PlayerProfile/BossCollectionMenu/Illfang"
     },
     {
       "name": "OnItemRightClicked",
@@ -7948,7 +7693,28 @@
         "files": [
           "src/main/java/net/mcreator/toamod/procedures/OnEmpheiasSoulRightClickedProcedure.java"
         ],
-        "dependencies": []
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ]
       },
       "path": "~/procedures/Other"
     },
@@ -9013,7 +8779,7 @@
     {
       "name": "ForgerGui",
       "type": "gui",
-      "compiles": true,
+      "compiles": false,
       "locked_code": true,
       "registry_name": "forger_gui",
       "metadata": {
@@ -9120,7 +8886,7 @@
       "name": "Rune",
       "type": "item",
       "compiles": true,
-      "locked_code": false,
+      "locked_code": true,
       "registry_name": "rune",
       "metadata": {
         "files": [
@@ -9140,7 +8906,7 @@
       "name": "ReforgeGemstone",
       "type": "item",
       "compiles": true,
-      "locked_code": false,
+      "locked_code": true,
       "registry_name": "reforge_gemstone",
       "metadata": {
         "files": [
@@ -9172,7 +8938,7 @@
       "name": "ReforgeGemstonePropertyValueProvider",
       "type": "procedure",
       "compiles": true,
-      "locked_code": false,
+      "locked_code": true,
       "registry_name": "reforge_gemstone_property_value_provider",
       "metadata": {
         "return_type": "number",
@@ -9321,34 +9087,6 @@
       "path": "~/classes/BaseStructures"
     },
     {
-      "name": "SkillRewardGUI",
-      "type": "gui",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "skill_reward_gui",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/toamod/client/gui/SkillRewardGUIScreen.java",
-          "src/main/java/net/mcreator/toamod/world/inventory/SkillRewardGUIMenu.java"
-        ]
-      },
-      "path": "~/guis/PlayerProfile"
-    },
-    {
-      "name": "MilestoneRewardGUI",
-      "type": "gui",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "milestone_reward_gui",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/toamod/client/gui/MilestoneRewardGUIScreen.java",
-          "src/main/java/net/mcreator/toamod/world/inventory/MilestoneRewardGUIMenu.java"
-        ]
-      },
-      "path": "~/guis/PlayerProfile"
-    },
-    {
       "name": "ModifyMaxSouls",
       "type": "command",
       "compiles": true,
@@ -9423,6 +9161,207 @@
         ]
       },
       "path": "~/resetGame"
+    },
+    {
+      "name": "CombatSkillRewardGUI",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "combat_skill_reward_gui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/toamod/world/inventory/CombatSkillRewardGUIMenu.java",
+          "src/main/java/net/mcreator/toamod/client/gui/CombatSkillRewardGUIScreen.java"
+        ]
+      },
+      "path": "~/guis/PlayerProfile/SkillRewardGUIs"
+    },
+    {
+      "name": "SkillRewardGUI",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "skill_reward_gui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/toamod/SkillRewardGUI.java"
+        ]
+      },
+      "path": "~/guis/PlayerProfile/SkillRewardGUIs"
+    },
+    {
+      "name": "MiningSkillRewardGUI",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "mining_skill_reward_gui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/toamod/world/inventory/MiningSkillRewardGUIMenu.java",
+          "src/main/java/net/mcreator/toamod/client/gui/MiningSkillRewardGUIScreen.java"
+        ]
+      },
+      "path": "~/guis/PlayerProfile/SkillRewardGUIs"
+    },
+    {
+      "name": "MagicSkillRewardGUI",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "magic_skill_reward_gui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/toamod/world/inventory/MagicSkillRewardGUIMenu.java",
+          "src/main/java/net/mcreator/toamod/client/gui/MagicSkillRewardGUIScreen.java"
+        ]
+      },
+      "path": "~/guis/PlayerProfile/SkillRewardGUIs"
+    },
+    {
+      "name": "CookingSkillRewardGUI",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "cooking_skill_reward_gui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/toamod/world/inventory/CookingSkillRewardGUIMenu.java",
+          "src/main/java/net/mcreator/toamod/client/gui/CookingSkillRewardGUIScreen.java"
+        ]
+      },
+      "path": "~/guis/PlayerProfile/SkillRewardGUIs"
+    },
+    {
+      "name": "MilestoneRewardGUI",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "milestone_reward_gui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/toamod/MilestoneRewardGUI.java"
+        ]
+      },
+      "path": "~/guis/PlayerProfile/MilestoneRewardGUIs"
+    },
+    {
+      "name": "ReaperMilestoneRewardGUI",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "reaper_milestone_reward_gui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/toamod/world/inventory/ReaperMilestoneRewardGUIMenu.java",
+          "src/main/java/net/mcreator/toamod/client/gui/ReaperMilestoneRewardGUIScreen.java"
+        ]
+      },
+      "path": "~/guis/PlayerProfile/MilestoneRewardGUIs"
+    },
+    {
+      "name": "DwarfMilestoneRewardGUI",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "dwarf_milestone_reward_gui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/toamod/world/inventory/DwarfMilestoneRewardGUIMenu.java",
+          "src/main/java/net/mcreator/toamod/client/gui/DwarfMilestoneRewardGUIScreen.java"
+        ]
+      },
+      "path": "~/guis/PlayerProfile/MilestoneRewardGUIs"
+    },
+    {
+      "name": "RngMeter",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "rng_meter",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/toamod/world/inventory/RngMeterMenu.java",
+          "src/main/java/net/mcreator/toamod/client/gui/RngMeterScreen.java"
+        ]
+      },
+      "path": "~/guis/PlayerProfile"
+    },
+    {
+      "name": "RngDrop",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "rng_drop",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/toamod/RngDrop.java"
+        ]
+      },
+      "path": "~/classes/BaseStructures"
+    },
+    {
+      "name": "DropRarity",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "drop_rarity",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/toamod/DropRarity.java"
+        ]
+      },
+      "path": "~/classes/BaseStructures"
+    },
+    {
+      "name": "DropTier",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "drop_tier",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/toamod/DropTier.java"
+        ]
+      },
+      "path": "~/classes/BaseStructures"
+    },
+    {
+      "name": "BossRngDropGUI",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "boss_rng_drop_gui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/toamod/BossRngDropGUI.java"
+        ]
+      },
+      "path": "~/guis/PlayerProfile/RngDrops"
+    },
+    {
+      "name": "ArtefactHandler",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "artefact_handler",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/toamod/ArtefactHandler.java"
+        ]
+      },
+      "path": "~/classes/Handlers"
+    },
+    {
+      "name": "ToaArtefact",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "toa_artefact",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/toamod/ToaArtefact.java"
+        ]
+      }
     }
   ],
   "variable_elements": [
@@ -9469,30 +9408,6 @@
       "value": "false"
     },
     {
-      "name": "skillAttackLvl",
-      "type": "number",
-      "scope": "player_persistent",
-      "value": "0.0"
-    },
-    {
-      "name": "skillAttackXp",
-      "type": "number",
-      "scope": "player_persistent",
-      "value": "0.0"
-    },
-    {
-      "name": "skillDefenseLvl",
-      "type": "number",
-      "scope": "player_persistent",
-      "value": "0.0"
-    },
-    {
-      "name": "skillDefenseXp",
-      "type": "number",
-      "scope": "player_persistent",
-      "value": "0.0"
-    },
-    {
       "name": "skillMagicLvl",
       "type": "number",
       "scope": "player_persistent",
@@ -9508,7 +9423,7 @@
       "name": "skillCookingLvl",
       "type": "number",
       "scope": "player_persistent",
-      "value": "0"
+      "value": "0.0"
     },
     {
       "name": "skillCookingXp",
@@ -9739,19 +9654,19 @@
       "value": "0.0"
     },
     {
-      "name": "IllfangRNGXp",
+      "name": "illfangRNGXp",
       "type": "number",
       "scope": "player_persistent",
       "value": "0"
     },
     {
-      "name": "IllfangRNGSelected",
-      "type": "string",
+      "name": "illfangRNGSelectedItem",
+      "type": "itemstack",
       "scope": "player_persistent",
-      "value": "\"\""
+      "value": "ItemStack.EMPTY"
     },
     {
-      "name": "Vitality",
+      "name": "vitality",
       "type": "number",
       "scope": "player_persistent",
       "value": "0.0"
@@ -9803,6 +9718,36 @@
       "type": "string",
       "scope": "player_persistent",
       "value": "\"\""
+    },
+    {
+      "name": "skillCombatLvl",
+      "type": "number",
+      "scope": "player_persistent",
+      "value": "0.0"
+    },
+    {
+      "name": "skillCombatXp",
+      "type": "number",
+      "scope": "player_persistent",
+      "value": "0"
+    },
+    {
+      "name": "skillMiningLvl",
+      "type": "number",
+      "scope": "player_persistent",
+      "value": "0.0"
+    },
+    {
+      "name": "skillMiningXp",
+      "type": "number",
+      "scope": "player_persistent",
+      "value": "0"
+    },
+    {
+      "name": "artefactsInv",
+      "type": "itemstack",
+      "scope": "player_persistent",
+      "value": "ItemStack.EMPTY"
     }
   ],
   "sound_elements": [],
@@ -10015,6 +9960,7 @@
       "artefacts.name": "Artefacts",
       "block.toamod.dec_grindstone_side": "Dec Grindstone Side",
       "block.toamod.iron_ore": "Iron Ore",
+      "gui.toamod.control_barrier_gui.inputCombatSLvl": "1",
       "key.toamod.key_profile": "TOA Profile",
       "entity.toamod.npc_mist_mage": "§5Mist Mage§r",
       "stat.ar": "Armor",
@@ -10460,6 +10406,7 @@
       "block.toamod.condensed_gold_block": "§3Condensed Gold Block§r",
       "item.toamod.cristal_armor_leggings": "§bCristal Leggings§r",
       "entity.toamod.npc_merchant": "NPC Merchant",
+      "gui.toamod.control_barrier_gui.inputMiningSLvl": "1",
       "gui.toamod.horse_upgrade_gui.button_empty": "^",
       "item.toamod.npc_royal_commander_spawn_egg": "§cRoyal Commander§r Spawn Egg",
       "block.toamod.jade_ore": "Jade Ore",
@@ -10563,16 +10510,25 @@
         "name": "guis",
         "children": [
           {
-            "name": "NotVisibleForPlayer",
-            "children": []
-          },
-          {
             "name": "Forger",
             "children": []
           },
           {
             "name": "PlayerProfile",
-            "children": []
+            "children": [
+              {
+                "name": "SkillRewardGUIs",
+                "children": []
+              },
+              {
+                "name": "MilestoneRewardGUIs",
+                "children": []
+              },
+              {
+                "name": "RngDrops",
+                "children": []
+              }
+            ]
           }
         ]
       },

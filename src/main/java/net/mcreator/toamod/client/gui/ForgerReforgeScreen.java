@@ -48,12 +48,15 @@ public class ForgerReforgeScreen extends AbstractContainerScreen<ForgerReforgeMe
 		RenderSystem.enableBlend();
 		RenderSystem.defaultBlendFunc();
 		guiGraphics.blit(texture, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
+
+		ResourceLocation slotTexture = new ResourceLocation("toamod:textures/screens/slot.png");
+
 		outer : for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 4; j++) {
 				if (i * 4 + j + 1 > sizeReforges) {
 					break outer;
 				}
-				guiGraphics.blit(new ResourceLocation("toamod:textures/screens/slot.png"), this.leftPos + 79 + 18 * j, this.topPos + 20 + 18 * i, 0, 0, 18, 18, 18, 18);
+				guiGraphics.blit(slotTexture, this.leftPos + 79 + 18 * j, this.topPos + 20 + 18 * i, 0, 0, 18, 18, 18, 18);
 			}
 		}
 		RenderSystem.disableBlend();

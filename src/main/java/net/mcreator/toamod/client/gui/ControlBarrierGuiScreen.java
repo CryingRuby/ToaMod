@@ -24,8 +24,8 @@ public class ControlBarrierGuiScreen extends AbstractContainerScreen<ControlBarr
 	private final int x, y, z;
 	private final Player entity;
 	EditBox inputBossesDef;
-	EditBox inputAttackSLvl;
-	EditBox inputDefenseSLvl;
+	EditBox inputCombatSLvl;
+	EditBox inputMiningSLvl;
 	EditBox inputMagicSLvl;
 	EditBox inputPlayerLvl;
 	Button button_confirm;
@@ -46,8 +46,8 @@ public class ControlBarrierGuiScreen extends AbstractContainerScreen<ControlBarr
 		this.renderBackground(guiGraphics);
 		super.render(guiGraphics, mouseX, mouseY, partialTicks);
 		inputBossesDef.render(guiGraphics, mouseX, mouseY, partialTicks);
-		inputAttackSLvl.render(guiGraphics, mouseX, mouseY, partialTicks);
-		inputDefenseSLvl.render(guiGraphics, mouseX, mouseY, partialTicks);
+		inputCombatSLvl.render(guiGraphics, mouseX, mouseY, partialTicks);
+		inputMiningSLvl.render(guiGraphics, mouseX, mouseY, partialTicks);
 		inputMagicSLvl.render(guiGraphics, mouseX, mouseY, partialTicks);
 		inputPlayerLvl.render(guiGraphics, mouseX, mouseY, partialTicks);
 		this.renderTooltip(guiGraphics, mouseX, mouseY);
@@ -69,10 +69,10 @@ public class ControlBarrierGuiScreen extends AbstractContainerScreen<ControlBarr
 		}
 		if (inputBossesDef.isFocused())
 			return inputBossesDef.keyPressed(key, b, c);
-		if (inputAttackSLvl.isFocused())
-			return inputAttackSLvl.keyPressed(key, b, c);
-		if (inputDefenseSLvl.isFocused())
-			return inputDefenseSLvl.keyPressed(key, b, c);
+		if (inputCombatSLvl.isFocused())
+			return inputCombatSLvl.keyPressed(key, b, c);
+		if (inputMiningSLvl.isFocused())
+			return inputMiningSLvl.keyPressed(key, b, c);
 		if (inputMagicSLvl.isFocused())
 			return inputMagicSLvl.keyPressed(key, b, c);
 		if (inputPlayerLvl.isFocused())
@@ -84,8 +84,8 @@ public class ControlBarrierGuiScreen extends AbstractContainerScreen<ControlBarr
 	public void containerTick() {
 		super.containerTick();
 		inputBossesDef.tick();
-		inputAttackSLvl.tick();
-		inputDefenseSLvl.tick();
+		inputCombatSLvl.tick();
+		inputMiningSLvl.tick();
 		inputMagicSLvl.tick();
 		inputPlayerLvl.tick();
 	}
@@ -93,14 +93,14 @@ public class ControlBarrierGuiScreen extends AbstractContainerScreen<ControlBarr
 	@Override
 	public void resize(Minecraft minecraft, int width, int height) {
 		String inputBossesDefValue = inputBossesDef.getValue();
-		String inputAttackSLvlValue = inputAttackSLvl.getValue();
-		String inputDefenseSLvlValue = inputDefenseSLvl.getValue();
+		String inputCombatSLvlValue = inputCombatSLvl.getValue();
+		String inputMiningSLvlValue = inputMiningSLvl.getValue();
 		String inputMagicSLvlValue = inputMagicSLvl.getValue();
 		String inputPlayerLvlValue = inputPlayerLvl.getValue();
 		super.resize(minecraft, width, height);
 		inputBossesDef.setValue(inputBossesDefValue);
-		inputAttackSLvl.setValue(inputAttackSLvlValue);
-		inputDefenseSLvl.setValue(inputDefenseSLvlValue);
+		inputCombatSLvl.setValue(inputCombatSLvlValue);
+		inputMiningSLvl.setValue(inputMiningSLvlValue);
 		inputMagicSLvl.setValue(inputMagicSLvlValue);
 		inputPlayerLvl.setValue(inputPlayerLvlValue);
 	}
@@ -140,12 +140,12 @@ public class ControlBarrierGuiScreen extends AbstractContainerScreen<ControlBarr
 		inputBossesDef.setMaxLength(32767);
 		guistate.put("text:inputBossesDef", inputBossesDef);
 		this.addWidget(this.inputBossesDef);
-		inputAttackSLvl = new EditBox(this.font, this.leftPos + 278, this.topPos + 111, 28, 18, Component.translatable("gui.toamod.control_barrier_gui.inputAttackSLvl")) {
+		inputCombatSLvl = new EditBox(this.font, this.leftPos + 278, this.topPos + 111, 28, 18, Component.translatable("gui.toamod.control_barrier_gui.inputCombatSLvl")) {
 			@Override
 			public void insertText(String text) {
 				super.insertText(text);
 				if (getValue().isEmpty())
-					setSuggestion(Component.translatable("gui.toamod.control_barrier_gui.inputAttackSLvl").getString());
+					setSuggestion(Component.translatable("gui.toamod.control_barrier_gui.inputCombatSLvl").getString());
 				else
 					setSuggestion(null);
 			}
@@ -154,21 +154,21 @@ public class ControlBarrierGuiScreen extends AbstractContainerScreen<ControlBarr
 			public void moveCursorTo(int pos) {
 				super.moveCursorTo(pos);
 				if (getValue().isEmpty())
-					setSuggestion(Component.translatable("gui.toamod.control_barrier_gui.inputAttackSLvl").getString());
+					setSuggestion(Component.translatable("gui.toamod.control_barrier_gui.inputCombatSLvl").getString());
 				else
 					setSuggestion(null);
 			}
 		};
-		inputAttackSLvl.setSuggestion(Component.translatable("gui.toamod.control_barrier_gui.inputAttackSLvl").getString());
-		inputAttackSLvl.setMaxLength(32767);
-		guistate.put("text:inputAttackSLvl", inputAttackSLvl);
-		this.addWidget(this.inputAttackSLvl);
-		inputDefenseSLvl = new EditBox(this.font, this.leftPos + 278, this.topPos + 142, 28, 18, Component.translatable("gui.toamod.control_barrier_gui.inputDefenseSLvl")) {
+		inputCombatSLvl.setSuggestion(Component.translatable("gui.toamod.control_barrier_gui.inputCombatSLvl").getString());
+		inputCombatSLvl.setMaxLength(32767);
+		guistate.put("text:inputCombatSLvl", inputCombatSLvl);
+		this.addWidget(this.inputCombatSLvl);
+		inputMiningSLvl = new EditBox(this.font, this.leftPos + 278, this.topPos + 142, 28, 18, Component.translatable("gui.toamod.control_barrier_gui.inputMiningSLvl")) {
 			@Override
 			public void insertText(String text) {
 				super.insertText(text);
 				if (getValue().isEmpty())
-					setSuggestion(Component.translatable("gui.toamod.control_barrier_gui.inputDefenseSLvl").getString());
+					setSuggestion(Component.translatable("gui.toamod.control_barrier_gui.inputMiningSLvl").getString());
 				else
 					setSuggestion(null);
 			}
@@ -177,15 +177,15 @@ public class ControlBarrierGuiScreen extends AbstractContainerScreen<ControlBarr
 			public void moveCursorTo(int pos) {
 				super.moveCursorTo(pos);
 				if (getValue().isEmpty())
-					setSuggestion(Component.translatable("gui.toamod.control_barrier_gui.inputDefenseSLvl").getString());
+					setSuggestion(Component.translatable("gui.toamod.control_barrier_gui.inputMiningSLvl").getString());
 				else
 					setSuggestion(null);
 			}
 		};
-		inputDefenseSLvl.setSuggestion(Component.translatable("gui.toamod.control_barrier_gui.inputDefenseSLvl").getString());
-		inputDefenseSLvl.setMaxLength(32767);
-		guistate.put("text:inputDefenseSLvl", inputDefenseSLvl);
-		this.addWidget(this.inputDefenseSLvl);
+		inputMiningSLvl.setSuggestion(Component.translatable("gui.toamod.control_barrier_gui.inputMiningSLvl").getString());
+		inputMiningSLvl.setMaxLength(32767);
+		guistate.put("text:inputMiningSLvl", inputMiningSLvl);
+		this.addWidget(this.inputMiningSLvl);
 		inputMagicSLvl = new EditBox(this.font, this.leftPos + 278, this.topPos + 172, 28, 18, Component.translatable("gui.toamod.control_barrier_gui.inputMagicSLvl")) {
 			@Override
 			public void insertText(String text) {

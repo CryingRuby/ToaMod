@@ -72,7 +72,7 @@ public class ForgerGuiSlotMessage {
 			return;
 		if (slot == 0 && changeType == 0) {
 
-			//GetChestLootProcedure.execute(world, x, y, z, entity);
+			GetChestLootProcedure.execute(world, x, y, z, entity);
 		}
 	}
 

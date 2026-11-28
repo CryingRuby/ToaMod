@@ -57,7 +57,7 @@ public class ControlBarrierClosedProcedure {
 			BlockEntity _blockEntity = world.getBlockEntity(_bp);
 			BlockState _bs = world.getBlockState(_bp);
 			if (_blockEntity != null)
-				_blockEntity.getPersistentData().putDouble("reqAtkSkill", new Object() {
+				_blockEntity.getPersistentData().putDouble("reqComSkill", new Object() {
 					double convert(String s) {
 						try {
 							return Double.parseDouble(s.trim());
@@ -65,7 +65,7 @@ public class ControlBarrierClosedProcedure {
 						}
 						return 0;
 					}
-				}.convert(guistate.containsKey("text:inputAttackSLvl") ? ((EditBox) guistate.get("text:inputAttackSLvl")).getValue() : ""));
+				}.convert(guistate.containsKey("text:inputCombatSLvl") ? ((EditBox) guistate.get("text:inputCombatSLvl")).getValue() : ""));
 			if (world instanceof Level _level)
 				_level.sendBlockUpdated(_bp, _bs, _bs, 3);
 		}
@@ -74,7 +74,7 @@ public class ControlBarrierClosedProcedure {
 			BlockEntity _blockEntity = world.getBlockEntity(_bp);
 			BlockState _bs = world.getBlockState(_bp);
 			if (_blockEntity != null)
-				_blockEntity.getPersistentData().putDouble("reqDefSkill", new Object() {
+				_blockEntity.getPersistentData().putDouble("reqMiningSkill", new Object() {
 					double convert(String s) {
 						try {
 							return Double.parseDouble(s.trim());
@@ -82,7 +82,7 @@ public class ControlBarrierClosedProcedure {
 						}
 						return 0;
 					}
-				}.convert(guistate.containsKey("text:inputDefenseSLvl") ? ((EditBox) guistate.get("text:inputDefenseSLvl")).getValue() : ""));
+				}.convert(guistate.containsKey("text:inputMiningSLvl") ? ((EditBox) guistate.get("text:inputMiningSLvl")).getValue() : ""));
 			if (world instanceof Level _level)
 				_level.sendBlockUpdated(_bp, _bs, _bs, 3);
 		}

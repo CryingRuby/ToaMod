@@ -257,17 +257,7 @@ public class ForgerEnchantsMenu extends ToaAbstractContainerRemovable implements
 		if (slotid == 0 || slotid == slotCount - 1) {
 			((Slot) customSlots.get(1)).set(ItemStack.EMPTY);
 			setExitedByESC(false);
-			NetworkHooks.openScreen((ServerPlayer) entity, new MenuProvider() {
-				@Override
-				public Component getDisplayName() {
-					return Component.literal("ForgerGui");
-				}
-
-				@Override
-				public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
-					return new ForgerGuiMenu(id, inventory, new FriendlyByteBuf(Unpooled.buffer()).writeBlockPos(_bpos));
-				}
-			}, _bpos);
+			NetworkHooks.openScreen((ServerPlayer) entity, createMenuToOpen("ForgerGui", _bpos, ForgerGuiMenu.class, boundItem), _bpos);
 			return;
 		}
 
@@ -282,6 +272,8 @@ public class ForgerEnchantsMenu extends ToaAbstractContainerRemovable implements
 		
 		//open sub screen
 		setExitedByESC(false);
+		NetworkHooks.openScreen((ServerPlayer) entity, createMenuToOpen("ForgerEnchantsApply", _bpos, ForgerEnchantsApplyMenu.class, boundItem, selectedEnchant), _bpos);
+		/*
 		NetworkHooks.openScreen((ServerPlayer) entity, new MenuProvider() {
 			@Override
 			public Component getDisplayName() {
@@ -292,7 +284,7 @@ public class ForgerEnchantsMenu extends ToaAbstractContainerRemovable implements
 			public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
 				return new ForgerEnchantsApplyMenu(id, inventory, new FriendlyByteBuf(Unpooled.buffer()).writeBlockPos(_bpos), boundItem, selectedEnchant);
 			}
-		}, _bpos);
+		}, _bpos);*/
 	}
 
 	public int getSizeEnchants() {

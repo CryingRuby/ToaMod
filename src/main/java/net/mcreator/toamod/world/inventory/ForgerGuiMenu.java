@@ -54,8 +54,20 @@ public class ForgerGuiMenu extends ToaAbstractContainerRemovable implements Supp
 	private Supplier<Boolean> boundItemMatcher = null;
 	private Entity boundEntity = null;
 	private BlockEntity boundBlockEntity = null;
-	private ArrayList<Integer> visualItemIds = new ArrayList<>();
-	private ItemStack modifyItem = null;
+	private ArrayList<VItemType> visualItems = new ArrayList<>();
+	private ItemStack modifyItem = ItemStack.EMPTY;
+
+	private enum VItemType{
+		REFORGES,
+		ENCHANTMENTS,
+		SUPERIOR_ENCHANTMENTS,
+		RUNES,
+		MODIFIERS,
+		STARS,
+		PRESTIGE,
+		AUGMENTATIONS;
+	}
+		
 
 	public ForgerGuiMenu(int id, Inventory inv, FriendlyByteBuf extraData) {
 		super(ToamodModMenus.FORGER_GUI.get(), id, 13, 0);
@@ -70,7 +82,7 @@ public class ForgerGuiMenu extends ToaAbstractContainerRemovable implements Supp
 			this.z = pos.getZ();
 			access = ContainerLevelAccess.create(world, pos);
 		}
-		//GUI probably not bound to anything
+
 		if (pos != null) {
 			if (extraData.readableBytes() == 1) { // bound to item
 				byte hand = extraData.readByte();
@@ -97,6 +109,7 @@ public class ForgerGuiMenu extends ToaAbstractContainerRemovable implements Supp
 					});
 			}
 		}
+
 		this.customSlots.put(0, this.addSlot(new SlotItemHandler(internal, 0, 35, 39) {
 			private final int slot = 0;
 
@@ -117,11 +130,6 @@ public class ForgerGuiMenu extends ToaAbstractContainerRemovable implements Supp
 				slotChanged(slot, 1, 0);
 			}
 
-			@Override
-			public void onQuickCraft(ItemStack a, ItemStack b) {
-				super.onQuickCraft(a, b);
-				slotChanged(slot, 2, b.getCount() - a.getCount());
-			}
 		}));
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 4; j++) {
@@ -140,30 +148,27 @@ public class ForgerGuiMenu extends ToaAbstractContainerRemovable implements Supp
 						slotChanged(slot, 1, 0);
 					}
 
-					@Override
-					public void onQuickCraft(ItemStack a, ItemStack b) {
-						super.onQuickCraft(a, b);
-						slotChanged(slot, 2, b.getCount() - a.getCount());
-					}
 				}));
 			}
 		}
 		for (int si = 0; si < 3; ++si)
 			for (int sj = 0; sj < 9; ++sj)
-				this.addSlot(new Slot(inv, sj + (si + 1) * 9, 0 + 8 + sj * 18, 0 + 84 + si * 18));
+				this.addSlot(new Slot(inv, sj + (si + 1) * 9, 8 + sj * 18, 84 + si * 18));
 		for (int si = 0; si < 9; ++si)
-			this.addSlot(new Slot(inv, si, 0 + 8 + si * 18, 0 + 142));
+			this.addSlot(new Slot(inv, si, 8 + si * 18, 142));
+			
 		//Clear vItem slots before refreshing to delete possible wrong items when disconnecting / force quiting in any sub-gui
-		for (int i = 1; i < slotCount; i++) {
-			((Slot) customSlots.get(i)).set(ItemStack.EMPTY);
-		}
-		refreshVisualItems();
-		this.modifyItem = ((Slot) customSlots.get(0)).getItem();
+	
 	}
 
 	public ForgerGuiMenu(int id, Inventory inv, FriendlyByteBuf extraData, ItemStack boundItem) {
 		this(id, inv, extraData);
-		internal.insertItem(0, boundItem, false);
+
+		((Slot) customSlots.get(0)).set(boundItem);
+
+		this.modifyItem = boundItem;
+		refreshVisualItems();
+
 	}
 
 	@Override
@@ -259,8 +264,8 @@ public class ForgerGuiMenu extends ToaAbstractContainerRemovable implements Supp
 		if (this.world.isClientSide()) {
 			return;
 		}
+		//from here serverside so now func as button
 		System.out.println("slotid:" + slotid + ", ctype:" + ctype + ", meta=" + meta);
-		//Serverside -> onButtonItem clicked
 		clearIllegalVItems(entity);
 		if (slotid == 0) {
 			if (ctype == 0) {
@@ -276,38 +281,35 @@ public class ForgerGuiMenu extends ToaAbstractContainerRemovable implements Supp
 			}
 			return;
 		}
+		
 		System.out.println("After refresh VItems");
 		System.out.println("Open sub-GUI with bound-item: " + this.modifyItem.getItem());
+
 		final ItemStack transferItem = this.modifyItem;
 		setExitedByESC(false);
 		entity.containerMenu.broadcastChanges();
 		BlockPos _bpos = BlockPos.containing(x, y, z);
-		//To-Do übersichtlicher machen -> look in PlayerProfileMenu/ superclass with createMenuToOpen(...)
+		
 		MenuProvider menu = null;
 
-		if (slotid == 1) {
-			menu = createMenuToOpen("ForgerReforge", _bpos, ForgerReforgeMenu.class, transferItem);
-		} else if (slotid == 2) {
-			menu = createMenuToOpen("ForgerEnchants", _bpos, ForgerEnchantsMenu.class, transferItem);
+		switch (visualItems.get(slotid-1)){
+			case REFORGES:
+				menu = createMenuToOpen("ForgerReforge", _bpos, ForgerReforgeMenu.class, transferItem);
+				break;
+			case ENCHANTMENTS:
+				menu = createMenuToOpen("ForgerEnchants", _bpos, ForgerEnchantsMenu.class, transferItem);
+				break;
+			case RUNES:
+				//menu = createMenuToOpen("ForgerRunes", _bpos, ForgerRunesMenu.class, this.modifyItem);
+				break;
+			default: break;
 		}
-		//Else if any slot with index 3 or higher is clicked //dynamic slot number numbers
-		else {
-			switch (visualItemIds.get(slotid - 3)) {
-				case 0 :
-					//menu = createMenuToOpen<ForgerSuperiorEnchantsMenu>("ForgerEnchants", _bpos, ForgerSuperiorEnchantsMenu.class, transferItem);
-					refreshVisualItems(); //for now until gui exists(and works)
-					break;
-				case 1 :
-					//menu = createMenuToOpen<ForgerRunesMenu>("ForgerEnchants", _bpos, ForgerRunesMenu.class, transferItem);
 
-					refreshVisualItems(); //for now until gui exists(and works)
-					break;
-				default :
-					break;
-			}
-		}
-		if (menu != null)
+		if (menu != null){
 			NetworkHooks.openScreen((ServerPlayer) entity, menu, _bpos);
+		}
+		//only called if menu is null
+		refreshVisualItems();
 	}
 
 	/**
@@ -316,16 +318,19 @@ public class ForgerGuiMenu extends ToaAbstractContainerRemovable implements Supp
 	 * 
 	 */
 	private void refreshVisualItems() {
+		if (world.isClientSide())
+			return;
+
 		ItemStack inputItem = ((Slot) customSlots.get(0)).getItem();
 		CompoundTag upgrades = inputItem.getOrCreateTag().getCompound("Upgrades");
 		if (inputItem.getItem() == Items.AIR || upgrades == null)
 			return;
-		int setSlot = 3;
-		//Reforge and Enchantments are on all items so index is only required at 3 and after
+		int setSlot = 1;
 		ItemStack setItem = null;
 		ListTag lore = new ListTag();
+
 		//Reforge
-		{
+		if (boundItemHasFlag(ToaReforgeable.FLAG_REFORGE)) {
 			setItem = new ItemStack(ToamodModItems.REFORGE_GEMSTONE.get());
 			lore = new ListTag();
 			setItem.setHoverName(Component.literal("§r§9Reforge§r"));
@@ -337,15 +342,21 @@ public class ForgerGuiMenu extends ToaAbstractContainerRemovable implements Supp
 			lore.add(StringTag.valueOf(StringTag.quoteAndEscape("§eClick to modify§r")));
 			setItem.getOrCreateTag().getCompound("display").put("Lore", lore);
 			setItem.getOrCreateTag().putBoolean("delete", true);
-			((Slot) customSlots.get(1)).set(setItem);
+			((Slot) customSlots.get(setSlot)).set(setItem);
+			setSlot++;
+			visualItems.add(VItemType.REFORGES);
 		}
+		
 		//Enchantments
-		{
+		if (boundItemHasFlag(ToaReforgeable.FLAG_ENCHANTABLE)) {
 			setItem = new ItemStack(ToamodModItems.ENCHANTMENT_BOOK.get());
 			lore = new ListTag();
+
 			setItem.setHoverName(Component.literal("§r§9Enchantments§r"));
+
 			lore.add(StringTag.valueOf(StringTag.quoteAndEscape("")));
 			ArrayList<String> enchs = CustomNbtHandler.enchantsToLoreString(inputItem.getOrCreateTag().getList("Enchantments", 10));
+
 			if (enchs == null || enchs.isEmpty()) {
 				lore.add(StringTag.valueOf(StringTag.quoteAndEscape("§7Current: §8None§r")));
 			} else {
@@ -354,44 +365,59 @@ public class ForgerGuiMenu extends ToaAbstractContainerRemovable implements Supp
 					lore.add(StringTag.valueOf(StringTag.quoteAndEscape(enchs.get(i))));
 				}
 			}
+
 			lore.add(StringTag.valueOf(StringTag.quoteAndEscape("")));
 			lore.add(StringTag.valueOf(StringTag.quoteAndEscape("§eClick to modify§r")));
+
 			setItem.getOrCreateTag().getCompound("display").put("Lore", lore);
 			setItem.getOrCreateTag().putBoolean("delete", true);
-			((Slot) customSlots.get(2)).set(setItem);
+
+			((Slot) customSlots.get(setSlot)).set(setItem);
+			setSlot++;
+			visualItems.add(VItemType.ENCHANTMENTS);
 		}
+
 		//Superior Enchantments
-		{
+		if (boundItemHasFlag(ToaReforgeable.FLAG_SUP_ENCHANTABLE)) {
 			ToaEnchantment[] supEnchs = ToaEnchantmentHandler.getSuperiorEnchants(ToaItemType.getByName(inputItem.getOrCreateTag().getString("type")));
 			if (supEnchs != null && supEnchs.length > 0) {
 				setItem = new ItemStack(ToamodModItems.SUPER_ENCHANTMENT_BOOK.get());
 				lore = new ListTag();
+
 				lore.add(StringTag.valueOf(StringTag.quoteAndEscape("")));
 				lore.add(StringTag.valueOf(StringTag.quoteAndEscape("§cCOOMING SOON§r")));
+
 				setItem.setHoverName(Component.literal("§dSuperior Enchantments"));
+
 				setItem.getOrCreateTag().getCompound("display").put("Lore", lore);
 				setItem.getOrCreateTag().putBoolean("delete", true);
 				((Slot) customSlots.get(setSlot)).set(setItem);
 				setSlot++;
-				visualItemIds.add(0);
+				visualItems.add(VItemType.SUPERIOR_ENCHANTMENTS);
 			}
 		}
 		
 		//inputItem has Rune-Slots
-		if (upgrades.contains("Runes") && !upgrades.getList("Runes", Tag.TAG_COMPOUND).isEmpty()) {
+
+		//old in if, idk: 	upgrades.contains("Runes") && !upgrades.getList("Runes", Tag.TAG_COMPOUND).isEmpty()
+		if (boundItemHasFlag(ToaReforgeable.FLAG_RUNES)) {
 			setItem = new ItemStack(ToamodModItems.RUNE.get());
 			lore = new ListTag();
+
 			setItem.setHoverName(Component.literal("§r§9Runes§r"));
 			lore.add(StringTag.valueOf(StringTag.quoteAndEscape("")));
+
 			String runeString = inputItem.getOrCreateTag().getCompound("display").getList("Lore", 8).get(0).toString().substring(2).replace("\"'", "");
+
 			lore.add(StringTag.valueOf(StringTag.quoteAndEscape(runeString)));
 			lore.add(StringTag.valueOf(StringTag.quoteAndEscape("")));
 			lore.add(StringTag.valueOf(StringTag.quoteAndEscape("§eClick to modify§r")));
+
 			setItem.getOrCreateTag().getCompound("display").put("Lore", lore);
 			setItem.getOrCreateTag().putBoolean("delete", true);
 			((Slot) customSlots.get(setSlot)).set(setItem);
 			setSlot++;
-			visualItemIds.add(1);
+			visualItems.add(VItemType.RUNES);
 		}
 		//setItem = new ItemStack(ToamodModItems.MODIFIERS_ICON.get());
 		//setItem = new ItemStack(ToamodModItems.STAR.get());
@@ -400,17 +426,22 @@ public class ForgerGuiMenu extends ToaAbstractContainerRemovable implements Supp
 		entity.containerMenu.broadcastChanges();
 	}
 
+	private boolean boundItemHasFlag(int reforgeFlag) {
+		return (this.modifyItem.getItem() instanceof ToaReforgeable item && (item.reforgeFlag & reforgeFlag) != 0);
+	}
+
+	
 	@Override
 	public void removed(Player playerIn) {
 		if (world.isClientSide())
 			return;
 		super.removed(playerIn);
 		if (playerIn instanceof ServerPlayer serverPlayer && serverPlayer.hasDisconnected()) {
-			playerIn.drop(internal.extractItem(0, internal.getStackInSlot(0).getCount(), false), false);
+			playerIn.drop(internal.extractItem(nonVItemSlot, internal.getStackInSlot(nonVItemSlot).getCount(), false), false);
 		}
 		if (isExitedByESC()) {
-			playerIn.getInventory().placeItemBackInInventory(internal.extractItem(0, internal.getStackInSlot(nonVItemSlot).getCount(), false));
-			((Slot) customSlots.get(0)).set(ItemStack.EMPTY);
+			playerIn.getInventory().placeItemBackInInventory(internal.extractItem(nonVItemSlot, internal.getStackInSlot(nonVItemSlot).getCount(), false));
+			((Slot) customSlots.get(nonVItemSlot)).set(ItemStack.EMPTY);
 		}
 		for (int i = 1; i < slotCount; i++) {
 			((Slot) customSlots.get(i)).set(ItemStack.EMPTY);

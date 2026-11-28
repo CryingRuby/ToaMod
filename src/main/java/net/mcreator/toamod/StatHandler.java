@@ -33,9 +33,9 @@ public final class StatHandler {
 		CompoundTag weaponStats = player.getItemInHand(InteractionHand.MAIN_HAND).getOrCreateTag().getCompound("Stats");
 		//armor stats
 		ArrayList<CompoundTag> armorStats = new ArrayList<>();
-		for (int i = 0; i < armorSlots.length; i++) {
-			if (player.getItemBySlot(armorSlots[i]).getItem() != Items.AIR)
-				armorStats.add(player.getItemBySlot(armorSlots[i]).getOrCreateTag().getCompound("Stats"));
+		for (EquipmentSlot slot : armorSlots) {
+			if (player.getItemBySlot(slot).getItem() != Items.AIR)
+				armorStats.add(player.getItemBySlot(slot).getOrCreateTag().getCompound("Stats"));
 		}
 		//equipment stats
 		ArrayList<CompoundTag> equipStats = new ArrayList<>();

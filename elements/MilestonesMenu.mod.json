@@ -18,7 +18,7 @@
             "fixedValue": false
           },
           "dropItemsWhenNotBound": false,
-          "x": 162,
+          "x": 168,
           "y": 52
         }
       },
@@ -30,7 +30,7 @@
             "fixedValue": false
           },
           "dropItemsWhenNotBound": false,
-          "x": 189,
+          "x": 186,
           "y": 52
         }
       },
@@ -42,7 +42,7 @@
             "fixedValue": false
           },
           "dropItemsWhenNotBound": false,
-          "x": 218,
+          "x": 222,
           "y": 52
         }
       },
@@ -60,7 +60,7 @@
             "fixedValue": false
           },
           "dropItemsWhenNotBound": false,
-          "x": 246,
+          "x": 240,
           "y": 52
         }
       },

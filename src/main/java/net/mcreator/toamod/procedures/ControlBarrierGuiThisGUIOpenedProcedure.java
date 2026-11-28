@@ -29,7 +29,7 @@ public class ControlBarrierGuiThisGUIOpenedProcedure {
 					return -1;
 				}
 			}.getValue(world, BlockPos.containing(x, y, z), "reqPlyLvl"))));
-		if (guistate.get("text:inputAttackSLvl") instanceof EditBox _tf)
+		if (guistate.get("text:inputCombatSLvl") instanceof EditBox _tf)
 			_tf.setValue(("" + (new Object() {
 				public double getValue(LevelAccessor world, BlockPos pos, String tag) {
 					BlockEntity blockEntity = world.getBlockEntity(pos);
@@ -37,8 +37,8 @@ public class ControlBarrierGuiThisGUIOpenedProcedure {
 						return blockEntity.getPersistentData().getDouble(tag);
 					return -1;
 				}
-			}.getValue(world, BlockPos.containing(x, y, z), "reqAtkSkill"))));
-		if (guistate.get("text:inputDefenseSLvl") instanceof EditBox _tf)
+			}.getValue(world, BlockPos.containing(x, y, z), "reqComSkill"))));
+		if (guistate.get("text:inputMiningSLvl") instanceof EditBox _tf)
 			_tf.setValue(("" + (new Object() {
 				public double getValue(LevelAccessor world, BlockPos pos, String tag) {
 					BlockEntity blockEntity = world.getBlockEntity(pos);
@@ -46,7 +46,7 @@ public class ControlBarrierGuiThisGUIOpenedProcedure {
 						return blockEntity.getPersistentData().getDouble(tag);
 					return -1;
 				}
-			}.getValue(world, BlockPos.containing(x, y, z), "reqDefSkill"))));
+			}.getValue(world, BlockPos.containing(x, y, z), "reqMiningSkill"))));
 		if (guistate.get("text:inputMagicSLvl") instanceof EditBox _tf)
 			_tf.setValue(("" + (new Object() {
 				public double getValue(LevelAccessor world, BlockPos pos, String tag) {

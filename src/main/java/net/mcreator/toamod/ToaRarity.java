@@ -13,6 +13,8 @@ public enum ToaRarity {
 	public final int ID;
 	public final String Name;
 	public final String Prefix;
+
+	public static final String NbtKey = "rarity";
 	
 	
 	ToaRarity(int id, String name, String prefix){

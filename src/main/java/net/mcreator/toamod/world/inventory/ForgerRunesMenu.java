@@ -20,12 +20,13 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.core.BlockPos;
 
 import net.mcreator.toamod.init.ToamodModMenus;
+import net.mcreator.toamod.ToaAbstractContainerRemovable;
 
 import java.util.function.Supplier;
 import java.util.Map;
 import java.util.HashMap;
 
-public class ForgerRunesMenu extends AbstractContainerMenu implements Supplier<Map<Integer, Slot>> {
+public class ForgerRunesMenu extends ToaAbstractContainerRemovable implements Supplier<Map<Integer, Slot>> {
 	public final static HashMap<String, Object> guistate = new HashMap<>();
 	public final Level world;
 	public final Player entity;
@@ -39,10 +40,10 @@ public class ForgerRunesMenu extends AbstractContainerMenu implements Supplier<M
 	private BlockEntity boundBlockEntity = null;
 
 	public ForgerRunesMenu(int id, Inventory inv, FriendlyByteBuf extraData) {
-		super(ToamodModMenus.FORGER_RUNES.get(), id);
+		super(ToamodModMenus.FORGER_RUNES.get(), id, 5);
 		this.entity = inv.player;
 		this.world = inv.player.level();
-		this.internal = new ItemStackHandler(5);
+		this.internal = new ItemStackHandler(slotCount);
 		BlockPos pos = null;
 		if (extraData != null) {
 			pos = extraData.readBlockPos();
@@ -269,7 +270,6 @@ public class ForgerRunesMenu extends AbstractContainerMenu implements Supplier<M
 	}
 
 	private void slotChanged(int slotid, int ctype, int meta) {
-
 	}
 
 	public Map<Integer, Slot> get() {

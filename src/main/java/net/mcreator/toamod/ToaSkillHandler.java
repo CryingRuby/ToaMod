@@ -7,9 +7,9 @@ import net.minecraft.network.chat.Component;
 
 import net.mcreator.toamod.procedures.ChkPlayerLvlLevelUpProcedure;
 import net.mcreator.toamod.network.ToamodModVariables;
-import net.mcreator.toamod.item.IronSwordItem;
 import net.mcreator.toamod.item.HardenedIronSwordItem;
 import net.mcreator.toamod.item.GoldenSwordItem;
+import net.mcreator.toamod.init.ToamodModItems;
 import net.mcreator.toamod.enchantment.VampirismEnchantment;
 import net.mcreator.toamod.enchantment.SpikesEnchantment;
 import net.mcreator.toamod.enchantment.ShinyEnchantment;
@@ -38,7 +38,7 @@ public final class ToaSkillHandler {
 		COMBAT("Combat", "§7Kill mobs and bosses to gain Combat XP!"), 
 		MINING("Mining", "§7Mine ores to gain Mining XP!"), 
 		MAGIC("Magic", "§7Enchant items, find secrets and more to gain Magic XP"), 
-		COOKING("Cooking", "§7Cook meals, gather ingredients and more to gain Cooking XP");
+		COOKING("Cooking", "§7Cook meals, gather ingredients and more to gain Cooking XP");
 
 		public final String Name;
 		public final String Description;
@@ -59,10 +59,10 @@ public final class ToaSkillHandler {
 		player.getCapability(ToamodModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(cap -> {
 			switch (skillType) {
 				case COMBAT :
-					cap.skillAttackXp += xpAmount;
+					cap.skillCombatXp += xpAmount;
 					break;
 				case MINING :
-					cap.skillDefenseXp += xpAmount;
+					cap.skillMiningXp += xpAmount;
 					break;
 				case MAGIC :
 					cap.skillMagicXp += xpAmount;
@@ -83,12 +83,12 @@ public final class ToaSkillHandler {
 		int skillXp = -1;
 		switch (skillType) {
 			case COMBAT :
-				skillLvl = (int) capability.skillAttackLvl;
-				skillXp = (int) capability.skillAttackXp;
+				skillLvl = (int) capability.skillCombatLvl;
+				skillXp = (int) capability.skillCombatXp;
 				break;
 			case MINING :
-				skillLvl = (int) capability.skillDefenseLvl;
-				skillXp = (int) capability.skillDefenseXp;
+				skillLvl = (int) capability.skillMiningLvl;
+				skillXp = (int) capability.skillMiningXp;
 				break;
 			case MAGIC :
 				skillLvl = (int) capability.skillMagicLvl;
@@ -108,12 +108,12 @@ public final class ToaSkillHandler {
 			player.getCapability(ToamodModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(cap -> {
 				switch (skillType) {
 					case COMBAT :
-						cap.skillAttackLvl++;
-						cap.skillAttackXp -= XpForLevelUp[skillLvl];
+						cap.skillCombatLvl++;
+						cap.skillCombatXp -= XpForLevelUp[skillLvl];
 						break;
 					case MINING :
-						cap.skillDefenseLvl++;
-						cap.skillDefenseXp -= XpForLevelUp[skillLvl];
+						cap.skillMiningLvl++;
+						cap.skillMiningXp -= XpForLevelUp[skillLvl];
 						break;
 					case MAGIC :
 						cap.skillMagicLvl++;
@@ -128,7 +128,7 @@ public final class ToaSkillHandler {
 				printSkillUpMsg(player, skillLvl + 1, skillType);
 				//add player xp depending on skill-lvl
 				capability.xp += 10 * Math.ceil((double) skillLvl / 10.0);
-				ChkPlayerLvlLevelUpProcedure.execute(player);
+				ChkPlayerLvlLevelUpProcedure.execute(player); // TF IS THAT??????????????????????????????
 				capability.syncPlayerVariables(player);
 			});
 		}
@@ -177,27 +177,31 @@ public final class ToaSkillHandler {
 	 * @return the list of txt lines with each representing a reward (or multiple in case of enchants unlocked)
 	 */
 	public static List<String> getSkillRewardStrings(int lvl, SkillType skillType) {
+		if (lvl <= 0)
+			return null;
 		return switch (skillType) {
-			case COMBAT -> getAtkRewardStrings(lvl);
-			case MINING -> getDefRewardStrings(lvl);
+			case COMBAT -> getCombatRewardStrings(lvl);
+			case MINING -> getMiningRewardStrings(lvl);
 			case MAGIC -> getMagRewardStrings(lvl);
 			case COOKING -> getCookRewardStrings(lvl);
 			default -> null;
 		};
 	}
 
-	private static List<String> getAtkRewardStrings(int lvl) {
+	private static List<String> getCombatRewardStrings(int lvl) {
 		ArrayList<String> rewards = new ArrayList<>();
+
 		//Überlegung: Nicht einzelne Lvl von Enchants unlocken, sondern ganzes Enchant (alle Lvl) => Dann aber maybe im Magic Skill
 		switch (lvl) {
 			case 1 :
-				addRewRecipe(rewards, new IronSwordItem());
+				addRewRecipe(rewards, ToamodModItems.IRON_SWORD.get());
+				System.out.println("	-Add Reward Iron Sword: "+ToamodModItems.IRON_SWORD.get().toString());
 				break;
 			case 2 :
-				addRewRecipe(rewards, new HardenedIronSwordItem());
+				addRewRecipe(rewards, ToamodModItems.HARDENED_IRON_SWORD.get());
 				break;
 			case 3 :
-				addRewRecipe(rewards, new GoldenSwordItem());
+				addRewRecipe(rewards, ToamodModItems.GOLDEN_SWORD.get());
 				break;
 			case 4 :
 				//addRewRecipe(rewards, MithrilSwordItem::new);
@@ -209,11 +213,11 @@ public final class ToaSkillHandler {
 		rewards.add("§8- §7+§c" + statIncrease + " §7Strength");
 		rewards.add("§8- §7+§b" + statIncrease + " §7Intelligence");
 		rewards.add("§8- §7+§41% §7Crit Rate");
-		rewards.add("§8- §b+"+(10 * Math.ceil((double) lvl / 10.0))+" TOA XP");
+		rewards.add("§8- §b+" + (int)(10 * Math.ceil((double) lvl / 10.0)) + " TOA XP");
 		return rewards;
 	}
 
-	private static List<String> getDefRewardStrings(int lvl) {
+	private static List<String> getMiningRewardStrings(int lvl) {
 		ArrayList<String> rewards = new ArrayList<>();
 		switch (lvl) {
 			case 1 :
@@ -228,13 +232,14 @@ public final class ToaSkillHandler {
 			case 4 :
 				//addRewRecipe(rewards, MithrilArmorItem::new);
 			default :
+				break;
 		}
 		rewards.add("§8- §7+§6" + CorRewOnLvlUp[lvl - 1]);
 		int statIncrease = 5 * (lvl / 5 + 1);
 		rewards.add("§8- §7+§e" + statIncrease + " §7Armor");
 		rewards.add("§8- §7+§9" + statIncrease + " §7Magic Res");
 		rewards.add("§8- §7+§c5 §7Health");
-		rewards.add("§8- §b+"+(10 * Math.ceil((double) lvl / 10.0))+" TOA XP");
+		rewards.add("§8- §b+" + (int) (10 * Math.ceil((double) lvl / 10.0)) + " TOA XP");
 		return rewards;
 	}
 
@@ -244,36 +249,46 @@ public final class ToaSkillHandler {
 			case 1 :
 				addRewEnchant(rewards, new SharpnessEnchantment());
 				addRewEnchant(rewards, new PowerfulEnchantment());
+				break;
 			case 2 :
 				addRewEnchant(rewards, new ProtectionEnchantment());
 				addRewEnchant(rewards, new MagicProtectionEnchantment());
+				break;
 			case 3 :
 				addRewEnchant(rewards, new ScavengerEnchantment());
 				addRewEnchant(rewards, new ManaflowEnchantment());
+				break;
 			case 4 :
 				addRewEnchant(rewards, new GrowthEnchantment());
+				break;
 			case 5 :
 				addRewEnchant(rewards, new CriticalEnchantment());
 				addRewEnchant(rewards, new FortuneEnchantment());
+				break;
 			case 6 :
 				addRewEnchant(rewards, new IgniteEnchantment());
 				addRewEnchant(rewards, new ShinyEnchantment());
+				break;
 			case 7 :
 				addRewEnchant(rewards, new ExecutingEnchantment());
 				addRewEnchant(rewards, new SpikesEnchantment());
+				break;
 			case 10 :
 				addRewEnchant(rewards, new VampirismEnchantment());
+				break;
 			case 12 :
 				addRewEnchant(rewards, new FocusEnchantment());
+				break;
 			case 15 :
 				addRewEnchant(rewards, new DivineGiftEnchantment());
+				break;
 			case 16 :
 			default :
 		}
 		rewards.add("§8- §7+§6" + CorRewOnLvlUp[lvl - 1]);
 		int statIncrease = 5 * (lvl / 5 + 1);
 		rewards.add("§8- §7+§3" + statIncrease + " §7Wisdom");
-		rewards.add("§8- §b+"+(10 * Math.ceil((double) lvl / 10.0))+" TOA XP");
+		rewards.add("§8- §b+" + (int) (10 * Math.ceil((double) lvl / 10.0)) + " TOA XP");
 		return rewards;
 	}
 
@@ -281,7 +296,7 @@ public final class ToaSkillHandler {
 		ArrayList<String> rewards = new ArrayList<>();
 		//COOMING SOON -> TODO
 		rewards.add("§8- §7+§c5 §7Health");
-		rewards.add("§8- §b+"+(10 * Math.ceil((double) lvl / 10.0)) + " TOA XP");
+		rewards.add("§8- §b+" + (10 * Math.ceil((double) lvl / 10.0)) + " TOA XP");
 		return rewards;
 	}
 
@@ -292,7 +307,7 @@ public final class ToaSkillHandler {
 	 * @param the item that is unlocked (the recipe of the item is added)
 	 */
 	private static void addRewRecipe(List<String> rewards, Item item) {
-		rewards.add("§8- " + (new ItemStack(item)).getDisplayName() + " §7recipe unlocked");
+		rewards.add("§8- " + (new ItemStack(item)).getHoverName().getString() + " §7recipe unlocked");
 	}
 
 	/**
@@ -310,12 +325,9 @@ public final class ToaSkillHandler {
 			return;
 		ToaFormats.printSeperationLine(player);
 		ToaFormats.printEmptyLine(player);
-
 		player.displayClientMessage(Component.literal("§3" + skillType.Name + " Skill:"), false);
-		player.displayClientMessage(Component.literal("§6" + (newLvl - 1) + " §3-> § 6§l" + newLvl), false);
-
+		player.displayClientMessage(Component.literal("§6" + (newLvl - 1) + " §3-> §6§l" + newLvl), false);
 		ToaFormats.printEmptyLine(player);
-
 		player.displayClientMessage(Component.literal("§3Rewards:"), false);
 		List<String> rewards = getSkillRewardStrings(newLvl, skillType);
 		if (rewards == null)
@@ -323,9 +335,7 @@ public final class ToaSkillHandler {
 		for (int i = 0; i < rewards.size(); i++) {
 			player.displayClientMessage(Component.literal(rewards.get(i)), false);
 		}
-
 		ToaFormats.printEmptyLine(player);
 		ToaFormats.printSeperationLine(player);
 	}
-
 }

@@ -17,12 +17,12 @@ import java.util.Comparator;
 
 public class ControlBarrierTickProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z) {
-		double reqBossesDEf = 0;
-		double reqPlyLvl = 0;
-		double reqAtkSkill = 0;
-		double reqDefSkill = 0;
-		double reqMagicSkill = 0;
 		boolean plyFound = false;
+		double reqPlyLvl = 0;
+		double reqMagicSkill = 0;
+		double reqComSkill = 0;
+		double reqMiningSkill = 0;
+		double reqBossesDef = 0;
 		{
 			final Vec3 _center = new Vec3(x, y, z);
 			List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(6 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
@@ -33,7 +33,7 @@ public class ControlBarrierTickProcedure {
 			}
 		}
 		if (!plyFound) {
-			reqBossesDEf = new Object() {
+			reqBossesDef = new Object() {
 				public double getValue(LevelAccessor world, BlockPos pos, String tag) {
 					BlockEntity blockEntity = world.getBlockEntity(pos);
 					if (blockEntity != null)
@@ -49,22 +49,22 @@ public class ControlBarrierTickProcedure {
 					return -1;
 				}
 			}.getValue(world, BlockPos.containing(x, y, z), "reqPlyLvl");
-			reqAtkSkill = new Object() {
+			reqComSkill = new Object() {
 				public double getValue(LevelAccessor world, BlockPos pos, String tag) {
 					BlockEntity blockEntity = world.getBlockEntity(pos);
 					if (blockEntity != null)
 						return blockEntity.getPersistentData().getDouble(tag);
 					return -1;
 				}
-			}.getValue(world, BlockPos.containing(x, y, z), "reqAtkSkill");
-			reqDefSkill = new Object() {
+			}.getValue(world, BlockPos.containing(x, y, z), "reqComSkill");
+			reqMiningSkill = new Object() {
 				public double getValue(LevelAccessor world, BlockPos pos, String tag) {
 					BlockEntity blockEntity = world.getBlockEntity(pos);
 					if (blockEntity != null)
 						return blockEntity.getPersistentData().getDouble(tag);
 					return -1;
 				}
-			}.getValue(world, BlockPos.containing(x, y, z), "reqDefSkill");
+			}.getValue(world, BlockPos.containing(x, y, z), "reqMiningSkill");
 			reqMagicSkill = new Object() {
 				public double getValue(LevelAccessor world, BlockPos pos, String tag) {
 					BlockEntity blockEntity = world.getBlockEntity(pos);
@@ -79,7 +79,7 @@ public class ControlBarrierTickProcedure {
 				BlockEntity _blockEntity = world.getBlockEntity(_bp);
 				BlockState _bs = world.getBlockState(_bp);
 				if (_blockEntity != null)
-					_blockEntity.getPersistentData().putDouble("reqBossesDef", reqBossesDEf);
+					_blockEntity.getPersistentData().putDouble("reqBossesDef", reqBossesDef);
 				if (world instanceof Level _level)
 					_level.sendBlockUpdated(_bp, _bs, _bs, 3);
 			}
@@ -97,7 +97,7 @@ public class ControlBarrierTickProcedure {
 				BlockEntity _blockEntity = world.getBlockEntity(_bp);
 				BlockState _bs = world.getBlockState(_bp);
 				if (_blockEntity != null)
-					_blockEntity.getPersistentData().putDouble("reqAtkSkill", reqAtkSkill);
+					_blockEntity.getPersistentData().putDouble("reqComSkill", reqComSkill);
 				if (world instanceof Level _level)
 					_level.sendBlockUpdated(_bp, _bs, _bs, 3);
 			}
@@ -106,7 +106,7 @@ public class ControlBarrierTickProcedure {
 				BlockEntity _blockEntity = world.getBlockEntity(_bp);
 				BlockState _bs = world.getBlockState(_bp);
 				if (_blockEntity != null)
-					_blockEntity.getPersistentData().putDouble("reqDefSkill", reqDefSkill);
+					_blockEntity.getPersistentData().putDouble("reqMiningSkill", reqMiningSkill);
 				if (world instanceof Level _level)
 					_level.sendBlockUpdated(_bp, _bs, _bs, 3);
 			}

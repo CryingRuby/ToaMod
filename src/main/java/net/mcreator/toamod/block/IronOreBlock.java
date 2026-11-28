@@ -26,8 +26,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 
 import net.mcreator.toamod.procedures.IronOreDestroyedProcedure;
+import net.mcreator.toamod.ToaMineable;
 
-public class IronOreBlock extends Block {
+public class IronOreBlock extends Block implements ToaMineable {
 	public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 	public static final EnumProperty<AttachFace> FACE = FaceAttachedHorizontalDirectionalBlock.FACE;
 
@@ -76,5 +77,15 @@ public class IronOreBlock extends Block {
 		boolean retval = super.onDestroyedByPlayer(blockstate, world, pos, entity, willHarvest, fluid);
 		IronOreDestroyedProcedure.execute(world, pos.getX(), pos.getY(), pos.getZ(), blockstate);
 		return retval;
+	}
+
+	@Override
+	public int getMineXp(){
+		return 5;
+	}
+
+	@Override
+	public int getRespawnTime(){
+		return 30;
 	}
 }

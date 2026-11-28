@@ -63,15 +63,21 @@ public class ForgerReforgeMenu extends ToaAbstractContainerRemovable implements 
 	 */
 	public ForgerReforgeMenu(int id, Inventory inv, FriendlyByteBuf extraData, ItemStack boundItem) {
 		this(id, inv, extraData);
-
 		//transfer mofifying item from prior gui   -> throws NullPointerException if called without the ItemStack Gui interface
-		((Slot) customSlots.get(0)).set(boundItem);
+		((Slot) customSlots.get(nonVItemSlot)).set(boundItem);
+		
 		refreshVisualItems();
-		((Slot) customSlots.get(slotCount-1)).set(getBackVItem());
+		((Slot) customSlots.get(slotCount - 1)).set(getBackVItem());
+
+		System.out.println("After Init-Internal");
+		printInternalItems();
+		slotChanged(1, 0, 0)
+		
 	}
+
 	public ForgerReforgeMenu(int id, Inventory inv, FriendlyByteBuf extraData) {
 		super(ToamodModMenus.FORGER_REFORGE.get(), id, 14, 0);
-		System.out.println("ForgerReforges - after super called. slotCount: "+slotCount);
+		System.out.println("ForgerReforges - after super called. slotCount: " + slotCount);
 		this.entity = inv.player;
 		this.world = inv.player.level();
 		this.internal = new ItemStackHandler(slotCount);
@@ -83,6 +89,7 @@ public class ForgerReforgeMenu extends ToaAbstractContainerRemovable implements 
 			this.z = pos.getZ();
 			access = ContainerLevelAccess.create(world, pos);
 		}
+
 		if (pos != null) {
 			if (extraData.readableBytes() == 1) { // bound to item
 				byte hand = extraData.readByte();
@@ -127,22 +134,22 @@ public class ForgerReforgeMenu extends ToaAbstractContainerRemovable implements 
 
 					@Override
 					public boolean mayPlace(ItemStack stack) {
-						return false; 
+						return false;
+
 					}
 
 					@Override
 					public void onTake(Player entity, ItemStack stack) {
 						super.onTake(entity, stack);
 						slotChanged(slot, 1, 0);
-					}				
+					}
+
 				}));
 
-				
 			}
 		}
-
-		this.customSlots.put(slotCount-1, this.addSlot(new SlotItemHandler(internal, slotCount-1, 35, 57) {
-			private final int slot = slotCount-1;
+		this.customSlots.put(slotCount - 1, this.addSlot(new SlotItemHandler(internal, slotCount - 1, 35, 57) {
+			private final int slot = slotCount - 1;
 
 			@Override
 			public boolean mayPlace(ItemStack stack) {
@@ -156,21 +163,20 @@ public class ForgerReforgeMenu extends ToaAbstractContainerRemovable implements 
 			}
 		}));
 
-		
 		for (int si = 0; si < 3; ++si)
 			for (int sj = 0; sj < 9; ++sj)
 				this.addSlot(new Slot(inv, sj + (si + 1) * 9, 0 + 8 + sj * 18, 0 + 84 + si * 18));
 		for (int si = 0; si < 9; ++si)
 			this.addSlot(new Slot(inv, si, 0 + 8 + si * 18, 0 + 142));
-
 	}
 
-	/*public ForgerReforgeMenu(int id, Inventory inv, FriendlyByteBuf extraData, ItemStack boundItem) {
-		this(id, inv, extraData);
-		//transfer mofifying item from prior gui   -> throws NullPointerException if called without the ItemStack Gui interface
-		((Slot) customSlots.get(0)).set(boundItem);
-		refreshVisualItems();
-	}*/
+	private void printInternalItems(){
+		System.out.println("----------------------internal---------------------------");
+		for (int i = 0; i < internal.getSlots(); i++){
+			System.out.println(internal.getStackInSlot(i).getItem());
+		}
+		System.out.println("---------------------------------------------------------");
+	}
 
 	@Override
 	public boolean stillValid(Player player) {
@@ -261,34 +267,24 @@ public class ForgerReforgeMenu extends ToaAbstractContainerRemovable implements 
 		return flag;
 	}
 
-	private void slotChanged(int slotid, int ctype, int meta) {	
+	private void slotChanged(int slotid, int ctype, int meta) {
+	
 		if (world.isClientSide())
 			return;
-
 		clearIllegalVItems(entity);
 		
 		BlockPos _bpos = BlockPos.containing(x, y, z);
-		ItemStack boundItem = ((Slot) customSlots.get(0)).getItem();
+		final ItemStack boundItem = ((Slot) customSlots.get(nonVItemSlot)).getItem();
+		
 		if (slotid == 0 || slotid == slotCount-1) {
 			setExitedByESC(false);
-			NetworkHooks.openScreen((ServerPlayer) entity, new MenuProvider() {
-				@Override
-				public Component getDisplayName() {
-					return Component.literal("ForgerReforge");
-				}
-
-				@Override
-				public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
-					return new ForgerGuiMenu(id, inventory, new FriendlyByteBuf(Unpooled.buffer()).writeBlockPos(_bpos), boundItem);
-				}
-			}, _bpos);
+			
+			NetworkHooks.openScreen((ServerPlayer) entity, createMenuToOpen("Forger", _bpos, ForgerGuiMenu.class, boundItem), _bpos);
 			return;
 		}
 		//other slots -> change Reforges
-
 		ReforgeType appliedReforge = ReforgeType.getByName(boundItem.getOrCreateTag().getCompound("Upgrades").getString("reforge"));
 		ReforgeType[] possibleReforges = ReforgeType.getAllByType(ToaItemType.getByName(boundItem.getOrCreateTag().getString("type")));
-
 		//apply cost
 		int bItemRarity = ((Slot) customSlots.get(0)).getItem().getOrCreateTag().getInt("rarity");
 		int playerCor = StatHandler.getPlayerCor(entity);
@@ -296,16 +292,15 @@ public class ForgerReforgeMenu extends ToaAbstractContainerRemovable implements 
 		gemItem.getOrCreateTag().putString("reforge", possibleReforges[slotid - 1].getName());
 		boolean hasGemItem = entity.getInventory().findSlotMatchingItem(gemItem) > -1;
 		
-		if (slotid > possibleReforges.length || !(entity instanceof ServerPlayer) || playerCor < possibleReforges[slotid - 1].getApplyCost(bItemRarity) || !hasGemItem || appliedReforge == possibleReforges[slotid - 1]){
-			refreshVisualItems(slotid - 1, slotid);
+		if (slotid > possibleReforges.length || !(entity instanceof ServerPlayer) || playerCor < possibleReforges[slotid - 1].getApplyCost(bItemRarity) || !hasGemItem || appliedReforge == possibleReforges[slotid - 1]){
+			//refreshVisualItems(slotid - 1, slotid);
+			refreshVisualItems();
 			return;
 		}
 			
-
 		//apply apply-cost
 		StatHandler.addPlayerCor(entity, -1 * possibleReforges[slotid - 1].getApplyCost(bItemRarity));
 		entity.getInventory().items.get(entity.getInventory().findSlotMatchingItem(gemItem)).shrink(1);
-		//TO-DO remove gemItem
 			
 		//remove stats from current reforge
 		if (appliedReforge != null) {
@@ -324,22 +319,14 @@ public class ForgerReforgeMenu extends ToaAbstractContainerRemovable implements 
 		//Refresh Item lore to display changes
 		CustomNbtHandler.setLoreOfItem(boundItem);
 		setExitedByESC(false);
-		NetworkHooks.openScreen((ServerPlayer) entity, new MenuProvider() {
-			@Override
-			public Component getDisplayName() {
-				return Component.literal("ForgerReforge");
-			}
 
-			@Override
-			public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
-				return new ForgerGuiMenu(id, inventory, new FriendlyByteBuf(Unpooled.buffer()).writeBlockPos(_bpos), boundItem);
-			}
-		}, _bpos);
+		MenuProvider menu = createMenuToOpen("ForgerGui", _bpos, ForgerGuiMenu.class, boundItem);
+		NetworkHooks.openScreen((ServerPlayer) entity, menu, _bpos);
 	}
 
 	public int getSizeReforges() {
-		ItemStack boundItem = ((Slot) customSlots.get(0)).getItem();
-		if(boundItem.isEmpty())
+		ItemStack boundItem = ((Slot) customSlots.get(nonVItemSlot)).getItem();
+		if (boundItem.isEmpty())
 			return 0;
 		return ReforgeType.getAllByType(ToaItemType.getByName(boundItem.getOrCreateTag().getString("type"))).length;
 	}
@@ -349,12 +336,15 @@ public class ForgerReforgeMenu extends ToaAbstractContainerRemovable implements 
 	}
 
 	/**
-	 * refreshes the visual items from slot begin (inclusive) to end (exclusive)
+	 * refreshes the visual items from visual item slot begin (inclusive) to end (exclusive)
 	 * @param inclusive
 	 * @param exclusive
 	 */
 	private void refreshVisualItems(int begin, int end) {
-		ItemStack boundItem = ((Slot) customSlots.get(0)).getItem();
+		if (world.isClientSide())
+			return;
+	
+		ItemStack boundItem = ((Slot) customSlots.get(nonVItemSlot)).getItem();
 		//boundItem should never be null/non-existing
 		if (boundItem == null || boundItem.getItem() == Items.AIR || begin < 0 || end < -1)
 			return;
@@ -394,7 +384,6 @@ public class ForgerReforgeMenu extends ToaAbstractContainerRemovable implements 
 				gemItem.getOrCreateTag().putString("reforge", possibleReforges[i].getName());
 				boolean hasGemItem = entity.getInventory().findSlotMatchingItem(gemItem) > -1;
 				System.out.println("player-cor: " + playerCor + " hasGemItemInInv: " + hasGemItem);
-
 				lore.add(StringTag.valueOf(StringTag.quoteAndEscape("§8- §6" + possibleReforges[i].getApplyCost(rarity) + " Cor " + ToaFormats.indicatorByBool(playerCor >= possibleReforges[i].getApplyCost(rarity)))));
 				lore.add(StringTag.valueOf(StringTag.quoteAndEscape("§8- §71x §fGemstone (§7" + ToaFormats.firstCharToUpper(possibleReforges[i].getName()) + "§f) " + ToaFormats.indicatorByBool(hasGemItem))));
 			}
@@ -403,11 +392,15 @@ public class ForgerReforgeMenu extends ToaAbstractContainerRemovable implements 
 			setItem.getOrCreateTag().put("display", display);
 			setItem.setHoverName(Component.literal("§r§fGemstone (§7" + ToaFormats.firstCharToUpper(possibleReforges[i].getName()) + "§r§f)"));
 			setItem.getOrCreateTag().putBoolean("delete", true);
-			System.out.println("	set reforge-item in slot: "+ (i+1));
-			((Slot) customSlots.get(i + 1)).set(setItem.copy());
+			System.out.println("	set reforge-item in slot: " + (i + 1));
 			
+			((Slot) customSlots.get(i + 1)).set(setItem.copy());
+
 		}
 		entity.containerMenu.broadcastChanges();
+
+		System.out.println("After Refresh Visuals");
+		printInternalItems();
 	}
 
 	/**
@@ -415,26 +408,22 @@ public class ForgerReforgeMenu extends ToaAbstractContainerRemovable implements 
 	 */
 	@Override
 	public void removed(Player playerIn) {
-		if(world.isClientSide())
+		if (world.isClientSide())
 			return;
 		super.removed(playerIn);
 		if (playerIn instanceof ServerPlayer serverPlayer && serverPlayer.hasDisconnected()) {
-			playerIn.drop(internal.extractItem(0, internal.getStackInSlot(0).getCount(), false), false);
+			playerIn.drop(internal.extractItem(nonVItemSlot, internal.getStackInSlot(nonVItemSlot).getCount(), false), false);
 		}
-
-		if(isExitedByESC()){
-			playerIn.getInventory().placeItemBackInInventory(internal.extractItem(0, internal.getStackInSlot(nonVItemSlot).getCount(), false));
-			((Slot) customSlots.get(0)).set(ItemStack.EMPTY);
+		if (isExitedByESC()) {
+			playerIn.getInventory().placeItemBackInInventory(internal.extractItem(nonVItemSlot, internal.getStackInSlot(nonVItemSlot).getCount(), false));
+			((Slot) customSlots.get(nonVItemSlot)).set(ItemStack.EMPTY);
 		}
 		for (int i = 1; i < slotCount; i++) {
 			((Slot) customSlots.get(i)).set(ItemStack.EMPTY);
 		}
 	}
 
-
 	public Map<Integer, Slot> get() {
 		return customSlots;
 	}
-
-
 }

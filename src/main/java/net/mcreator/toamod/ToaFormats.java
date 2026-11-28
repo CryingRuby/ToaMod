@@ -46,10 +46,10 @@ public final class ToaFormats {
 	 * 1_000_000_000 -> 1b (für number >= 1_000_000_000)
 	 */
 	public static String formatWholeNumber(int number){
-		double[] prec = {1e9, 1e6, 1e4};
+		double[] prec = {1e9, 1e6, 1e3};
 		for(int i = 0; i < prec.length; i++){
 			if(number / prec[i] > 1-4e-14)
-				return (new java.text.DecimalFormat("##.##")).format(number / prec[i]) + NumberSymbols[prec.length-i];
+				return (new java.text.DecimalFormat("##.##")).format(number / prec[i]) + NumberSymbols[prec.length - 1 - i];
 		}
 		
 		return ""+number;

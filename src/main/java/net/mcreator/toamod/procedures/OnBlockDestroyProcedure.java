@@ -37,8 +37,10 @@ public class OnBlockDestroyProcedure {
 			return;
 		ToaSkillHandler.addSkillXP(player, mineXp, ToaSkillHandler.SkillType.MINING);
 		ToaMilestoneHandler.addStatToMile(player, 1, ToaMilestoneHandler.MilestoneType.DWARFS_WAY);
+		
 		ToamodModVariables.PlayerVariables capability = player.getCapability(ToamodModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new ToamodModVariables.PlayerVariables());
-		int skillNeededXp = (capability.skillDefenseLvl < ToaSkillHandler.MaxSkillLevel) ? ToaSkillHandler.XpForLevelUp[ ((int) capability.skillDefenseLvl) + 1] : 0;
-		player.displayClientMessage(Component.literal(("\u00A7a+" + mineXp + " Defense Skill Xp (" + capability.skillDefenseXp + "/" + skillNeededXp + ")\u00A7r")), true);
+		int skillNeededXp = (capability.skillMiningLvl < ToaSkillHandler.MaxSkillLevel) ? ToaSkillHandler.XpForLevelUp[ ((int) capability.skillMiningLvl)] : 0;
+		
+		player.displayClientMessage(Component.literal(("\u00A7a+" + mineXp + " Defense Skill Xp (" + capability.skillMiningXp + "/" + skillNeededXp + ")\u00A7r")), true);
 	}
 }

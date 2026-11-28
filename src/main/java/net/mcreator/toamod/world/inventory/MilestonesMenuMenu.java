@@ -1,6 +1,7 @@
 
 package net.mcreator.toamod.world.inventory;
 
+import net.minecraftforge.network.NetworkHooks;
 import net.minecraftforge.items.SlotItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
 import net.minecraftforge.items.IItemHandler;
@@ -8,6 +9,7 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.ContainerLevelAccess;
@@ -15,17 +17,26 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.core.BlockPos;
 
+import net.mcreator.toamod.network.ToamodModVariables;
 import net.mcreator.toamod.init.ToamodModMenus;
+import net.mcreator.toamod.ToaSkillHandler;
+import net.mcreator.toamod.ToaMilestoneHandler;
+import net.mcreator.toamod.ToaFormats;
+import net.mcreator.toamod.ToaAbstractContainerRemovable;
 
 import java.util.function.Supplier;
 import java.util.Map;
 import java.util.HashMap;
 
-public class MilestonesMenuMenu extends AbstractContainerMenu implements Supplier<Map<Integer, Slot>> {
+public class MilestonesMenuMenu extends ToaAbstractContainerRemovable implements Supplier<Map<Integer, Slot>> {
 	public final static HashMap<String, Object> guistate = new HashMap<>();
 	public final Level world;
 	public final Player entity;
@@ -39,10 +50,10 @@ public class MilestonesMenuMenu extends AbstractContainerMenu implements Supplie
 	private BlockEntity boundBlockEntity = null;
 
 	public MilestonesMenuMenu(int id, Inventory inv, FriendlyByteBuf extraData) {
-		super(ToamodModMenus.MILESTONES_MENU.get(), id);
+		super(ToamodModMenus.MILESTONES_MENU.get(), id, 5);
 		this.entity = inv.player;
 		this.world = inv.player.level();
-		this.internal = new ItemStackHandler(5);
+		this.internal = new ItemStackHandler(slotCount);
 		BlockPos pos = null;
 		if (extraData != null) {
 			pos = extraData.readBlockPos();
@@ -77,39 +88,52 @@ public class MilestonesMenuMenu extends AbstractContainerMenu implements Supplie
 					});
 			}
 		}
-		this.customSlots.put(0, this.addSlot(new SlotItemHandler(internal, 0, 37, 16) {
-			private final int slot = 0;
+		for (int i = 0; i < 2; i++) {
+			final int slotid = i;
+			this.customSlots.put(slotid, this.addSlot(new SlotItemHandler(internal, slotid, 44 + 18 * i, 12) {
+				private final int slot = slotid;
 
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(1, this.addSlot(new SlotItemHandler(internal, 1, 64, 16) {
-			private final int slot = 1;
+				@Override
+				public boolean mayPlace(ItemStack stack) {
+					return false;
+				}
 
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(2, this.addSlot(new SlotItemHandler(internal, 2, 93, 16) {
-			private final int slot = 2;
+				@Override
+				public void onTake(Player entity, ItemStack stack) {
+					super.onTake(entity, stack);
+					slotChanged(slot, 1, 0);
+				}
+			}));
+		}
+		for (int i = 0; i < 2; i++) {
+			final int slotid = i + 2;
+			this.customSlots.put(slotid, this.addSlot(new SlotItemHandler(internal, slotid, 98 + 18 * i, 12) {
+				private final int slot = slotid;
 
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(3, this.addSlot(new SlotItemHandler(internal, 3, 121, 16) {
-			private final int slot = 3;
-		}));
-		this.customSlots.put(4, this.addSlot(new SlotItemHandler(internal, 4, 79, 51) {
+				@Override
+				public boolean mayPlace(ItemStack stack) {
+					return false;
+				}
+
+				@Override
+				public void onTake(Player entity, ItemStack stack) {
+					super.onTake(entity, stack);
+					slotChanged(slot, 1, 0);
+				}
+			}));
+		}
+		this.customSlots.put(4, this.addSlot(new SlotItemHandler(internal, 4, 80, 48) {
 			private final int slot = 4;
 
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return false;
+			}
+
+			@Override
+			public void onTake(Player entity, ItemStack stack) {
+				super.onTake(entity, stack);
+				slotChanged(slot, 1, 0);
 			}
 		}));
 		for (int si = 0; si < 3; ++si)
@@ -117,6 +141,8 @@ public class MilestonesMenuMenu extends AbstractContainerMenu implements Supplie
 				this.addSlot(new Slot(inv, sj + (si + 1) * 9, 0 + 8 + sj * 18, 0 + 84 + si * 18));
 		for (int si = 0; si < 9; ++si)
 			this.addSlot(new Slot(inv, si, 0 + 8 + si * 18, 0 + 142));
+		
+		refreshVisualItems();
 	}
 
 	@Override
@@ -130,38 +156,6 @@ public class MilestonesMenuMenu extends AbstractContainerMenu implements Supplie
 				return this.boundEntity.isAlive();
 		}
 		return true;
-	}
-
-	@Override
-	public ItemStack quickMoveStack(Player playerIn, int index) {
-		ItemStack itemstack = ItemStack.EMPTY;
-		Slot slot = (Slot) this.slots.get(index);
-		if (slot != null && slot.hasItem()) {
-			ItemStack itemstack1 = slot.getItem();
-			itemstack = itemstack1.copy();
-			if (index < 5) {
-				if (!this.moveItemStackTo(itemstack1, 5, this.slots.size(), true))
-					return ItemStack.EMPTY;
-				slot.onQuickCraft(itemstack1, itemstack);
-			} else if (!this.moveItemStackTo(itemstack1, 0, 5, false)) {
-				if (index < 5 + 27) {
-					if (!this.moveItemStackTo(itemstack1, 5 + 27, this.slots.size(), true))
-						return ItemStack.EMPTY;
-				} else {
-					if (!this.moveItemStackTo(itemstack1, 5, 5 + 27, false))
-						return ItemStack.EMPTY;
-				}
-				return ItemStack.EMPTY;
-			}
-			if (itemstack1.getCount() == 0)
-				slot.set(ItemStack.EMPTY);
-			else
-				slot.setChanged();
-			if (itemstack1.getCount() == itemstack.getCount())
-				return ItemStack.EMPTY;
-			slot.onTake(playerIn, itemstack1);
-		}
-		return itemstack;
 	}
 
 	@Override
@@ -240,39 +234,104 @@ public class MilestonesMenuMenu extends AbstractContainerMenu implements Supplie
 		return flag;
 	}
 
+	private void slotChanged(int slotid, int ctype, int meta) {
+		if (world.isClientSide())
+			return;
+		clearIllegalVItems(entity);
+		BlockPos _bpos = BlockPos.containing(x, y, z);
+		MenuProvider menu = null;
+		switch (slotid) {
+			case 0 :
+				menu = createMenuToOpen("ReaperMilestoneRewardGUI", _bpos, ReaperMilestoneRewardGUIMenu.class);
+				break;
+			case 1 :
+				menu = createMenuToOpen("DwarfMilestoneRewardGUI", _bpos, DwarfMilestoneRewardGUIMenu.class);
+				break;
+			case 2 :
+				//menu = createMenuToOpen("TODO", _bpos, TODO.class);
+				break;
+			case 3 :
+				//menu = createMenuToOpen("TODO", _bpos, TODO.class);
+				break;
+			case 4 :
+				menu = createMenuToOpen("PlayerProfile", _bpos, PlayerProfileMenu.class);
+				break;
+			default :
+				return;
+		}
+		if (menu != null) {
+			System.out.println("Open Screen");
+			NetworkHooks.openScreen((ServerPlayer) entity, menu, _bpos);
+		}
+		//temp for now since there are comming soon v items
+		refreshVisualItems();
+	}
+
+	private void refreshVisualItems() {
+		ItemStack setItem = null;
+		ListTag lore = new ListTag();
+		{
+			ToamodModVariables.PlayerVariables plyVars = entity.getCapability(ToamodModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new ToamodModVariables.PlayerVariables());
+			//Path of the Reaper
+			{
+				setItem = new ItemStack(Items.NETHERITE_SWORD);
+				setVSkillItemTxt(setItem, lore, ToaMilestoneHandler.MilestoneType.PATH_OF_THE_REAPER, (int) plyVars.combatMilestoneLvl, plyVars.totalMobsKilled);
+				finalizeVItem(setItem, 0, lore);
+			}
+			//Dwarfs Way
+			{
+				setItem = new ItemStack(Items.NETHERITE_PICKAXE);
+				lore = new ListTag();
+				setVSkillItemTxt(setItem, lore, ToaMilestoneHandler.MilestoneType.DWARFS_WAY, (int) plyVars.miningMilestoneLvl, plyVars.totalOresMined);
+				finalizeVItem(setItem, 1, lore);
+			}
+			//Magic Milestone
+			{
+				setItem = new ItemStack(Items.BARRIER);
+				setItem.setHoverName(Component.literal("§4§lCOMING SOON"));
+				setItem.getOrCreateTag().putBoolean("delete", true);
+				((Slot) customSlots.get(2)).set(setItem);
+			}
+			//Cooking Milestone
+			{
+				setItem = new ItemStack(Items.BARRIER);
+				setItem.setHoverName(Component.literal("§4§lCOMING SOON"));
+				setItem.getOrCreateTag().putBoolean("delete", true);
+				((Slot) customSlots.get(3)).set(setItem);
+			}
+			setItem = getBackVItem();
+			setItem.getOrCreateTag().putBoolean("delete", true);
+			((Slot) customSlots.get(4)).set(setItem);
+		}
+	}
+
+	private void finalizeVItem(ItemStack setItem, int setSlot, ListTag lore) {
+		lore.add(StringTag.valueOf(StringTag.quoteAndEscape(" ")));
+		lore.add(StringTag.valueOf(StringTag.quoteAndEscape("§eClick to view")));
+		setItem.getOrCreateTag().getCompound("display").put("Lore", lore);
+		setItem.getOrCreateTag().putInt("HideFlags", 3);
+		setItem.getOrCreateTag().putBoolean("delete", true);
+		((Slot) customSlots.get(setSlot)).set(setItem);
+	}
+
+	private void setVSkillItemTxt(ItemStack setItem, ListTag lore, ToaMilestoneHandler.MilestoneType milestoneType, int milestoneLvl, double milestoneValue) {
+		double progress = milestoneValue / (double) milestoneType.StatsToLvlUp[milestoneLvl];
+		setItem.setHoverName(Component.literal("§9" + milestoneType.Name + " " + ToaFormats.RomanNumbers[milestoneLvl]));
+		lore.add(StringTag.valueOf(StringTag.quoteAndEscape("")));
+		lore.add(StringTag.valueOf(StringTag.quoteAndEscape(milestoneType.Description)));
+		lore.add(StringTag.valueOf(StringTag.quoteAndEscape("")));
+		lore.add(StringTag.valueOf(StringTag.quoteAndEscape("§7Progress to Level " + ToaFormats.RomanNumbers[milestoneLvl + 1] + ": §e" + ToaFormats.doubleToString(progress * 100) + "%")));
+		lore.add(StringTag.valueOf(
+				StringTag.quoteAndEscape(ToaFormats.getPercentageLine(Math.min(progress, 1), 16) + " §e" + ToaFormats.formatWholeNumber((int) Math.floor(milestoneValue)) + "§6/§e" + ToaFormats.formatWholeNumber(milestoneType.StatsToLvlUp[milestoneLvl]))));
+	}
+
 	@Override
 	public void removed(Player playerIn) {
+		if (world.isClientSide())
+			return;
 		super.removed(playerIn);
-		if (!bound && playerIn instanceof ServerPlayer serverPlayer) {
-			if (!serverPlayer.isAlive() || serverPlayer.hasDisconnected()) {
-				for (int j = 0; j < internal.getSlots(); ++j) {
-					if (j == 0)
-						continue;
-					if (j == 1)
-						continue;
-					if (j == 2)
-						continue;
-					if (j == 3)
-						continue;
-					if (j == 4)
-						continue;
-					playerIn.drop(internal.extractItem(j, internal.getStackInSlot(j).getCount(), false), false);
-				}
-			} else {
-				for (int i = 0; i < internal.getSlots(); ++i) {
-					if (i == 0)
-						continue;
-					if (i == 1)
-						continue;
-					if (i == 2)
-						continue;
-					if (i == 3)
-						continue;
-					if (i == 4)
-						continue;
-					playerIn.getInventory().placeItemBackInInventory(internal.extractItem(i, internal.getStackInSlot(i).getCount(), false));
-				}
-			}
+		for (int i = 0; i < slotCount; i++) {
+			((Slot) customSlots.get(i)).set(ItemStack.EMPTY);
 		}
 	}
 

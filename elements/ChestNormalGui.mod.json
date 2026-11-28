@@ -18,8 +18,8 @@
             "fixedValue": false
           },
           "dropItemsWhenNotBound": true,
-          "x": 183,
-          "y": 50
+          "x": 187,
+          "y": 48
         }
       },
       {
@@ -30,8 +30,8 @@
             "fixedValue": false
           },
           "dropItemsWhenNotBound": true,
-          "x": 204,
-          "y": 50
+          "x": 205,
+          "y": 48
         }
       },
       {
@@ -42,8 +42,8 @@
             "fixedValue": false
           },
           "dropItemsWhenNotBound": true,
-          "x": 225,
-          "y": 50
+          "x": 223,
+          "y": 48
         }
       },
       {
@@ -54,8 +54,8 @@
             "fixedValue": false
           },
           "dropItemsWhenNotBound": true,
-          "x": 183,
-          "y": 71
+          "x": 187,
+          "y": 66
         }
       },
       {
@@ -66,8 +66,8 @@
             "fixedValue": false
           },
           "dropItemsWhenNotBound": true,
-          "x": 204,
-          "y": 71
+          "x": 205,
+          "y": 66
         }
       },
       {
@@ -78,8 +78,8 @@
             "fixedValue": false
           },
           "dropItemsWhenNotBound": true,
-          "x": 225,
-          "y": 71
+          "x": 223,
+          "y": 66
         }
       },
       {
@@ -90,8 +90,8 @@
             "fixedValue": false
           },
           "dropItemsWhenNotBound": true,
-          "x": 183,
-          "y": 92
+          "x": 187,
+          "y": 84
         }
       },
       {
@@ -102,8 +102,8 @@
             "fixedValue": false
           },
           "dropItemsWhenNotBound": true,
-          "x": 204,
-          "y": 92
+          "x": 205,
+          "y": 84
         }
       },
       {
@@ -114,8 +114,8 @@
             "fixedValue": false
           },
           "dropItemsWhenNotBound": true,
-          "x": 225,
-          "y": 92
+          "x": 223,
+          "y": 84
         }
       }
     ],

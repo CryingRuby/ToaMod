@@ -54,7 +54,7 @@ public class PlayerProfileMenu extends ToaAbstractContainerRemovable implements 
 	private BlockEntity boundBlockEntity = null;
 
 	public PlayerProfileMenu(int id, Inventory inv, FriendlyByteBuf extraData) {
-		super(ToamodModMenus.PLAYER_PROFILE.get(), id, 7, -1);
+		super(ToamodModMenus.PLAYER_PROFILE.get(), id, 7);
 		this.entity = inv.player;
 		this.world = inv.player.level();
 		this.internal = new ItemStackHandler(slotCount);
@@ -94,7 +94,7 @@ public class PlayerProfileMenu extends ToaAbstractContainerRemovable implements 
 		}
 		for (int i = 0; i < 7; i++) {
 			final int slotid = i;
-			this.customSlots.put(i, this.addSlot(new SlotItemHandler(internal, i, 13 + 22 * i, 33) {
+			this.customSlots.put(i, this.addSlot(new SlotItemHandler(internal, i, 25 + 18 * i, 33) {
 				private final int slot = slotid;
 
 				@Override
@@ -209,7 +209,9 @@ public class PlayerProfileMenu extends ToaAbstractContainerRemovable implements 
 	private void slotChanged(int slotid, int ctype, int meta) {
 		if(world.isClientSide())
 			return;
-			
+
+		clearIllegalVItems(entity);
+
 		BlockPos _bpos = BlockPos.containing(x, y, z);
 		MenuProvider menu = null;
 		
@@ -230,14 +232,16 @@ public class PlayerProfileMenu extends ToaAbstractContainerRemovable implements 
 				//TO-DO: menu = createMenuToOpen("GuidesMenu", _bpos, GuidesMenuMenu.class);
 				break;
 			case 5:
-				menu = createMenuToOpen("CollectionMenu", _bpos, CollectionMenuMenu.class);
+				menu = createMenuToOpen("RngMeterMenu", _bpos, RngMeterMenu.class);
 				break;
 			case 6:
 				menu = createMenuToOpen("ArtefactsMenu", _bpos, ArtefactsMenuMenu.class);
 				break;
 			default: return;
 		}
-		NetworkHooks.openScreen((ServerPlayer) entity, menu, _bpos);
+
+		if (menu != null)
+			NetworkHooks.openScreen((ServerPlayer) entity, menu, _bpos);
 	}
 
 	private void refreshVisualItems() {
@@ -249,8 +253,8 @@ public class PlayerProfileMenu extends ToaAbstractContainerRemovable implements 
 			setItem = new ItemStack(Items.DIAMOND_SWORD);
 			setItem.setHoverName(Component.literal("§r§9Skills§r"));
 			lore.add(StringTag.valueOf(StringTag.quoteAndEscape(" ")));
-			int combatLevel = (int) (entity.getCapability(ToamodModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new ToamodModVariables.PlayerVariables())).skillAttackLvl;
-			int miningLevel = (int) (entity.getCapability(ToamodModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new ToamodModVariables.PlayerVariables())).skillDefenseLvl;
+			int combatLevel = (int) (entity.getCapability(ToamodModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new ToamodModVariables.PlayerVariables())).skillCombatLvl;
+			int miningLevel = (int) (entity.getCapability(ToamodModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new ToamodModVariables.PlayerVariables())).skillMiningLvl;
 			int magicLevel = (int) (entity.getCapability(ToamodModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new ToamodModVariables.PlayerVariables())).skillMagicLvl;
 			//int cookingLevel = entity.getCapability(ToamodModVariables.PLAYER_VARIABLES_CAPABILITY, null).skillCookingLvl;
 			lore.add(StringTag.valueOf(StringTag.quoteAndEscape("§7Combat Level: §9" + combatLevel)));
@@ -259,8 +263,6 @@ public class PlayerProfileMenu extends ToaAbstractContainerRemovable implements 
 			//lore.add(StringTag.valueOf(StringTag.quoteAndEscape("§Cooking Level: "+ cookingLevel)));
 			setItem.getOrCreateTag().putInt("HideFlags", 2);
 			finalizeVItem(setItem, 0, lore);
-			System.out.println("Item to put in slot 0: " + setItem.getItem() + " (" + setItem.getDisplayName().getString() + ")");
-			System.out.println("item in slot 0: " + (((Slot) customSlots.get(0)).getItem().getItem()));
 		}
 		//Milestones
 		{
@@ -338,6 +340,17 @@ public class PlayerProfileMenu extends ToaAbstractContainerRemovable implements 
 		setItem.getOrCreateTag().putBoolean("delete", true);
 		((Slot) customSlots.get(setSlot)).set(setItem);
 	}
+
+	@Override
+	public void removed(Player playerIn) {
+		if (world.isClientSide())
+			return;
+		super.removed(playerIn);
+		for (int i = 0; i < slotCount; i++) {
+			((Slot) customSlots.get(i)).set(ItemStack.EMPTY);
+		}
+	}
+
 
 	public Map<Integer, Slot> get() {
 		return customSlots;

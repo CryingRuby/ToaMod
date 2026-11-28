@@ -19,9 +19,11 @@ public class IllfangRngDropsMenuScreen extends AbstractContainerScreen<IllfangRn
 	private final Level world;
 	private final int x, y, z;
 	private final Player entity;
+	private final IllfangRngDropsMenuMenu menu;
 
 	public IllfangRngDropsMenuScreen(IllfangRngDropsMenuMenu container, Inventory inventory, Component text) {
 		super(container, inventory, text);
+		this.menu = container;
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -31,7 +33,8 @@ public class IllfangRngDropsMenuScreen extends AbstractContainerScreen<IllfangRn
 		this.imageHeight = 166;
 	}
 
-	private static final ResourceLocation texture = new ResourceLocation("toamod:textures/screens/illfang_rng_drops_menu.png");
+	private static final ResourceLocation texture = new ResourceLocation("toamod:textures/screens/boss_rng_drops_menu.png");
+	private static final ResourceLocation slot_texture = new ResourceLocation("toamod:textures/screens/slot");
 
 	@Override
 	public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
@@ -45,8 +48,16 @@ public class IllfangRngDropsMenuScreen extends AbstractContainerScreen<IllfangRn
 		RenderSystem.setShaderColor(1, 1, 1, 1);
 		RenderSystem.enableBlend();
 		RenderSystem.defaultBlendFunc();
+		
 		guiGraphics.blit(texture, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
+
+		renderSlots();
+		
 		RenderSystem.disableBlend();
+	}
+
+	private void renderSlots(){
+		
 	}
 
 	@Override

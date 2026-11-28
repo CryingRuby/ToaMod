@@ -11,14 +11,14 @@ public class SkillXPMaxProcedure {
 		{
 			double _setval = 1;
 			entity.getCapability(ToamodModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-				capability.skillAttackLvl = _setval;
+				capability.skillCombatLvl = _setval;
 				capability.syncPlayerVariables(entity);
 			});
 		}
 		{
 			double _setval = 1;
 			entity.getCapability(ToamodModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-				capability.skillDefenseLvl = _setval;
+				capability.skillMiningLvl = _setval;
 				capability.syncPlayerVariables(entity);
 			});
 		}
@@ -39,14 +39,14 @@ public class SkillXPMaxProcedure {
 		{
 			double _setval = 5;
 			entity.getCapability(ToamodModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-				capability.skillAttackXp = _setval;
+				capability.skillCombatXp = _setval;
 				capability.syncPlayerVariables(entity);
 			});
 		}
 		{
 			double _setval = 5;
 			entity.getCapability(ToamodModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-				capability.skillDefenseXp = _setval;
+				capability.skillMiningXp = _setval;
 				capability.syncPlayerVariables(entity);
 			});
 		}

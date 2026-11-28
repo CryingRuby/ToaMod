@@ -25,7 +25,7 @@
         "type": "textfield",
         "data": {
           "placeholder": "1",
-          "name": "inputAttackSLvl",
+          "name": "inputCombatSLvl",
           "width": 30,
           "height": 20,
           "x": 278,
@@ -36,7 +36,7 @@
         "type": "textfield",
         "data": {
           "placeholder": "1",
-          "name": "inputDefenseSLvl",
+          "name": "inputMiningSLvl",
           "width": 30,
           "height": 20,
           "x": 278,

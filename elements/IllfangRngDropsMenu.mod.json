@@ -18,12 +18,6 @@
             "fixedValue": false
           },
           "dropItemsWhenNotBound": false,
-          "onTakenFromSlot": {
-            "name": "OnGoblinEggSpicesIllfangDropSelected"
-          },
-          "onStackTransfer": {
-            "name": "OnGoblinEggSpicesIllfangDropSelected"
-          },
           "x": 168,
           "y": 45
         }
@@ -36,12 +30,6 @@
             "fixedValue": false
           },
           "dropItemsWhenNotBound": false,
-          "onTakenFromSlot": {
-            "name": "OnIllfangsCutlassIllfangDropSelected"
-          },
-          "onStackTransfer": {
-            "name": "OnIllfangsCutlassIllfangDropSelected"
-          },
           "x": 186,
           "y": 45
         }
@@ -54,12 +42,6 @@
             "fixedValue": false
           },
           "dropItemsWhenNotBound": false,
-          "onTakenFromSlot": {
-            "name": "OnRareRuneIllfangDropSelected"
-          },
-          "onStackTransfer": {
-            "name": "OnRareRuneIllfangDropSelected"
-          },
           "x": 204,
           "y": 45
         }
@@ -72,12 +54,6 @@
             "fixedValue": false
           },
           "dropItemsWhenNotBound": false,
-          "onTakenFromSlot": {
-            "name": "OnUncommanRuneIllfangDropSelected"
-          },
-          "onStackTransfer": {
-            "name": "OnUncommanRuneIllfangDropSelected"
-          },
           "x": 222,
           "y": 45
         }
@@ -90,12 +66,6 @@
             "fixedValue": false
           },
           "dropItemsWhenNotBound": false,
-          "onTakenFromSlot": {
-            "name": "OnRedGoblinScaleIllfangDropSelected"
-          },
-          "onStackTransfer": {
-            "name": "OnRedGoblinScaleIllfangDropSelected"
-          },
           "x": 240,
           "y": 45
         }
@@ -108,12 +78,6 @@
             "fixedValue": false
           },
           "dropItemsWhenNotBound": false,
-          "onTakenFromSlot": {
-            "name": "OnBossKeyTier3IllfangDrop"
-          },
-          "onStackTransfer": {
-            "name": "OnBossKeyTier3IllfangDrop"
-          },
           "x": 186,
           "y": 63
         }
@@ -126,12 +90,6 @@
             "fixedValue": false
           },
           "dropItemsWhenNotBound": false,
-          "onTakenFromSlot": {
-            "name": "OnBossKeyTier2IllfangDropSelected"
-          },
-          "onStackTransfer": {
-            "name": "OnBossKeyTier2IllfangDropSelected"
-          },
           "x": 204,
           "y": 63
         }
@@ -144,12 +102,6 @@
             "fixedValue": false
           },
           "dropItemsWhenNotBound": false,
-          "onTakenFromSlot": {
-            "name": "OnBossKeyTier1IllfangDropSelected"
-          },
-          "onStackTransfer": {
-            "name": "OnBossKeyTier1IllfangDropSelected"
-          },
           "x": 222,
           "y": 63
         }

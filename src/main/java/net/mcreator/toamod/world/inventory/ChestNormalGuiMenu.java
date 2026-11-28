@@ -77,7 +77,7 @@ public class ChestNormalGuiMenu extends AbstractContainerMenu implements Supplie
 					});
 			}
 		}
-		this.customSlots.put(0, this.addSlot(new SlotItemHandler(internal, 0, 58, 14) {
+		this.customSlots.put(0, this.addSlot(new SlotItemHandler(internal, 0, 62, 12) {
 			private final int slot = 0;
 
 			@Override
@@ -85,7 +85,7 @@ public class ChestNormalGuiMenu extends AbstractContainerMenu implements Supplie
 				return false;
 			}
 		}));
-		this.customSlots.put(1, this.addSlot(new SlotItemHandler(internal, 1, 79, 14) {
+		this.customSlots.put(1, this.addSlot(new SlotItemHandler(internal, 1, 80, 12) {
 			private final int slot = 1;
 
 			@Override
@@ -93,7 +93,7 @@ public class ChestNormalGuiMenu extends AbstractContainerMenu implements Supplie
 				return false;
 			}
 		}));
-		this.customSlots.put(2, this.addSlot(new SlotItemHandler(internal, 2, 100, 14) {
+		this.customSlots.put(2, this.addSlot(new SlotItemHandler(internal, 2, 98, 12) {
 			private final int slot = 2;
 
 			@Override
@@ -101,7 +101,7 @@ public class ChestNormalGuiMenu extends AbstractContainerMenu implements Supplie
 				return false;
 			}
 		}));
-		this.customSlots.put(3, this.addSlot(new SlotItemHandler(internal, 3, 58, 35) {
+		this.customSlots.put(3, this.addSlot(new SlotItemHandler(internal, 3, 62, 30) {
 			private final int slot = 3;
 
 			@Override
@@ -109,7 +109,7 @@ public class ChestNormalGuiMenu extends AbstractContainerMenu implements Supplie
 				return false;
 			}
 		}));
-		this.customSlots.put(4, this.addSlot(new SlotItemHandler(internal, 4, 79, 35) {
+		this.customSlots.put(4, this.addSlot(new SlotItemHandler(internal, 4, 80, 30) {
 			private final int slot = 4;
 
 			@Override
@@ -117,7 +117,7 @@ public class ChestNormalGuiMenu extends AbstractContainerMenu implements Supplie
 				return false;
 			}
 		}));
-		this.customSlots.put(5, this.addSlot(new SlotItemHandler(internal, 5, 100, 35) {
+		this.customSlots.put(5, this.addSlot(new SlotItemHandler(internal, 5, 98, 30) {
 			private final int slot = 5;
 
 			@Override
@@ -125,7 +125,7 @@ public class ChestNormalGuiMenu extends AbstractContainerMenu implements Supplie
 				return false;
 			}
 		}));
-		this.customSlots.put(6, this.addSlot(new SlotItemHandler(internal, 6, 58, 56) {
+		this.customSlots.put(6, this.addSlot(new SlotItemHandler(internal, 6, 62, 48) {
 			private final int slot = 6;
 
 			@Override
@@ -133,7 +133,7 @@ public class ChestNormalGuiMenu extends AbstractContainerMenu implements Supplie
 				return false;
 			}
 		}));
-		this.customSlots.put(7, this.addSlot(new SlotItemHandler(internal, 7, 79, 56) {
+		this.customSlots.put(7, this.addSlot(new SlotItemHandler(internal, 7, 80, 48) {
 			private final int slot = 7;
 
 			@Override
@@ -141,7 +141,7 @@ public class ChestNormalGuiMenu extends AbstractContainerMenu implements Supplie
 				return false;
 			}
 		}));
-		this.customSlots.put(8, this.addSlot(new SlotItemHandler(internal, 8, 100, 56) {
+		this.customSlots.put(8, this.addSlot(new SlotItemHandler(internal, 8, 98, 48) {
 			private final int slot = 8;
 
 			@Override
