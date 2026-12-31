@@ -311,6 +311,8 @@ public class SkillsMenuMenu extends ToaAbstractContainerRemovable implements Sup
 			setItem.getOrCreateTag().putBoolean("delete", true);
 			((Slot) customSlots.get(4)).set(setItem);
 		}
+
+		entity.containerMenu.broadcastChanges();
 	}
 
 	private void finalizeVItem(ItemStack setItem, int setSlot, ListTag lore) {

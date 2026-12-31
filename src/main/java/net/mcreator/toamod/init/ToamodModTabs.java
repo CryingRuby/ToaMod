@@ -98,6 +98,7 @@ public class ToamodModTabs {
 				tabData.accept(ToamodModBlocks.RESPAWN_ORE.get().asItem());
 				tabData.accept(ToamodModBlocks.MITHRIL_ORE.get().asItem());
 				tabData.accept(ToamodModItems.MITHRIL_SWORD.get());
+				tabData.accept(ToamodModBlocks.SPICY_GOBLIN_OMLETTE.get().asItem());
 			})
 
 					.build());

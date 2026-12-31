@@ -17,8 +17,8 @@ import net.mcreator.toamod.world.inventory.ReaperMilestoneRewardGUIMenu;
 import net.mcreator.toamod.world.inventory.PlayerStatsMenuMenu;
 import net.mcreator.toamod.world.inventory.PlayerProfileMenu;
 import net.mcreator.toamod.world.inventory.MiningSkillRewardGUIMenu;
-import net.mcreator.toamod.world.inventory.MiningMilestoneGuiMenu;
 import net.mcreator.toamod.world.inventory.MilestonesMenuMenu;
+import net.mcreator.toamod.world.inventory.MerchantGUIMenu;
 import net.mcreator.toamod.world.inventory.MagicSkillRewardGUIMenu;
 import net.mcreator.toamod.world.inventory.MagicCrafterGuiMenu;
 import net.mcreator.toamod.world.inventory.IllfangRngDropsMenuMenu;
@@ -38,8 +38,8 @@ import net.mcreator.toamod.world.inventory.DwarfMilestoneRewardGUIMenu;
 import net.mcreator.toamod.world.inventory.CookingTableGuiMenu;
 import net.mcreator.toamod.world.inventory.CookingSkillRewardGUIMenu;
 import net.mcreator.toamod.world.inventory.ControlBarrierGuiMenu;
+import net.mcreator.toamod.world.inventory.CompanionGUIMenu;
 import net.mcreator.toamod.world.inventory.CombatSkillRewardGUIMenu;
-import net.mcreator.toamod.world.inventory.CombatMilestoneGuiMenu;
 import net.mcreator.toamod.world.inventory.ChestNormalGuiMenu;
 import net.mcreator.toamod.world.inventory.ChestLegendaryGuiMenu;
 import net.mcreator.toamod.world.inventory.ChestEpicGuiMenu;
@@ -58,8 +58,6 @@ public class ToamodModMenus {
 	public static final RegistryObject<MenuType<EnhancementTableGuiMenu>> ENHANCEMENT_TABLE_GUI = REGISTRY.register("enhancement_table_gui", () -> IForgeMenuType.create(EnhancementTableGuiMenu::new));
 	public static final RegistryObject<MenuType<HorseColorChangeGuiMenu>> HORSE_COLOR_CHANGE_GUI = REGISTRY.register("horse_color_change_gui", () -> IForgeMenuType.create(HorseColorChangeGuiMenu::new));
 	public static final RegistryObject<MenuType<HorsePatternChangeGuiMenu>> HORSE_PATTERN_CHANGE_GUI = REGISTRY.register("horse_pattern_change_gui", () -> IForgeMenuType.create(HorsePatternChangeGuiMenu::new));
-	public static final RegistryObject<MenuType<MiningMilestoneGuiMenu>> MINING_MILESTONE_GUI = REGISTRY.register("mining_milestone_gui", () -> IForgeMenuType.create(MiningMilestoneGuiMenu::new));
-	public static final RegistryObject<MenuType<CombatMilestoneGuiMenu>> COMBAT_MILESTONE_GUI = REGISTRY.register("combat_milestone_gui", () -> IForgeMenuType.create(CombatMilestoneGuiMenu::new));
 	public static final RegistryObject<MenuType<BlacksmithTableGuiMenu>> BLACKSMITH_TABLE_GUI = REGISTRY.register("blacksmith_table_gui", () -> IForgeMenuType.create(BlacksmithTableGuiMenu::new));
 	public static final RegistryObject<MenuType<MagicCrafterGuiMenu>> MAGIC_CRAFTER_GUI = REGISTRY.register("magic_crafter_gui", () -> IForgeMenuType.create(MagicCrafterGuiMenu::new));
 	public static final RegistryObject<MenuType<PlayerProfileMenu>> PLAYER_PROFILE = REGISTRY.register("player_profile", () -> IForgeMenuType.create(PlayerProfileMenu::new));
@@ -83,4 +81,6 @@ public class ToamodModMenus {
 	public static final RegistryObject<MenuType<DwarfMilestoneRewardGUIMenu>> DWARF_MILESTONE_REWARD_GUI = REGISTRY.register("dwarf_milestone_reward_gui", () -> IForgeMenuType.create(DwarfMilestoneRewardGUIMenu::new));
 	public static final RegistryObject<MenuType<RngMeterMenu>> RNG_METER = REGISTRY.register("rng_meter", () -> IForgeMenuType.create(RngMeterMenu::new));
 	public static final RegistryObject<MenuType<ForgerGuiMenu>> FORGER_GUI = REGISTRY.register("forger_gui", () -> IForgeMenuType.create(ForgerGuiMenu::new));
+	public static final RegistryObject<MenuType<MerchantGUIMenu>> MERCHANT_GUI = REGISTRY.register("merchant_gui", () -> IForgeMenuType.create(MerchantGUIMenu::new));
+	public static final RegistryObject<MenuType<CompanionGUIMenu>> COMPANION_GUI = REGISTRY.register("companion_gui", () -> IForgeMenuType.create(CompanionGUIMenu::new));
 }

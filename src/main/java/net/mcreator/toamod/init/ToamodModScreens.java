@@ -17,8 +17,8 @@ import net.mcreator.toamod.client.gui.ReaperMilestoneRewardGUIScreen;
 import net.mcreator.toamod.client.gui.PlayerStatsMenuScreen;
 import net.mcreator.toamod.client.gui.PlayerProfileScreen;
 import net.mcreator.toamod.client.gui.MiningSkillRewardGUIScreen;
-import net.mcreator.toamod.client.gui.MiningMilestoneGuiScreen;
 import net.mcreator.toamod.client.gui.MilestonesMenuScreen;
+import net.mcreator.toamod.client.gui.MerchantGUIScreen;
 import net.mcreator.toamod.client.gui.MagicSkillRewardGUIScreen;
 import net.mcreator.toamod.client.gui.MagicCrafterGuiScreen;
 import net.mcreator.toamod.client.gui.IllfangRngDropsMenuScreen;
@@ -38,8 +38,8 @@ import net.mcreator.toamod.client.gui.DwarfMilestoneRewardGUIScreen;
 import net.mcreator.toamod.client.gui.CookingTableGuiScreen;
 import net.mcreator.toamod.client.gui.CookingSkillRewardGUIScreen;
 import net.mcreator.toamod.client.gui.ControlBarrierGuiScreen;
+import net.mcreator.toamod.client.gui.CompanionGUIScreen;
 import net.mcreator.toamod.client.gui.CombatSkillRewardGUIScreen;
-import net.mcreator.toamod.client.gui.CombatMilestoneGuiScreen;
 import net.mcreator.toamod.client.gui.ChestNormalGuiScreen;
 import net.mcreator.toamod.client.gui.ChestLegendaryGuiScreen;
 import net.mcreator.toamod.client.gui.ChestEpicGuiScreen;
@@ -60,8 +60,6 @@ public class ToamodModScreens {
 			MenuScreens.register(ToamodModMenus.ENHANCEMENT_TABLE_GUI.get(), EnhancementTableGuiScreen::new);
 			MenuScreens.register(ToamodModMenus.HORSE_COLOR_CHANGE_GUI.get(), HorseColorChangeGuiScreen::new);
 			MenuScreens.register(ToamodModMenus.HORSE_PATTERN_CHANGE_GUI.get(), HorsePatternChangeGuiScreen::new);
-			MenuScreens.register(ToamodModMenus.MINING_MILESTONE_GUI.get(), MiningMilestoneGuiScreen::new);
-			MenuScreens.register(ToamodModMenus.COMBAT_MILESTONE_GUI.get(), CombatMilestoneGuiScreen::new);
 			MenuScreens.register(ToamodModMenus.BLACKSMITH_TABLE_GUI.get(), BlacksmithTableGuiScreen::new);
 			MenuScreens.register(ToamodModMenus.MAGIC_CRAFTER_GUI.get(), MagicCrafterGuiScreen::new);
 			MenuScreens.register(ToamodModMenus.PLAYER_PROFILE.get(), PlayerProfileScreen::new);
@@ -85,6 +83,8 @@ public class ToamodModScreens {
 			MenuScreens.register(ToamodModMenus.DWARF_MILESTONE_REWARD_GUI.get(), DwarfMilestoneRewardGUIScreen::new);
 			MenuScreens.register(ToamodModMenus.RNG_METER.get(), RngMeterScreen::new);
 			MenuScreens.register(ToamodModMenus.FORGER_GUI.get(), ForgerGuiScreen::new);
+			MenuScreens.register(ToamodModMenus.MERCHANT_GUI.get(), MerchantGUIScreen::new);
+			MenuScreens.register(ToamodModMenus.COMPANION_GUI.get(), CompanionGUIScreen::new);
 		});
 	}
 }

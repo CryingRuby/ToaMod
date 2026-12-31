@@ -43,6 +43,8 @@ import java.util.Map;
 import java.util.HashMap;
 
 import io.netty.buffer.Unpooled;
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
 
 public class ForgerReforgeMenu extends ToaAbstractContainerRemovable implements Supplier<Map<Integer, Slot>> {
 	public final static HashMap<String, Object> guistate = new HashMap<>();
@@ -65,13 +67,10 @@ public class ForgerReforgeMenu extends ToaAbstractContainerRemovable implements 
 		this(id, inv, extraData);
 		//transfer mofifying item from prior gui   -> throws NullPointerException if called without the ItemStack Gui interface
 		((Slot) customSlots.get(nonVItemSlot)).set(boundItem);
-		
+
 		refreshVisualItems();
 		((Slot) customSlots.get(slotCount - 1)).set(getBackVItem());
 
-		System.out.println("After Init-Internal");
-		printInternalItems();
-		//slotChanged(1, 0, 0);
 		
 	}
 
@@ -169,14 +168,34 @@ public class ForgerReforgeMenu extends ToaAbstractContainerRemovable implements 
 		for (int si = 0; si < 9; ++si)
 			this.addSlot(new Slot(inv, si, 0 + 8 + si * 18, 0 + 142));
 	}
-
-	private void printInternalItems(){
-		System.out.println("----------------------internal---------------------------");
+	
+	/*
+	private void printInternalItems(String extraText){
+		System.out.println("----------------------internal - "+extraText+"---------------------------");
 		for (int i = 0; i < internal.getSlots(); i++){
 			System.out.println(internal.getStackInSlot(i).getItem());
 		}
+		System.out.println("In BlockEntity");
+		printBlockData();
 		System.out.println("---------------------------------------------------------");
 	}
+
+	private void printBlockData(){
+		final Logger LOGGER = LogManager.getLogger();
+		BlockEntity blockEntity = world.getBlockEntity(new BlockPos(x,y,z));
+		if (blockEntity != null) {
+            // Query the ITEM_HANDLER capability (pass null for side if accessing internally/all sides)
+            blockEntity.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(itemHandler -> {
+                for (int slot = 0; slot < itemHandler.getSlots(); slot++) {
+                    ItemStack stack = itemHandler.getStackInSlot(slot);
+                    if (!stack.isEmpty()) {
+                        LOGGER.info("Slot {}: {}x {}", slot, stack.getCount(), stack.getDisplayName().getString());
+                    }
+                }
+            });
+        }
+	}
+	*/
 
 	@Override
 	public boolean stillValid(Player player) {
@@ -398,9 +417,6 @@ public class ForgerReforgeMenu extends ToaAbstractContainerRemovable implements 
 
 		}
 		entity.containerMenu.broadcastChanges();
-
-		System.out.println("After Refresh Visuals");
-		printInternalItems();
 	}
 
 	/**

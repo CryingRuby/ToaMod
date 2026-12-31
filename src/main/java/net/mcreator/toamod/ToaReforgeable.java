@@ -10,9 +10,9 @@ public abstract class ToaReforgeable extends Item {
 	public static final int FLAG_SUP_ENCHANTABLE =	0b000001000;
 	public static final int FLAG_STACKABLE = 		0b000010000;
 	public static final int FLAG_STARS = 			0b000100000;
-	public static final int FLAG_PRESTIGE = 		0b0010000000;
-	//public static final int FLAG_ATTRIBUTES = 	0b0100000000;
-	//public static final int FLAG_ATTRIBUTES = 	0b1000000000;
+	public static final int FLAG_PRESTIGE = 		0b001000000;
+	//public static final int FLAG_ATTRIBUTES = 	0b010000000;
+	//public static final int FLAG_ATTRIBUTES = 	0b100000000;
 
 	public static final int FLAG_ALL = 				0b111111111;
 

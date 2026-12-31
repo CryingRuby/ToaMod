@@ -306,10 +306,14 @@ public class ForgerGuiMenu extends ToaAbstractContainerRemovable implements Supp
 		}
 
 		if (menu != null){
+			for (int i = 1; i < customSlots.size(); i++){
+				((Slot) customSlots.get(i)).set(ItemStack.EMPTY);			
+			}
+			entity.closeContainer();
 			NetworkHooks.openScreen((ServerPlayer) entity, menu, _bpos);
 		}
-		//only called if menu is null
-		refreshVisualItems();
+		else refreshVisualItems();
+		
 	}
 
 	/**

@@ -134,6 +134,7 @@ public class ToamodModVariables {
 			clone.skillMiningLvl = original.skillMiningLvl;
 			clone.skillMiningXp = original.skillMiningXp;
 			clone.artefactsInv = original.artefactsInv;
+			clone.companionInv = original.companionInv;
 			if (!event.isWasDeath()) {
 			}
 		}
@@ -370,6 +371,7 @@ public class ToamodModVariables {
 		public double skillMiningLvl = 0.0;
 		public double skillMiningXp = 0;
 		public ItemStack artefactsInv = ItemStack.EMPTY;
+		public ItemStack companionInv = ItemStack.EMPTY;
 
 		public void syncPlayerVariables(Entity entity) {
 			if (entity instanceof ServerPlayer serverPlayer)
@@ -439,6 +441,7 @@ public class ToamodModVariables {
 			nbt.putDouble("skillMiningLvl", skillMiningLvl);
 			nbt.putDouble("skillMiningXp", skillMiningXp);
 			nbt.put("artefactsInv", artefactsInv.save(new CompoundTag()));
+			nbt.put("companionInv", companionInv.save(new CompoundTag()));
 			return nbt;
 		}
 
@@ -505,6 +508,7 @@ public class ToamodModVariables {
 			skillMiningLvl = nbt.getDouble("skillMiningLvl");
 			skillMiningXp = nbt.getDouble("skillMiningXp");
 			artefactsInv = ItemStack.of(nbt.getCompound("artefactsInv"));
+			companionInv = ItemStack.of(nbt.getCompound("companionInv"));
 		}
 	}
 
@@ -590,6 +594,7 @@ public class ToamodModVariables {
 					variables.skillMiningLvl = message.data.skillMiningLvl;
 					variables.skillMiningXp = message.data.skillMiningXp;
 					variables.artefactsInv = message.data.artefactsInv;
+					variables.companionInv = message.data.companionInv;
 				}
 			});
 			context.setPacketHandled(true);

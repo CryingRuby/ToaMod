@@ -10,6 +10,7 @@ import net.minecraftforge.registries.DeferredRegister;
 
 import net.minecraft.world.level.block.Block;
 
+import net.mcreator.toamod.block.SpicyGoblinOmletteBlock;
 import net.mcreator.toamod.block.SmoothWarpedPlanksBlock;
 import net.mcreator.toamod.block.SmoothSprucePlanksBlock;
 import net.mcreator.toamod.block.SmoothOakPlanksBlock;
@@ -106,6 +107,7 @@ public class ToamodModBlocks {
 	public static final RegistryObject<Block> BLACKSMITH_TABLE = REGISTRY.register("blacksmith_table", () -> new BlacksmithTableBlock());
 	public static final RegistryObject<Block> CONDENSED_GOLD_BLOCK = REGISTRY.register("condensed_gold_block", () -> new CondensedGoldBlockBlock());
 	public static final RegistryObject<Block> CONDENSED_COAL_BLOCK = REGISTRY.register("condensed_coal_block", () -> new CondensedCoalBlockBlock());
+	public static final RegistryObject<Block> SPICY_GOBLIN_OMLETTE = REGISTRY.register("spicy_goblin_omlette", () -> new SpicyGoblinOmletteBlock());
 	// Start of user code block custom blocks
 	// End of user code block custom blocks
 }

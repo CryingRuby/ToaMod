@@ -18,6 +18,9 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Constructor;
 
 import io.netty.buffer.Unpooled;
+import org.apache.logging.log4j.LogManager;
+import net.minecraft.world.inventory.ClickType;
+import org.lwjgl.glfw.GLFW;
 
 public abstract class ToaAbstractContainerRemovable extends AbstractContainerMenu {
 	public final int slotCount;
@@ -60,13 +63,48 @@ public abstract class ToaAbstractContainerRemovable extends AbstractContainerMen
 		}
 		return ItemStack.EMPTY;
 	}
+/*
+	@Override
+	public void clicked(int slotId, int button, ClickType clickType, Player player) {
+		if (player.level().isClientSide())
+			return;
 
+		if (slotId >= 0 && slotId < this.slotCount && slotId != this.nonVItemSlot) {
+			//normal clicks, could enhance with ClickType.QUICK_MOVE to get more options
+			if (clickType == ClickType.PICKUP){
+				handleClick(slotId, button == GLFW.GLFW_MOUSE_BUTTON_LEFT);
+				
+				/*
+				 * Later fro scaling ig
+				switch (button){
+					case GLFW.GLFW_MOUSE_BUTTON_LEFT:
+						slotChanged(slotid, true);
+						break;
+					case GLFW.GLFW_MOUSE_BUTTON_RIGHT:
+						slotChanged(slotid, false);
+						break;
+				}
+				*/
+			/*}
+
+			return;
+		}
+		super.clicked(slotId, button, clickType, player);
+	}
+*/
 	public ItemStack getBackVItem() {
 		ItemStack item = new ItemStack(Items.ARROW);
 		item.setHoverName(Component.literal("§b§lBack§r"));
 		item.getOrCreateTag().putBoolean("delete", true);
 		return item;
 	}
+
+	protected void handleClick(int slotid, boolean leftClicked){};
+
+	//tmp!!!
+	//protected abstract void slotChanged(){};
+	//protected abstract void slotChanged(int slotid){};
+	//protected abstract void slotChanged(int slotid, int cType, int meta){};
 
 	/**
 	 * Clears illegal visual items from carried slot and (one) from player inventory. Should be called in click event
@@ -143,6 +181,7 @@ public abstract class ToaAbstractContainerRemovable extends AbstractContainerMen
 
 				@Override
 				public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+					LogManager.getLogger().info("Creating Menu....");
 					try {
 						return constr.newInstance(getConstrValues(id, inventory, new FriendlyByteBuf(Unpooled.buffer()).writeBlockPos(bPos), addiParaValues));
 					} catch (Exception e) {

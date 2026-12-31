@@ -36,6 +36,7 @@ import net.mcreator.toamod.ToaFormats;
 import java.util.function.Supplier;
 import java.util.Map;
 import java.util.HashMap;
+import net.minecraftforge.items.ItemHandlerHelper;
 
 public class RngMeterMenu extends ToaAbstractContainerRemovable implements Supplier<Map<Integer, Slot>> {
 	public final static HashMap<String, Object> guistate = new HashMap<>();
@@ -242,12 +243,12 @@ public class RngMeterMenu extends ToaAbstractContainerRemovable implements Suppl
 		}
 		if (menu != null && (slotid == 9 || plyVars.bossesDefeated > slotid))
 			NetworkHooks.openScreen((ServerPlayer) entity, menu, _bpos);
-		refreshVisualItems();
+		else refreshVisualItems();
 	}
 
 	private void refreshVisualItems() {
 		System.out.println("refreshVisual items called");
-		final int RELEASED_BOSSES = 1;
+		final int RELEASED_BOSSES = 2; //idk just for now
 
 		ItemStack setItem = null;
 		ListTag lore = new ListTag();
@@ -261,9 +262,27 @@ public class RngMeterMenu extends ToaAbstractContainerRemovable implements Suppl
 			case 4 :
 			case 3 :
 			case 2 : //Voidgloom
+				{
+					setItem = new ItemStack(Items.PLAYER_HEAD);
+					lore = new ListTag();
+					CompoundTag skullOwner = createComponentForHead("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2VlMGFhNWQzYzJkNDMxY2ZmOTQzZmE2ZGE2ZDVkZGRhYWViNzJjM2U2YzZiYzk1MWYyMjgxNDAzZjAzMDA3ZCJ9fX0=",
+							new int[]{85451164, -1465888779, -1219899559, 1562970131});
+					setItem.getOrCreateTag().put("SkullOwner", skullOwner);
+					
+					setItem.setHoverName(Component.literal("§5Voidgloom Seraph§r"));
+					setItem.getOrCreateTag().putInt("HideFlags", 3);
+					lore.add(StringTag.valueOf(StringTag.quoteAndEscape(" ")));
+					lore.add(StringTag.valueOf(StringTag.quoteAndEscape("§7A brutal yet mysterious demon terrorizing the §fLands of Knowledge§7. But where did it come from?")));
+					lore.add(StringTag.valueOf(StringTag.quoteAndEscape(" ")));
+
+					//other stuff like selected rng item ....
+
+					finalizeVItem(setItem, 1, lore);
+				}
 				//NO Break!!
 			case 1 : //Illfang
 				setItem = new ItemStack(Items.PLAYER_HEAD);
+				lore = new ListTag();
 				CompoundTag skullOwner = createComponentForHead("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTI3NTE3ZWU4MWUxNGQzYmI5ZmQxZmM2YzllYmIyYmIwMmZlODZhYTAwMmMwZDUyNmI0MzM1N2NiMGQ2YWZkMCJ9fX0=",
 						new int[]{-1680701883, 822624555, -1428439464, 1567539291});
 				setItem.getOrCreateTag().put("SkullOwner", skullOwner);

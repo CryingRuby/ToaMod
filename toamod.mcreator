@@ -446,7 +446,7 @@
           "src/main/java/net/mcreator/toamod/world/inventory/ChestNormalGuiMenu.java"
         ]
       },
-      "path": "~/guis"
+      "path": "~/guis/Chests"
     },
     {
       "name": "ChestEpicGui",
@@ -460,7 +460,7 @@
           "src/main/java/net/mcreator/toamod/world/inventory/ChestEpicGuiMenu.java"
         ]
       },
-      "path": "~/guis"
+      "path": "~/guis/Chests"
     },
     {
       "name": "EnchantableBookActivated",
@@ -649,7 +649,7 @@
           "src/main/java/net/mcreator/toamod/client/gui/ChestLegendaryGuiScreen.java"
         ]
       },
-      "path": "~/guis"
+      "path": "~/guis/Chests"
     },
     {
       "name": "CorItemRightClicked",
@@ -2731,7 +2731,7 @@
           "src/main/java/net/mcreator/toamod/network/HorseUpgradeGuiButtonMessage.java"
         ]
       },
-      "path": "~/guis"
+      "path": "~/guis/Horse"
     },
     {
       "name": "EnhancementTableGui",
@@ -2920,7 +2920,7 @@
           "src/main/java/net/mcreator/toamod/client/gui/HorseColorChangeGuiScreen.java"
         ]
       },
-      "path": "~/guis"
+      "path": "~/guis/Horse"
     },
     {
       "name": "OnHorseColorApplyButtonPressed",
@@ -3044,7 +3044,7 @@
           "src/main/java/net/mcreator/toamod/network/HorsePatternChangeGuiButtonMessage.java"
         ]
       },
-      "path": "~/guis"
+      "path": "~/guis/Horse"
     },
     {
       "name": "CheckWhiteStonkings",
@@ -3295,20 +3295,6 @@
       "path": "~/procedures/Chests"
     },
     {
-      "name": "MiningMilestoneGui",
-      "type": "gui",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "mining_milestone_gui",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/toamod/world/inventory/MiningMilestoneGuiMenu.java",
-          "src/main/java/net/mcreator/toamod/client/gui/MiningMilestoneGuiScreen.java"
-        ]
-      },
-      "path": "~/guis"
-    },
-    {
       "name": "RuneFragments",
       "type": "item",
       "compiles": true,
@@ -3485,20 +3471,6 @@
         ]
       },
       "path": "~/procedures/CombatMilestone"
-    },
-    {
-      "name": "CombatMilestoneGui",
-      "type": "gui",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "combat_milestone_gui",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/toamod/world/inventory/CombatMilestoneGuiMenu.java",
-          "src/main/java/net/mcreator/toamod/client/gui/CombatMilestoneGuiScreen.java"
-        ]
-      },
-      "path": "~/guis"
     },
     {
       "name": "CreatureBarrier",
@@ -4296,7 +4268,7 @@
       "name": "ArtefactsMenu",
       "type": "gui",
       "compiles": true,
-      "locked_code": false,
+      "locked_code": true,
       "registry_name": "artefacts_menu",
       "metadata": {
         "files": [
@@ -4988,7 +4960,7 @@
       "name": "PowerCatalyst1",
       "type": "item",
       "compiles": true,
-      "locked_code": false,
+      "locked_code": true,
       "registry_name": "power_catalyst_1",
       "metadata": {
         "files": [
@@ -5002,7 +4974,7 @@
       "name": "PowerCatalyst2",
       "type": "item",
       "compiles": true,
-      "locked_code": false,
+      "locked_code": true,
       "registry_name": "power_catalyst_2",
       "metadata": {
         "files": [
@@ -5016,7 +4988,7 @@
       "name": "PowerCatalyst3",
       "type": "item",
       "compiles": true,
-      "locked_code": false,
+      "locked_code": true,
       "registry_name": "power_catalyst_3",
       "metadata": {
         "files": [
@@ -5030,7 +5002,7 @@
       "name": "PowerCatalyst4",
       "type": "item",
       "compiles": true,
-      "locked_code": false,
+      "locked_code": true,
       "registry_name": "power_catalyst_4",
       "metadata": {
         "files": [
@@ -5044,7 +5016,7 @@
       "name": "PowerCatalyst5",
       "type": "item",
       "compiles": true,
-      "locked_code": false,
+      "locked_code": true,
       "registry_name": "power_catalyst_5",
       "metadata": {
         "files": [
@@ -9360,7 +9332,102 @@
         "files": [
           "src/main/java/net/mcreator/toamod/ToaArtefact.java"
         ]
+      },
+      "path": "~/classes/BaseStructures"
+    },
+    {
+      "name": "SpicyGoblinOmlette",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "spicy_goblin_omlette",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/toamod/loot_tables/blocks/spicy_goblin_omlette.json",
+          "src/main/java/net/mcreator/toamod/block/SpicyGoblinOmletteBlock.java",
+          "src/main/java/net/mcreator/toamod/block/entity/SpicyGoblinOmletteBlockEntity.java",
+          "src/main/resources/assets/toamod/models/item/spicy_goblin_omlette.json",
+          "src/main/resources/assets/toamod/models/block/spicy_goblin_omlette.json",
+          "src/main/resources/assets/toamod/blockstates/spicy_goblin_omlette.json"
+        ]
+      },
+      "path": "~/blocks"
+    },
+    {
+      "name": "Companion",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "companion",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/toamod/Companion.java"
+        ]
       }
+    },
+    {
+      "name": "CompanionPerk",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "companion_perk",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/toamod/CompanionPerk.java"
+        ]
+      }
+    },
+    {
+      "name": "MerchantGUI",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "merchant_gui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/toamod/client/gui/MerchantGUIScreen.java",
+          "src/main/java/net/mcreator/toamod/world/inventory/MerchantGUIMenu.java"
+        ]
+      },
+      "path": "~/guis/Merchant"
+    },
+    {
+      "name": "ToaNPC",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "toa_npc",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/toamod/ToaNPC.java"
+        ]
+      }
+    },
+    {
+      "name": "ToaMerchant",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "toa_merchant",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/toamod/ToaMerchant.java"
+        ]
+      }
+    },
+    {
+      "name": "CompanionGUI",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "companion_gui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/toamod/world/inventory/CompanionGUIMenu.java",
+          "src/main/java/net/mcreator/toamod/client/gui/CompanionGUIScreen.java"
+        ]
+      },
+      "path": "~/guis/PlayerProfile"
     }
   ],
   "variable_elements": [
@@ -9747,6 +9814,12 @@
       "type": "itemstack",
       "scope": "player_persistent",
       "value": "ItemStack.EMPTY"
+    },
+    {
+      "name": "companionInv",
+      "type": "itemstack",
+      "scope": "player_persistent",
+      "value": "ItemStack.EMPTY"
     }
   ],
   "sound_elements": [],
@@ -9759,14 +9832,14 @@
   "language_map": {
     "en_us": {
       "entity.toamod.npc_miner_3": "NPC Miner 3",
-      "item.toamod.power_catalyst_4": "§5Power Catalyst §7(Tier §5IV§7)§f",
-      "item.toamod.power_catalyst_3": "§bPower Catalyst §7(Tier §bIII§7)§f",
-      "item.toamod.power_catalyst_2": "§aPower Catalyst §7(Tier §aII§7)§f",
+      "item.toamod.power_catalyst_4": "§6Power Catalyst §7(Tier §6IV§7)§f",
+      "item.toamod.power_catalyst_3": "§5Power Catalyst §7(Tier §5III§7)§f",
+      "item.toamod.power_catalyst_2": "§3Power Catalyst §7(Tier §3II§7)§f",
       "item.toamod.coal": "Coal",
       "item.toamod.goblin_scout_spawn_egg": "Goblin Scout Spawn Egg",
       "entity.toamod.npc_miner_1": "NPC Miner 2",
       "entity.toamod.npc_miner_2": "NPC Miner 2",
-      "item.toamod.power_catalyst_1": "§fPower Catalyst §7(Tier §fI§7)§f",
+      "item.toamod.power_catalyst_1": "§aPower Catalyst §7(Tier §aI§7)§f",
       "effect.toamod.invincible": "Invincible",
       "enchant.spikes.description": "\u0027{\"text\":\"§7Deflects a portion of your received damage back to the attacker§7.§r\"}\u0027",
       "stat.hp": "Health",
@@ -9874,7 +9947,7 @@
       "item.toamod.sweet_ham": "§5Sweet Ham§r",
       "milestone.fighter.rewards.4": "\u0027{\"text\":\"§8- §620000 Cor§r\"}\u0027,\u0027{\"text\":\"§8- §7+0.5% §4Critical Rate§r\"}\u0027,\u0027{\"text\":\"§8- §7+2.5% §4Critical Damage§r\"}\u0027",
       "milestone.fighter.rewards.3": "\u0027{\"text\":\"§8- §615000 Cor§r\"}\u0027,\u0027{\"text\":\"§8- §7+5 §cAttack Damage §7/ §5Magic Power§r\"}\u0027",
-      "item.toamod.power_catalyst_5": "§6Power Catalyst §7(Tier §6V§7)§f",
+      "item.toamod.power_catalyst_5": "§cPower Catalyst §7(Tier §cV§7)§f",
       "biome.toamod.mines": "Mines",
       "item.toamod.npc_golden_knight_spawn_egg": "§6Golden Knight§r Spawn Egg",
       "skill.magic.name": "Magic",
@@ -9983,7 +10056,7 @@
       "item.toamod.illfangs_cutlass": "§5Illfangs Cutlass§r",
       "item.toamod.tusk": "§bTusk§r",
       "block.toamod.smooth_spruce_planks": "Smooth Spruce Planks",
-      "block.toamod.goblin_omlette": "Goblin Omlette",
+      "block.toamod.goblin_omlette": "§fGoblin Omlette§r",
       "item.toamod.npc_knight_6_spawn_egg": "NPC Knight 6 Spawn Egg",
       "block.toamod.smooth_jungle_planks": "Smooth Jungle Planks",
       "item.toamod.npc_fairy_2_spawn_egg": "NPC Fairy 2 Spawn Egg",
@@ -10093,6 +10166,7 @@
       "skill.cooking.rewards.16": "\u0027{\"text\":\"§c(Cooming Soon)§r\"}\u0027",
       "skill.cooking.rewards.17": "\u0027{\"text\":\"§c(Cooming Soon)§r\"}\u0027",
       "entity.toamod.npc_lumberjack": "§bLumberjack§r",
+      "block.toamod.spicy_goblin_omlette": "§3Spicy Goblin Omlette§r",
       "block.toamod.cristal_ore": "Cristal Ore",
       "skill.cooking.rewards.21": "\u0027{\"text\":\"§c(Cooming Soon)§r\"}\u0027",
       "skill.cooking.rewards.22": "\u0027{\"text\":\"§c(Cooming Soon)§r\"}\u0027",
@@ -10527,6 +10601,18 @@
                 "children": []
               }
             ]
+          },
+          {
+            "name": "Merchant",
+            "children": []
+          },
+          {
+            "name": "Horse",
+            "children": []
+          },
+          {
+            "name": "Chests",
+            "children": []
           }
         ]
       },

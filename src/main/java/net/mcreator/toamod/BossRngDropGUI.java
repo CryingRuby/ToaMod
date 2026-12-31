@@ -29,6 +29,7 @@ import javax.annotation.Nullable;
 import java.util.Map;
 import java.util.HashMap;
 import net.minecraft.world.item.Item;
+import net.minecraftforge.items.ItemHandlerHelper;
 
 public abstract class BossRngDropGUI extends ToaAbstractContainerRemovable {
 	protected final Map<Integer, Slot> customSlots = new HashMap<>();
@@ -185,13 +186,12 @@ public abstract class BossRngDropGUI extends ToaAbstractContainerRemovable {
 		ListTag lore = null;
 		boolean isSelected = false;
 		final int BASE_RNG_METER_XP_GAIN = DropTier.TIER_1.RngXpGain;
-
 		
 		for (int i = 0; i < slotCount - 1; i++) {
 			setItem = drops[i].getItem();
 			lore = new ListTag();
 			isSelected = drops[i].isSameDropItem(getSelectedItem());
-
+			
 			if (setItem.getItem() == ToamodModItems.RUNE.get()){
 				lore.add(StringTag.valueOf(StringTag.quoteAndEscape("§8Stat: ???")));
 			}
@@ -225,7 +225,8 @@ public abstract class BossRngDropGUI extends ToaAbstractContainerRemovable {
 			lore.add(StringTag.valueOf(StringTag.quoteAndEscape(isSelected ? "§aAlready selected§r" : "§eClick to select§r")));
 
 			setItem.getOrCreateTag().putBoolean("delete", true);
-			setItem.getOrCreateTag().put("display", new CompoundTag());
+			if(!setItem.getOrCreateTag().contains("display"))
+				setItem.getOrCreateTag().put("display", new CompoundTag());
 			setItem.getOrCreateTag().getCompound("display").put("Lore", lore);
 
 			((Slot) customSlots.get(i)).set(setItem);

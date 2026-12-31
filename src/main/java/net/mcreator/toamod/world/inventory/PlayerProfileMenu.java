@@ -94,7 +94,7 @@ public class PlayerProfileMenu extends ToaAbstractContainerRemovable implements 
 		}
 		for (int i = 0; i < 7; i++) {
 			final int slotid = i;
-			this.customSlots.put(i, this.addSlot(new SlotItemHandler(internal, i, 25 + 18 * i, 33) {
+			this.customSlots.put(i, this.addSlot(new SlotItemHandler(internal, slotid, 25 + 18 * i, 33) {
 				private final int slot = slotid;
 
 				@Override
@@ -223,7 +223,7 @@ public class PlayerProfileMenu extends ToaAbstractContainerRemovable implements 
 				menu = createMenuToOpen("MilestonesMenu", _bpos, MilestonesMenuMenu.class);
 				break;
 			case 2:
-				//menu = createMenuToOpen("PetsMenu", _bpos, PetsMenuMenu.class);
+				menu = createMenuToOpen("CompanionsMenu", _bpos, CompanionGUIMenu.class);
 				break;
 			case 3:
 				menu = createMenuToOpen("PlayerStatsMenu", _bpos, PlayerStatsMenuMenu.class);
@@ -235,6 +235,7 @@ public class PlayerProfileMenu extends ToaAbstractContainerRemovable implements 
 				menu = createMenuToOpen("RngMeterMenu", _bpos, RngMeterMenu.class);
 				break;
 			case 6:
+				System.out.println("open ArtefactsMenuMenu");
 				menu = createMenuToOpen("ArtefactsMenu", _bpos, ArtefactsMenuMenu.class);
 				break;
 			default: return;
@@ -279,14 +280,21 @@ public class PlayerProfileMenu extends ToaAbstractContainerRemovable implements 
 
 		}
 		//Pets
-		setItem = new ItemStack(Items.LIGHT_GRAY_STAINED_GLASS_PANE);
-		lore = new ListTag();
-		setItem.setHoverName(Component.literal("§r§4COOMING SOON§r"));
+		{
+			setItem = new ItemStack(Items.BONE);
+			lore = new ListTag();
+			setItem.setHoverName(Component.literal("§9Companions§r"));
+			finalizeVItem(setItem, 2, lore);
+
+		}
+		/*
 		//finalizeVItem(setItem, 2, lore);
 		//FOR NOW remove following and use above when implemented
 			setItem.getOrCreateTag().getCompound("display").put("Lore", lore);
 			setItem.getOrCreateTag().putBoolean("delete", true);
 			((Slot) customSlots.get(2)).set(setItem);
+		*/
+		
 		//Stats
 		{
 			setItem = new ItemStack(Items.PLAYER_HEAD);
@@ -330,6 +338,8 @@ public class PlayerProfileMenu extends ToaAbstractContainerRemovable implements 
 		lore.add(StringTag.valueOf(StringTag.quoteAndEscape(" ")));
 		lore.add(StringTag.valueOf(StringTag.quoteAndEscape("§7Artefacts grant stats and other effects.")));
 		finalizeVItem(setItem, 6, lore);
+
+
 		entity.containerMenu.broadcastChanges();
 	}
 

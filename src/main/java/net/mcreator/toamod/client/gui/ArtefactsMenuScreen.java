@@ -28,7 +28,7 @@ public class ArtefactsMenuScreen extends AbstractContainerScreen<ArtefactsMenuMe
 		this.z = container.z;
 		this.entity = container.entity;
 		this.imageWidth = 176;
-		this.imageHeight = 176;
+		this.imageHeight = 180;
 	}
 
 	private static final ResourceLocation texture = new ResourceLocation("toamod:textures/screens/artefacts_menu.png");

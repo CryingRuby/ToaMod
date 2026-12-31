@@ -93,6 +93,8 @@ public enum RngDrop {
 			result.setHoverName(Component.literal(DisplayName));
 		}
 
+		System.out.print("rarity-"+result.getItem()+": " + result.getOrCreateTag().getDouble("rarity"));
+
 		return result;
 	}
 

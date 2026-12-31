@@ -411,7 +411,7 @@ public final class CustomNbtHandler {
 		CompoundTag stats = item.getOrCreateTag().getCompound("Stats");
 		for (byte i = 0; i < ToaProperties.statCount; i++) {
 			float statValue = stats.getFloat(ToaProperties.getStatTagNameByID(i));
-			if (!statIds.contains(i) && statValue < 10e-5 && statValue > -10e-5) {
+			if (!statIds.contains(i) && Math.abs(statValue) < 10e-5) {
 				stats.remove(ToaProperties.getStatTagNameByID(i));
 			}
 		}

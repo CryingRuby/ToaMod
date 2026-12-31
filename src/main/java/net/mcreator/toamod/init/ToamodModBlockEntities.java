@@ -11,6 +11,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.Block;
 
+import net.mcreator.toamod.block.entity.SpicyGoblinOmletteBlockEntity;
 import net.mcreator.toamod.block.entity.RespawnOreBlockEntity;
 import net.mcreator.toamod.block.entity.PlayerBarrierBlockEntity;
 import net.mcreator.toamod.block.entity.PestoGoblinOmletteBlockEntity;
@@ -47,6 +48,7 @@ public class ToamodModBlockEntities {
 	public static final RegistryObject<BlockEntityType<?>> INV_CONTROL_BARRIER = register("inv_control_barrier", ToamodModBlocks.INV_CONTROL_BARRIER, InvControlBarrierBlockEntity::new);
 	public static final RegistryObject<BlockEntityType<?>> RESPAWN_ORE = register("respawn_ore", ToamodModBlocks.RESPAWN_ORE, RespawnOreBlockEntity::new);
 	public static final RegistryObject<BlockEntityType<?>> BLACKSMITH_TABLE = register("blacksmith_table", ToamodModBlocks.BLACKSMITH_TABLE, BlacksmithTableBlockEntity::new);
+	public static final RegistryObject<BlockEntityType<?>> SPICY_GOBLIN_OMLETTE = register("spicy_goblin_omlette", ToamodModBlocks.SPICY_GOBLIN_OMLETTE, SpicyGoblinOmletteBlockEntity::new);
 
 	private static RegistryObject<BlockEntityType<?>> register(String registryname, RegistryObject<Block> block, BlockEntityType.BlockEntitySupplier<?> supplier) {
 		return REGISTRY.register(registryname, () -> BlockEntityType.Builder.of(supplier, block.get()).build(null));

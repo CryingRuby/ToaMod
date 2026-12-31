@@ -435,6 +435,7 @@ public class ToamodModItems {
 	public static final RegistryObject<Item> GOLDEN_NECKLACE = REGISTRY.register("golden_necklace", () -> new GoldenNecklaceItem());
 	public static final RegistryObject<Item> RUNE = REGISTRY.register("rune", () -> new RuneItem());
 	public static final RegistryObject<Item> REFORGE_GEMSTONE = REGISTRY.register("reforge_gemstone", () -> new ReforgeGemstoneItem());
+	public static final RegistryObject<Item> SPICY_GOBLIN_OMLETTE = block(ToamodModBlocks.SPICY_GOBLIN_OMLETTE);
 
 	// Start of user code block custom items
 	// End of user code block custom items

@@ -1,14 +1,19 @@
 
 package net.mcreator.toamod.world.inventory;
 
+import net.minecraftforge.network.NetworkHooks;
 import net.minecraftforge.items.SlotItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
+import net.minecraftforge.items.IItemHandlerModifiable;
 import net.minecraftforge.items.IItemHandler;
+import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -16,16 +21,25 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.BlockPos;
 
+import net.mcreator.toamod.network.ToamodModVariables;
 import net.mcreator.toamod.init.ToamodModMenus;
+import net.mcreator.toamod.init.ToamodModItems;
+import net.mcreator.toamod.ToaArtefact;
+import net.mcreator.toamod.ToaAbstractContainerRemovable;
+import net.mcreator.toamod.ArtefactHandler;
 
 import java.util.function.Supplier;
 import java.util.Map;
 import java.util.HashMap;
 
-public class ArtefactsMenuMenu extends AbstractContainerMenu implements Supplier<Map<Integer, Slot>> {
+public class ArtefactsMenuMenu extends ToaAbstractContainerRemovable implements Supplier<Map<Integer, Slot>> {
 	public final static HashMap<String, Object> guistate = new HashMap<>();
 	public final Level world;
 	public final Player entity;
@@ -39,10 +53,11 @@ public class ArtefactsMenuMenu extends AbstractContainerMenu implements Supplier
 	private BlockEntity boundBlockEntity = null;
 
 	public ArtefactsMenuMenu(int id, Inventory inv, FriendlyByteBuf extraData) {
-		super(ToamodModMenus.ARTEFACTS_MENU.get(), id);
+		super(ToamodModMenus.ARTEFACTS_MENU.get(), id, 28);
+
 		this.entity = inv.player;
 		this.world = inv.player.level();
-		this.internal = new ItemStackHandler(28);
+		this.internal = new ItemStackHandler(slotCount);
 		BlockPos pos = null;
 		if (extraData != null) {
 			pos = extraData.readBlockPos();
@@ -51,6 +66,7 @@ public class ArtefactsMenuMenu extends AbstractContainerMenu implements Supplier
 			this.z = pos.getZ();
 			access = ContainerLevelAccess.create(world, pos);
 		}
+
 		if (pos != null) {
 			if (extraData.readableBytes() == 1) { // bound to item
 				byte hand = extraData.readByte();
@@ -77,235 +93,46 @@ public class ArtefactsMenuMenu extends AbstractContainerMenu implements Supplier
 					});
 			}
 		}
-		this.customSlots.put(0, this.addSlot(new SlotItemHandler(internal, 0, 7, 8) {
-			private final int slot = 0;
 
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(1, this.addSlot(new SlotItemHandler(internal, 1, 25, 8) {
-			private final int slot = 1;
+		for (int i = 0; i < 3; i++) {
+			for (int j = 0; j < 9; j++) {
+				final int slotid = i * 9 + j;
+				this.customSlots.put(slotid, this.addSlot(new SlotItemHandler(internal, slotid, 8 + 18 * j, 8 + 18 * i) {
+					private final int slot = slotid;
 
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(2, this.addSlot(new SlotItemHandler(internal, 2, 43, 8) {
-			private final int slot = 2;
+					@Override
+					public boolean mayPlace(ItemStack stack) {
+						return false;
+					}
 
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
+					@Override
+					public void onTake(Player entity, ItemStack stack) {
+						super.onTake(entity, stack);
+						slotChanged(slot);
+					}
+				}));
 			}
-		}));
-		this.customSlots.put(3, this.addSlot(new SlotItemHandler(internal, 3, 61, 8) {
-			private final int slot = 3;
-
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(4, this.addSlot(new SlotItemHandler(internal, 4, 79, 8) {
-			private final int slot = 4;
-
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(5, this.addSlot(new SlotItemHandler(internal, 5, 97, 8) {
-			private final int slot = 5;
-
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(6, this.addSlot(new SlotItemHandler(internal, 6, 115, 8) {
-			private final int slot = 6;
-
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(7, this.addSlot(new SlotItemHandler(internal, 7, 133, 8) {
-			private final int slot = 7;
-
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(8, this.addSlot(new SlotItemHandler(internal, 8, 151, 8) {
-			private final int slot = 8;
-
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(9, this.addSlot(new SlotItemHandler(internal, 9, 7, 26) {
-			private final int slot = 9;
-
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(10, this.addSlot(new SlotItemHandler(internal, 10, 25, 26) {
-			private final int slot = 10;
-
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(11, this.addSlot(new SlotItemHandler(internal, 11, 43, 26) {
-			private final int slot = 11;
-
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(12, this.addSlot(new SlotItemHandler(internal, 12, 61, 26) {
-			private final int slot = 12;
-
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(13, this.addSlot(new SlotItemHandler(internal, 13, 79, 26) {
-			private final int slot = 13;
-
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(14, this.addSlot(new SlotItemHandler(internal, 14, 97, 26) {
-			private final int slot = 14;
-
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(15, this.addSlot(new SlotItemHandler(internal, 15, 115, 26) {
-			private final int slot = 15;
-
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(16, this.addSlot(new SlotItemHandler(internal, 16, 133, 26) {
-			private final int slot = 16;
-
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(17, this.addSlot(new SlotItemHandler(internal, 17, 151, 26) {
-			private final int slot = 17;
-
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(18, this.addSlot(new SlotItemHandler(internal, 18, 7, 44) {
-			private final int slot = 18;
-
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(19, this.addSlot(new SlotItemHandler(internal, 19, 25, 44) {
-			private final int slot = 19;
-
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(20, this.addSlot(new SlotItemHandler(internal, 20, 43, 44) {
-			private final int slot = 20;
-
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(21, this.addSlot(new SlotItemHandler(internal, 21, 61, 44) {
-			private final int slot = 21;
-
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(22, this.addSlot(new SlotItemHandler(internal, 22, 79, 44) {
-			private final int slot = 22;
-
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(23, this.addSlot(new SlotItemHandler(internal, 23, 97, 44) {
-			private final int slot = 23;
-
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(24, this.addSlot(new SlotItemHandler(internal, 24, 115, 44) {
-			private final int slot = 24;
-
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(25, this.addSlot(new SlotItemHandler(internal, 25, 133, 44) {
-			private final int slot = 25;
-
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(26, this.addSlot(new SlotItemHandler(internal, 26, 151, 44) {
-			private final int slot = 26;
-
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return false;
-			}
-		}));
-		this.customSlots.put(27, this.addSlot(new SlotItemHandler(internal, 27, 79, 67) {
+		}
+		this.customSlots.put(27, this.addSlot(new SlotItemHandler(internal, 27, 80, 62) {
 			private final int slot = 27;
 
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return false;
 			}
+
+			@Override
+			public void onTake(Player entity, ItemStack stack) {
+				super.onTake(entity, stack);
+				slotChanged(slot);
+			}
 		}));
 		for (int si = 0; si < 3; ++si)
 			for (int sj = 0; sj < 9; ++sj)
-				this.addSlot(new Slot(inv, sj + (si + 1) * 9, 0 + 8 + sj * 18, 10 + 84 + si * 18));
+				this.addSlot(new Slot(inv, sj + (si + 1) * 9, 8 + sj * 18, 98 + si * 18));
 		for (int si = 0; si < 9; ++si)
-			this.addSlot(new Slot(inv, si, 0 + 8 + si * 18, 10 + 142));
+			this.addSlot(new Slot(inv, si, 8 + si * 18, 156));
+		refreshVisualItems();
 	}
 
 	@Override
@@ -319,38 +146,6 @@ public class ArtefactsMenuMenu extends AbstractContainerMenu implements Supplier
 				return this.boundEntity.isAlive();
 		}
 		return true;
-	}
-
-	@Override
-	public ItemStack quickMoveStack(Player playerIn, int index) {
-		ItemStack itemstack = ItemStack.EMPTY;
-		Slot slot = (Slot) this.slots.get(index);
-		if (slot != null && slot.hasItem()) {
-			ItemStack itemstack1 = slot.getItem();
-			itemstack = itemstack1.copy();
-			if (index < 28) {
-				if (!this.moveItemStackTo(itemstack1, 28, this.slots.size(), true))
-					return ItemStack.EMPTY;
-				slot.onQuickCraft(itemstack1, itemstack);
-			} else if (!this.moveItemStackTo(itemstack1, 0, 28, false)) {
-				if (index < 28 + 27) {
-					if (!this.moveItemStackTo(itemstack1, 28 + 27, this.slots.size(), true))
-						return ItemStack.EMPTY;
-				} else {
-					if (!this.moveItemStackTo(itemstack1, 28, 28 + 27, false))
-						return ItemStack.EMPTY;
-				}
-				return ItemStack.EMPTY;
-			}
-			if (itemstack1.getCount() == 0)
-				slot.set(ItemStack.EMPTY);
-			else
-				slot.setChanged();
-			if (itemstack1.getCount() == itemstack.getCount())
-				return ItemStack.EMPTY;
-			slot.onTake(playerIn, itemstack1);
-		}
-		return itemstack;
 	}
 
 	@Override
@@ -429,131 +224,118 @@ public class ArtefactsMenuMenu extends AbstractContainerMenu implements Supplier
 		return flag;
 	}
 
+	private void slotChanged(int slot) {
+		if (world.isClientSide())
+			return;
+		System.out.println("slotChanged - serverside, slot=" + slot);
+		clearIllegalVItems(entity);
+
+		if (slot == slotCount - 1) {
+			BlockPos _bpos = BlockPos.containing(x, y, z);
+			NetworkHooks.openScreen((ServerPlayer) entity, createMenuToOpen("PlayerProfileMenu", _bpos, PlayerProfileMenu.class), _bpos);
+			return;
+		}
+
+		ToamodModVariables.PlayerVariables plyVars = entity.getCapability(ToamodModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new ToamodModVariables.PlayerVariables());
+		LazyOptional<IItemHandler> artefactInvItem = plyVars.artefactsInv.getCapability(ForgeCapabilities.ITEM_HANDLER, null);
+
+		artefactInvItem.ifPresent(inv -> {
+			ItemStack removeItem = inv.getStackInSlot(slot);
+			if (!(removeItem.getItem() instanceof ToaArtefact))
+				return;
+
+			entity.addItem(removeItem.copy());
+
+			if (inv instanceof IItemHandlerModifiable itemHandlerModifiable) {
+				itemHandlerModifiable.setStackInSlot(slot, ItemStack.EMPTY);
+			}
+
+			System.out.println("removed artefact code block (removeItem=" + removeItem.getItem() + ", item in artfInv=" + inv.getStackInSlot(slot).getItem() + ")");
+		});
+
+		refreshVisualItems(slot);
+	}
+
+	private void refreshVisualItems() {
+		refreshVisualItems(-1);
+	}
+
+	/**
+	 *@param slot which is refreshed (set -1 to refresh all) 
+	 */
+	private void refreshVisualItems(int slot) {
+		System.out.println("called refreshVisualItems with slot: " + slot);
+		ToamodModVariables.PlayerVariables plyVars = entity.getCapability(ToamodModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new ToamodModVariables.PlayerVariables());
+
+		if (plyVars.artefactsInv.isEmpty())
+			plyVars.artefactsInv = new ItemStack(ToamodModItems.ARTEFACTS_ITEM.get());
+
+		LazyOptional<IItemHandler> artefactInvItem = plyVars.artefactsInv.getCapability(ForgeCapabilities.ITEM_HANDLER, null);
+
+		artefactInvItem.ifPresent(inv -> {
+		
+			int start = slot; //inclusive
+			int end = slot + 1; //exclusive
+
+			if (slot < 0) {
+				start = 0;
+				end = slotCount - 1;
+			}
+			for (int i = start; i < end; i++) {
+				ItemStack item = inv.getStackInSlot(i).copy();
+				if (item.isEmpty())
+					item = createEmptyArtefactVItem(i);
+				else {
+					ListTag lore = new ListTag();
+					lore.add(StringTag.valueOf(StringTag.quoteAndEscape("")));
+					lore.add(StringTag.valueOf(StringTag.quoteAndEscape("§eClick to remove:")));
+					item.getOrCreateTag().put("display", new CompoundTag());
+					item.getOrCreateTag().getCompound("display").put("Lore", lore);
+					item.getOrCreateTag().putBoolean("delete", true);
+				}
+				((Slot) customSlots.get(i)).set(item);
+			}
+			((Slot) customSlots.get(slotCount - 1)).set(getBackVItem());
+		});
+		entity.containerMenu.broadcastChanges();
+	}
+
+	private ItemStack createEmptyArtefactVItem(int slot) {
+		if (slot < 0)
+			return null;
+
+		if (slot >= ArtefactHandler.ARTEFACT_COUNT) {
+			ItemStack result = new ItemStack(Items.GRAY_STAINED_GLASS_PANE);
+			result.setHoverName(Component.literal(""));
+			result.getOrCreateTag().putBoolean("delete", true);
+
+			return result;
+		}
+		ArtefactHandler.ArtefactSlotData data = ArtefactHandler.ArtefactSlots[slot];
+		ItemStack result = new ItemStack(Items.GRAY_DYE);
+		result.setHoverName(Component.literal("§7" + data.name()));
+		ListTag lore = new ListTag();
+		lore.add(StringTag.valueOf(StringTag.quoteAndEscape("")));
+		lore.add(StringTag.valueOf(StringTag.quoteAndEscape(data.description())));
+		lore.add(StringTag.valueOf(StringTag.quoteAndEscape("")));
+		lore.add(StringTag.valueOf(StringTag.quoteAndEscape("§7Artefacts:")));
+
+		for (Item item : data.artefacts()) {
+			lore.add(StringTag.valueOf(StringTag.quoteAndEscape("§8 - " + (new ItemStack(item)).getHoverName().getString())));
+		}
+
+		result.getOrCreateTag().getCompound("display").put("Lore", lore);
+		result.getOrCreateTag().putBoolean("delete", true);
+		return result;
+	}
+
 	@Override
 	public void removed(Player playerIn) {
+		if (world.isClientSide())
+			return;
 		super.removed(playerIn);
-		if (!bound && playerIn instanceof ServerPlayer serverPlayer) {
-			if (!serverPlayer.isAlive() || serverPlayer.hasDisconnected()) {
-				for (int j = 0; j < internal.getSlots(); ++j) {
-					if (j == 0)
-						continue;
-					if (j == 1)
-						continue;
-					if (j == 2)
-						continue;
-					if (j == 3)
-						continue;
-					if (j == 4)
-						continue;
-					if (j == 5)
-						continue;
-					if (j == 6)
-						continue;
-					if (j == 7)
-						continue;
-					if (j == 8)
-						continue;
-					if (j == 9)
-						continue;
-					if (j == 10)
-						continue;
-					if (j == 11)
-						continue;
-					if (j == 12)
-						continue;
-					if (j == 13)
-						continue;
-					if (j == 14)
-						continue;
-					if (j == 15)
-						continue;
-					if (j == 16)
-						continue;
-					if (j == 17)
-						continue;
-					if (j == 18)
-						continue;
-					if (j == 19)
-						continue;
-					if (j == 20)
-						continue;
-					if (j == 21)
-						continue;
-					if (j == 22)
-						continue;
-					if (j == 23)
-						continue;
-					if (j == 24)
-						continue;
-					if (j == 25)
-						continue;
-					if (j == 26)
-						continue;
-					if (j == 27)
-						continue;
-					playerIn.drop(internal.extractItem(j, internal.getStackInSlot(j).getCount(), false), false);
-				}
-			} else {
-				for (int i = 0; i < internal.getSlots(); ++i) {
-					if (i == 0)
-						continue;
-					if (i == 1)
-						continue;
-					if (i == 2)
-						continue;
-					if (i == 3)
-						continue;
-					if (i == 4)
-						continue;
-					if (i == 5)
-						continue;
-					if (i == 6)
-						continue;
-					if (i == 7)
-						continue;
-					if (i == 8)
-						continue;
-					if (i == 9)
-						continue;
-					if (i == 10)
-						continue;
-					if (i == 11)
-						continue;
-					if (i == 12)
-						continue;
-					if (i == 13)
-						continue;
-					if (i == 14)
-						continue;
-					if (i == 15)
-						continue;
-					if (i == 16)
-						continue;
-					if (i == 17)
-						continue;
-					if (i == 18)
-						continue;
-					if (i == 19)
-						continue;
-					if (i == 20)
-						continue;
-					if (i == 21)
-						continue;
-					if (i == 22)
-						continue;
-					if (i == 23)
-						continue;
-					if (i == 24)
-						continue;
-					if (i == 25)
-						continue;
-					if (i == 26)
-						continue;
-					if (i == 27)
-						continue;
-					playerIn.getInventory().placeItemBackInInventory(internal.extractItem(i, internal.getStackInSlot(i).getCount(), false));
-				}
-			}
+		for (int i = 0; i < slotCount; i++) {
+			((Slot) customSlots.get(i)).set(ItemStack.EMPTY);
 		}
 	}
 

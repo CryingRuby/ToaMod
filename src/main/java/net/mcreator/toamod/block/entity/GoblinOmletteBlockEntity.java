@@ -91,7 +91,7 @@ public class GoblinOmletteBlockEntity extends RandomizableContainerBlockEntity i
 
 	@Override
 	public Component getDisplayName() {
-		return Component.literal("Goblin Omlette");
+		return Component.literal("§fGoblin Omlette§r");
 	}
 
 	@Override
