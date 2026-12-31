@@ -129,6 +129,7 @@ public class CompanionGUIMenu extends ToaAbstractContainerRemovable implements S
 		return true;
 	}
 
+	/*
 	@Override
 	protected boolean moveItemStackTo(ItemStack p_38904_, int p_38905_, int p_38906_, boolean p_38907_) {
 		boolean flag = false;
@@ -204,32 +205,7 @@ public class CompanionGUIMenu extends ToaAbstractContainerRemovable implements S
 		}
 		return flag;
 	}
-
-	@Override
-	public void clicked(int slotId, int button, ClickType clickType, Player player) {
-		if (player.level().isClientSide())
-			return;
-		if (slotId >= 0 && slotId < this.slotCount && slotId != this.nonVItemSlot) {
-			//normal clicks, could enhance with ClickType.QUICK_MOVE to get more options
-			if (clickType == ClickType.PICKUP) {
-				handleClick(slotId, button == GLFW.GLFW_MOUSE_BUTTON_LEFT);
-
-				/*
-				 * Later fro scaling ig
-				switch (button){
-					case GLFW.GLFW_MOUSE_BUTTON_LEFT:
-						slotChanged(slotid, true);
-						break;
-					case GLFW.GLFW_MOUSE_BUTTON_RIGHT:
-						slotChanged(slotid, false);
-						break;
-				}
-				*/
-			}
-			return;
-		}
-		super.clicked(slotId, button, clickType, player);
-	}
+	*/
 
 	@Override
 	protected void handleClick(int slotid, boolean leftClick) {

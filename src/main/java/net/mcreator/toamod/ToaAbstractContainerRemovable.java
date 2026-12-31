@@ -63,7 +63,7 @@ public abstract class ToaAbstractContainerRemovable extends AbstractContainerMen
 		}
 		return ItemStack.EMPTY;
 	}
-/*
+
 	@Override
 	public void clicked(int slotId, int button, ClickType clickType, Player player) {
 		if (player.level().isClientSide())
@@ -85,13 +85,13 @@ public abstract class ToaAbstractContainerRemovable extends AbstractContainerMen
 						break;
 				}
 				*/
-			/*}
+			}
 
 			return;
 		}
 		super.clicked(slotId, button, clickType, player);
 	}
-*/
+
 	public ItemStack getBackVItem() {
 		ItemStack item = new ItemStack(Items.ARROW);
 		item.setHoverName(Component.literal("§b§lBack§r"));
@@ -99,12 +99,7 @@ public abstract class ToaAbstractContainerRemovable extends AbstractContainerMen
 		return item;
 	}
 
-	protected void handleClick(int slotid, boolean leftClicked){};
-
-	//tmp!!!
-	//protected abstract void slotChanged(){};
-	//protected abstract void slotChanged(int slotid){};
-	//protected abstract void slotChanged(int slotid, int cType, int meta){};
+	protected abstract void handleClick(int slotid, boolean leftClicked);
 
 	/**
 	 * Clears illegal visual items from carried slot and (one) from player inventory. Should be called in click event
