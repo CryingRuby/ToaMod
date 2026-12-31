@@ -188,12 +188,6 @@ public abstract class MilestoneRewardGUI extends ToaAbstractContainerRemovable {
 			public boolean mayPlace(ItemStack stack) {
 				return false;
 			}
-
-			@Override
-			public void onTake(Player entity, ItemStack stack) {
-				super.onTake(entity, stack);
-				slotChanged();
-			}
 		}));
 		for (int si = 0; si < 3; ++si)
 			for (int sj = 0; sj < 9; ++sj)
@@ -288,8 +282,9 @@ public abstract class MilestoneRewardGUI extends ToaAbstractContainerRemovable {
 		((Slot) customSlots.get(setSlot)).set(setItem);
 	}
 
-	private void slotChanged() {
-		if (world.isClientSide())
+	@Override
+	protected void handleClick(int slot, boolean leftClick) {
+		if (world.isClientSide() || slot != this.nonVItemSlot)
 			return;
 
 		clearIllegalVItems(entity);

@@ -63,13 +63,14 @@ public abstract class ToaAbstractContainerRemovable extends AbstractContainerMen
 		}
 		return ItemStack.EMPTY;
 	}
-
+	
+	//maybe think of also including player slots (check the slot ids like slotCount plus 36 ig
 	@Override
 	public void clicked(int slotId, int button, ClickType clickType, Player player) {
 		if (player.level().isClientSide())
 			return;
 
-		if (slotId >= 0 && slotId < this.slotCount && slotId != this.nonVItemSlot) {
+		if (slotId >= 0 && slotId < this.slotCount) {
 			//normal clicks, could enhance with ClickType.QUICK_MOVE to get more options
 			if (clickType == ClickType.PICKUP){
 				handleClick(slotId, button == GLFW.GLFW_MOUSE_BUTTON_LEFT);
@@ -87,7 +88,8 @@ public abstract class ToaAbstractContainerRemovable extends AbstractContainerMen
 				*/
 			}
 
-			return;
+			if(slotId != this.nonVItemSlot)
+				return;
 		}
 		super.clicked(slotId, button, clickType, player);
 	}
@@ -101,6 +103,7 @@ public abstract class ToaAbstractContainerRemovable extends AbstractContainerMen
 
 	protected abstract void handleClick(int slotid, boolean leftClicked);
 
+	@Deprecated
 	/**
 	 * Clears illegal visual items from carried slot and (one) from player inventory. Should be called in click event
 	 */
@@ -109,7 +112,8 @@ public abstract class ToaAbstractContainerRemovable extends AbstractContainerMen
 		if (!clearIllegalCarried())
 			clearIllegalFromInv(entity);
 	}
-
+	
+	@Deprecated
 	/**
 	 * Removes any item from the carried slot if it is just a visual item (has nbt "delete" = true)
 	 * 
@@ -123,14 +127,7 @@ public abstract class ToaAbstractContainerRemovable extends AbstractContainerMen
 		return false;
 	}
 
-	public boolean isExitedByESC() {
-		return this.exitedByESC;
-	}
-
-	public void setExitedByESC(boolean bool) {
-		this.exitedByESC = bool;
-	}
-
+	@Deprecated
 	/**
 	 * Removes first visual item (has nbt "delete" = true) from player inventory.
 	 * Used after shift-right click visual item to inventory => after that only 1 visual item can be in player inventory
@@ -155,6 +152,15 @@ public abstract class ToaAbstractContainerRemovable extends AbstractContainerMen
 		}
 		return false;
 	}
+
+	public boolean isExitedByESC() {
+		return this.exitedByESC;
+	}
+
+	public void setExitedByESC(boolean bool) {
+		this.exitedByESC = bool;
+	}
+
 
 	/**
 	 * Create a MenuProvider for NetworkHooks.openScreen with a Menu-Class to generalize this MenuProvider Creation

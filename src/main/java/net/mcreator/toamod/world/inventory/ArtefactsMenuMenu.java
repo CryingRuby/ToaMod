@@ -104,12 +104,6 @@ public class ArtefactsMenuMenu extends ToaAbstractContainerRemovable implements 
 					public boolean mayPlace(ItemStack stack) {
 						return false;
 					}
-
-					@Override
-					public void onTake(Player entity, ItemStack stack) {
-						super.onTake(entity, stack);
-						slotChanged(slot);
-					}
 				}));
 			}
 		}
@@ -119,12 +113,6 @@ public class ArtefactsMenuMenu extends ToaAbstractContainerRemovable implements 
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return false;
-			}
-
-			@Override
-			public void onTake(Player entity, ItemStack stack) {
-				super.onTake(entity, stack);
-				slotChanged(slot);
 			}
 		}));
 		for (int si = 0; si < 3; ++si)
@@ -224,11 +212,13 @@ public class ArtefactsMenuMenu extends ToaAbstractContainerRemovable implements 
 		return flag;
 	}
 
-	private void slotChanged(int slot) {
+	@Override
+	protected void handleClick(int slot, boolean leftClick) {
 		if (world.isClientSide())
 			return;
 		System.out.println("slotChanged - serverside, slot=" + slot);
-		clearIllegalVItems(entity);
+
+		//clearIllegalVItems(entity);
 
 		if (slot == slotCount - 1) {
 			BlockPos _bpos = BlockPos.containing(x, y, z);
@@ -253,7 +243,7 @@ public class ArtefactsMenuMenu extends ToaAbstractContainerRemovable implements 
 			System.out.println("removed artefact code block (removeItem=" + removeItem.getItem() + ", item in artfInv=" + inv.getStackInSlot(slot).getItem() + ")");
 		});
 
-		refreshVisualItems(slot);
+		//refreshVisualItems(slot);
 	}
 
 	private void refreshVisualItems() {

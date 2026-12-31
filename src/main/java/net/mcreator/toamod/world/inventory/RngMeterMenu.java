@@ -100,12 +100,6 @@ public class RngMeterMenu extends ToaAbstractContainerRemovable implements Suppl
 				public boolean mayPlace(ItemStack stack) {
 					return false;
 				}
-
-				@Override
-				public void onTake(Player entity, ItemStack stack) {
-					super.onTake(entity, stack);
-					slotChanged(slot, 1, 0);
-				}
 			}));
 		}
 		this.customSlots.put(9, this.addSlot(new SlotItemHandler(internal, 9, 79, 48) {
@@ -114,12 +108,6 @@ public class RngMeterMenu extends ToaAbstractContainerRemovable implements Suppl
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return false;
-			}
-
-			@Override
-			public void onTake(Player entity, ItemStack stack) {
-				super.onTake(entity, stack);
-				slotChanged(slot, 1, 0);
 			}
 		}));
 		for (int si = 0; si < 3; ++si)
@@ -219,11 +207,12 @@ public class RngMeterMenu extends ToaAbstractContainerRemovable implements Suppl
 		return flag;
 	}
 
-	private void slotChanged(int slotid, int ctype, int meta) {
+	@Override
+	protected void handleClick(int slotid, boolean leftClick) {
 		if (world.isClientSide())
 			return;
 			
-		clearIllegalVItems(entity);
+		//clearIllegalVItems(entity);
 		
 		ToamodModVariables.PlayerVariables plyVars = entity.getCapability(ToamodModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new ToamodModVariables.PlayerVariables());
 		BlockPos _bpos = BlockPos.containing(x, y, z);
@@ -243,12 +232,12 @@ public class RngMeterMenu extends ToaAbstractContainerRemovable implements Suppl
 		}
 		if (menu != null && (slotid == 9 || plyVars.bossesDefeated > slotid))
 			NetworkHooks.openScreen((ServerPlayer) entity, menu, _bpos);
-		else refreshVisualItems();
+		//else refreshVisualItems();
 	}
 
 	private void refreshVisualItems() {
 		System.out.println("refreshVisual items called");
-		final int RELEASED_BOSSES = 2; //idk just for now
+		final int RELEASED_BOSSES = 1; //idk just for now
 
 		ItemStack setItem = null;
 		ListTag lore = new ListTag();
@@ -292,7 +281,10 @@ public class RngMeterMenu extends ToaAbstractContainerRemovable implements Suppl
 				lore.add(StringTag.valueOf(StringTag.quoteAndEscape("§7The Goblin King Illfang is a massive red-scaled goblin intimidating his enemies witherh his mighty raor")));
 				lore.add(StringTag.valueOf(StringTag.quoteAndEscape(" ")));
 
-				boolean hasSelectedItem = plyVars.illfangRNGSelectedItem != null && plyVars.illfangRNGSelectedItem != ItemStack.EMPTY;
+				boolean hasSelectedItem = plyVars.illfangRNGSelectedItem != null && !plyVars.illfangRNGSelectedItem.isEmpty();
+
+				//System.out.println("selectedIllfangItem: "+plyVars.illfangRNGSelectedItem.getItem() + " isEmpty? "+plyVars.illfangRNGSelectedItem.isEmpty()+ "hasSelectedItem? "+hasSelectedItem);
+				
 				RngDrop selectedDrop = RngDrop.getByItemId(Item.getId(plyVars.illfangRNGSelectedItem.getItem()), RngDrop.BossType.ILLFANG);
 				
 				lore.add(StringTag.valueOf(StringTag.quoteAndEscape("§dRNG-Meter§7: (§d"+(int) plyVars.illfangRNGXp+" §7/ §d"+ (hasSelectedItem? selectedDrop.RngMeterNeeded : 0) +"§7)")));
@@ -305,7 +297,7 @@ public class RngMeterMenu extends ToaAbstractContainerRemovable implements Suppl
 					lore.add(StringTag.valueOf(StringTag.quoteAndEscape(line)));
 				}
 
-				lore.add(StringTag.valueOf(StringTag.quoteAndEscape("§aSelected drop: §r"+ selectedDrop.getItem().getHoverName().getString())));
+				lore.add(StringTag.valueOf(StringTag.quoteAndEscape("§aSelected drop: §r"+ (hasSelectedItem? selectedDrop.getItem().getHoverName().getString() : "§7None§r"))));
 
 				
 				finalizeVItem(setItem, 0, lore);

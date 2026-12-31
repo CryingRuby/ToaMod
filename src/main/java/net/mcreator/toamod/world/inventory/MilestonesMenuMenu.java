@@ -97,12 +97,6 @@ public class MilestonesMenuMenu extends ToaAbstractContainerRemovable implements
 				public boolean mayPlace(ItemStack stack) {
 					return false;
 				}
-
-				@Override
-				public void onTake(Player entity, ItemStack stack) {
-					super.onTake(entity, stack);
-					slotChanged(slot, 1, 0);
-				}
 			}));
 		}
 		for (int i = 0; i < 2; i++) {
@@ -114,12 +108,6 @@ public class MilestonesMenuMenu extends ToaAbstractContainerRemovable implements
 				public boolean mayPlace(ItemStack stack) {
 					return false;
 				}
-
-				@Override
-				public void onTake(Player entity, ItemStack stack) {
-					super.onTake(entity, stack);
-					slotChanged(slot, 1, 0);
-				}
 			}));
 		}
 		this.customSlots.put(4, this.addSlot(new SlotItemHandler(internal, 4, 80, 48) {
@@ -128,13 +116,7 @@ public class MilestonesMenuMenu extends ToaAbstractContainerRemovable implements
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return false;
-			}
-
-			@Override
-			public void onTake(Player entity, ItemStack stack) {
-				super.onTake(entity, stack);
-				slotChanged(slot, 1, 0);
-			}
+			}
 		}));
 		for (int si = 0; si < 3; ++si)
 			for (int sj = 0; sj < 9; ++sj)
@@ -234,10 +216,13 @@ public class MilestonesMenuMenu extends ToaAbstractContainerRemovable implements
 		return flag;
 	}
 
-	private void slotChanged(int slotid, int ctype, int meta) {
+	@Override
+	protected void handleClick(int slotid, boolean leftClick) {
 		if (world.isClientSide())
 			return;
-		clearIllegalVItems(entity);
+
+		//clearIllegalVItems(entity);
+
 		BlockPos _bpos = BlockPos.containing(x, y, z);
 		MenuProvider menu = null;
 		switch (slotid) {
@@ -264,7 +249,7 @@ public class MilestonesMenuMenu extends ToaAbstractContainerRemovable implements
 			NetworkHooks.openScreen((ServerPlayer) entity, menu, _bpos);
 		}
 		//temp for now since there are comming soon v items
-		refreshVisualItems();
+		//refreshVisualItems();
 	}
 
 	private void refreshVisualItems() {

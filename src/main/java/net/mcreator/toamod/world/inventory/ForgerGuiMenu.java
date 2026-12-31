@@ -118,16 +118,17 @@ public class ForgerGuiMenu extends ToaAbstractContainerRemovable implements Supp
 				return stack.getItem() instanceof ToaReforgeable;
 			}
 
+			
 			@Override
 			public void setChanged() {
 				super.setChanged();
-				slotChanged(0, 0, 0);
+				handleModifyItem(false);
 			}
 
 			@Override
 			public void onTake(Player entity, ItemStack stack) {
 				super.onTake(entity, stack);
-				slotChanged(slot, 1, 0);
+				handleModifyItem(true);
 			}
 
 		}));
@@ -140,14 +141,7 @@ public class ForgerGuiMenu extends ToaAbstractContainerRemovable implements Supp
 					@Override
 					public boolean mayPlace(ItemStack stack) {
 						return false;
-					}
-
-					@Override
-					public void onTake(Player entity, ItemStack stack) {
-						super.onTake(entity, stack);
-						slotChanged(slot, 1, 0);
-					}
-
+					}
 				}));
 			}
 		}
@@ -260,27 +254,35 @@ public class ForgerGuiMenu extends ToaAbstractContainerRemovable implements Supp
 		return flag;
 	}
 
-	private void slotChanged(int slotid, int ctype, int meta) {
-		if (this.world.isClientSide()) {
+	private void handleModifyItem(boolean set){
+		if (this.world.isClientSide())
+			return;
+		System.out.println("handleModifyItem called");
+		if (set){
+			
+		}
+		else{
+			
+		}
+		
+		for (int i = 1; i < customSlots.size(); i++) {
+			((Slot) customSlots.get(i)).set(ItemStack.EMPTY);
+		}
+		this.modifyItem = internal.getStackInSlot(0).copy();
+		System.out.println("modify item: "+this.modifyItem.getHoverName().getString());
+			
+		if (this.modifyItem != null && !this.modifyItem.isEmpty())
+			refreshVisualItems();
+	
+		entity.containerMenu.broadcastChanges();
+	}
+
+	@Override
+	protected void handleClick(int slotid, boolean leftClick) {
+		if (this.world.isClientSide() || slotid <= 0 || slotid >= this.visualItems.size()) {
 			return;
 		}
 		//from here serverside so now func as button
-		System.out.println("slotid:" + slotid + ", ctype:" + ctype + ", meta=" + meta);
-		clearIllegalVItems(entity);
-		if (slotid == 0) {
-			if (ctype == 0) {
-				refreshVisualItems();
-				System.out.println("Item in Slot 0 on place-event: " + internal.getStackInSlot(0).getItem() + " | " + ((Slot) customSlots.get(0)).getItem() + "   <- Please one of them don't be air :praying:");
-				this.modifyItem = internal.getStackInSlot(0).copy(); //idk whether i sould add an .copy() or not
-			} else {
-				for (int i = 0; i < customSlots.size(); i++) {
-					((Slot) customSlots.get(i)).set(ItemStack.EMPTY);
-				}
-				this.modifyItem = null;
-				entity.containerMenu.broadcastChanges();
-			}
-			return;
-		}
 		
 		System.out.println("After refresh VItems");
 		System.out.println("Open sub-GUI with bound-item: " + this.modifyItem.getItem());
@@ -312,7 +314,7 @@ public class ForgerGuiMenu extends ToaAbstractContainerRemovable implements Supp
 			entity.closeContainer();
 			NetworkHooks.openScreen((ServerPlayer) entity, menu, _bpos);
 		}
-		else refreshVisualItems();
+		//else refreshVisualItems();
 		
 	}
 

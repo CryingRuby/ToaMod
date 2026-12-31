@@ -49,11 +49,6 @@ public class MiningSkillRewardGUIMenu extends SkillRewardGUI implements Supplier
 		return true;
 	}
 
-	@Override
-	public ItemStack quickMoveStack(Player playerIn, int index) {
-		return ItemStack.EMPTY;
-	}
-
 	public Map<Integer, Slot> get() {
 		return customSlots;
 	}

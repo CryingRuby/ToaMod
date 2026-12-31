@@ -106,12 +106,6 @@ public class ForgerEnchantsApplyMenu extends ToaAbstractContainerRemovable imple
 		}
 		this.customSlots.put(0, this.addSlot(new SlotItemHandler(internal, 0, 35, 21) {
 			private final int slot = 0;
-
-			@Override
-			public void onTake(Player entity, ItemStack stack) {
-				super.onTake(entity, stack);
-				slotChanged(0, 1, 0);
-			}
 		}));
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 4; j++) {
@@ -123,12 +117,6 @@ public class ForgerEnchantsApplyMenu extends ToaAbstractContainerRemovable imple
 					public boolean mayPlace(ItemStack stack) {
 						return false;
 					}
-
-					@Override
-					public void onTake(Player entity, ItemStack stack) {
-						super.onTake(entity, stack);
-						slotChanged(slot, 1, 0);
-					}
 				}));
 			}
 		}
@@ -138,12 +126,6 @@ public class ForgerEnchantsApplyMenu extends ToaAbstractContainerRemovable imple
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return false;
-			}
-
-			@Override
-			public void onTake(Player entity, ItemStack stack) {
-				super.onTake(entity, stack);
-				slotChanged(slot, 1, 0);
 			}
 		}));
 		for (int si = 0; si < 3; ++si)
@@ -242,11 +224,12 @@ public class ForgerEnchantsApplyMenu extends ToaAbstractContainerRemovable imple
 		return flag;
 	}
 
-	private void slotChanged(int slotid, int ctype, int meta) {
+	@Override
+	protected void handleClick(int slotid, boolean leftClick) {
 		if (world.isClientSide())
 			return;
 			
-		clearIllegalVItems(entity);
+		//clearIllegalVItems(entity);
 		
 		BlockPos _bpos = BlockPos.containing(x, y, z);
 		ItemStack boundItem = internal.getStackInSlot(0);

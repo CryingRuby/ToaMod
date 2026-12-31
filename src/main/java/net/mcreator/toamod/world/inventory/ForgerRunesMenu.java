@@ -80,21 +80,14 @@ public class ForgerRunesMenu extends ToaAbstractContainerRemovable implements Su
 		}
 		this.customSlots.put(0, this.addSlot(new SlotItemHandler(internal, 0, 35, 37) {
 			private final int slot = 0;
-
+			
 			@Override
-			public void onQuickCraft(ItemStack a, ItemStack b) {
-				super.onQuickCraft(a, b);
-				slotChanged(0, 2, b.getCount() - a.getCount());
+			public boolean mayPlace(ItemStack stack) {
+				return false;
 			}
 		}));
 		this.customSlots.put(1, this.addSlot(new SlotItemHandler(internal, 1, 80, 37) {
 			private final int slot = 1;
-
-			@Override
-			public void onQuickCraft(ItemStack a, ItemStack b) {
-				super.onQuickCraft(a, b);
-				slotChanged(1, 2, b.getCount() - a.getCount());
-			}
 
 			@Override
 			public boolean mayPlace(ItemStack stack) {
@@ -143,38 +136,6 @@ public class ForgerRunesMenu extends ToaAbstractContainerRemovable implements Su
 				return this.boundEntity.isAlive();
 		}
 		return true;
-	}
-
-	@Override
-	public ItemStack quickMoveStack(Player playerIn, int index) {
-		ItemStack itemstack = ItemStack.EMPTY;
-		Slot slot = (Slot) this.slots.get(index);
-		if (slot != null && slot.hasItem()) {
-			ItemStack itemstack1 = slot.getItem();
-			itemstack = itemstack1.copy();
-			if (index < 5) {
-				if (!this.moveItemStackTo(itemstack1, 5, this.slots.size(), true))
-					return ItemStack.EMPTY;
-				slot.onQuickCraft(itemstack1, itemstack);
-			} else if (!this.moveItemStackTo(itemstack1, 0, 5, false)) {
-				if (index < 5 + 27) {
-					if (!this.moveItemStackTo(itemstack1, 5 + 27, this.slots.size(), true))
-						return ItemStack.EMPTY;
-				} else {
-					if (!this.moveItemStackTo(itemstack1, 5, 5 + 27, false))
-						return ItemStack.EMPTY;
-				}
-				return ItemStack.EMPTY;
-			}
-			if (itemstack1.getCount() == 0)
-				slot.set(ItemStack.EMPTY);
-			else
-				slot.setChanged();
-			if (itemstack1.getCount() == itemstack.getCount())
-				return ItemStack.EMPTY;
-			slot.onTake(playerIn, itemstack1);
-		}
-		return itemstack;
 	}
 
 	@Override
@@ -254,23 +215,29 @@ public class ForgerRunesMenu extends ToaAbstractContainerRemovable implements Su
 	}
 
 	@Override
+	protected void handleClick(int slotid, boolean leftClick){
+		
+	}
+	
+
+	@Override
 	public void removed(Player playerIn) {
+		if (world.isClientSide())
+			return;
 		super.removed(playerIn);
-		if (!bound && playerIn instanceof ServerPlayer serverPlayer) {
-			if (!serverPlayer.isAlive() || serverPlayer.hasDisconnected()) {
-				for (int j = 0; j < internal.getSlots(); ++j) {
-					playerIn.drop(internal.extractItem(j, internal.getStackInSlot(j).getCount(), false), false);
-				}
-			} else {
-				for (int i = 0; i < internal.getSlots(); ++i) {
-					playerIn.getInventory().placeItemBackInInventory(internal.extractItem(i, internal.getStackInSlot(i).getCount(), false));
-				}
-			}
+		if (playerIn instanceof ServerPlayer serverPlayer && serverPlayer.hasDisconnected()) {
+			playerIn.drop(internal.extractItem(nonVItemSlot, internal.getStackInSlot(nonVItemSlot).getCount(), false), false);
+		}
+		if (isExitedByESC()) {
+			playerIn.getInventory().placeItemBackInInventory(internal.extractItem(nonVItemSlot, internal.getStackInSlot(nonVItemSlot).getCount(), false));
+			((Slot) customSlots.get(nonVItemSlot)).set(ItemStack.EMPTY);
+		}
+		for (int i = 1; i < slotCount; i++) {
+			((Slot) customSlots.get(i)).set(ItemStack.EMPTY);
 		}
 	}
 
-	private void slotChanged(int slotid, int ctype, int meta) {
-	}
+
 
 	public Map<Integer, Slot> get() {
 		return customSlots;

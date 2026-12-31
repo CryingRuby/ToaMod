@@ -190,6 +190,11 @@ public class MerchantGUIMenu extends ToaAbstractContainerRemovable implements Su
 		
 	}
 
+	@Override
+	protected void handleClick(int slotid, boolean leftlick){
+		
+	}
+
 
 
 	@Override

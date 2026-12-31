@@ -4253,7 +4253,7 @@
     {
       "name": "PlayerProfile",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": true,
       "registry_name": "player_profile",
       "metadata": {
@@ -4267,7 +4267,7 @@
     {
       "name": "ArtefactsMenu",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": true,
       "registry_name": "artefacts_menu",
       "metadata": {
@@ -4281,7 +4281,7 @@
     {
       "name": "SkillsMenu",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": true,
       "registry_name": "skills_menu",
       "metadata": {
@@ -4295,7 +4295,7 @@
     {
       "name": "MilestonesMenu",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": true,
       "registry_name": "milestones_menu",
       "metadata": {
@@ -4726,7 +4726,7 @@
     {
       "name": "IllfangRngDropsMenu",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": true,
       "registry_name": "illfang_rng_drops_menu",
       "metadata": {
@@ -8751,7 +8751,7 @@
     {
       "name": "ForgerReforge",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": true,
       "registry_name": "forger_reforge",
       "metadata": {
@@ -8765,7 +8765,7 @@
     {
       "name": "ForgerRunes",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": true,
       "registry_name": "forger_runes",
       "metadata": {
@@ -8966,7 +8966,7 @@
     {
       "name": "ForgerEnchants",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": true,
       "registry_name": "forger_enchants",
       "metadata": {
@@ -8980,7 +8980,7 @@
     {
       "name": "ForgerEnchantsApply",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": true,
       "registry_name": "forger_enchants_apply",
       "metadata": {
@@ -9122,7 +9122,7 @@
     {
       "name": "CombatSkillRewardGUI",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": true,
       "registry_name": "combat_skill_reward_gui",
       "metadata": {
@@ -9149,7 +9149,7 @@
     {
       "name": "MiningSkillRewardGUI",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": true,
       "registry_name": "mining_skill_reward_gui",
       "metadata": {
@@ -9163,7 +9163,7 @@
     {
       "name": "MagicSkillRewardGUI",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": true,
       "registry_name": "magic_skill_reward_gui",
       "metadata": {
@@ -9177,7 +9177,7 @@
     {
       "name": "CookingSkillRewardGUI",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": true,
       "registry_name": "cooking_skill_reward_gui",
       "metadata": {
@@ -9204,7 +9204,7 @@
     {
       "name": "ReaperMilestoneRewardGUI",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": true,
       "registry_name": "reaper_milestone_reward_gui",
       "metadata": {
@@ -9218,7 +9218,7 @@
     {
       "name": "DwarfMilestoneRewardGUI",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": true,
       "registry_name": "dwarf_milestone_reward_gui",
       "metadata": {
@@ -9232,7 +9232,7 @@
     {
       "name": "RngMeter",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": true,
       "registry_name": "rng_meter",
       "metadata": {
@@ -9311,7 +9311,7 @@
     {
       "name": "ForgerGui",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": true,
       "registry_name": "forger_gui",
       "metadata": {
@@ -9380,7 +9380,7 @@
     {
       "name": "MerchantGUI",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": true,
       "registry_name": "merchant_gui",
       "metadata": {

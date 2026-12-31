@@ -96,12 +96,6 @@ public class SkillsMenuMenu extends ToaAbstractContainerRemovable implements Sup
 				public boolean mayPlace(ItemStack stack) {
 					return false;
 				}
-
-				@Override
-				public void onTake(Player entity, ItemStack stack) {
-					super.onTake(entity, stack);
-					slotChanged(slot, 1, 0);
-				}
 			}));
 		}
 		
@@ -114,12 +108,6 @@ public class SkillsMenuMenu extends ToaAbstractContainerRemovable implements Sup
 				public boolean mayPlace(ItemStack stack) {
 					return false;
 				}
-
-				@Override
-				public void onTake(Player entity, ItemStack stack) {
-					super.onTake(entity, stack);
-					slotChanged(slot, 1, 0);
-				}
 			}));
 		}
 
@@ -129,12 +117,6 @@ public class SkillsMenuMenu extends ToaAbstractContainerRemovable implements Sup
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return false;
-			}
-
-			@Override
-			public void onTake(Player entity, ItemStack stack) {
-				super.onTake(entity, stack);
-				slotChanged(slot, 1, 0);
 			}
 		}));
 
@@ -235,10 +217,11 @@ public class SkillsMenuMenu extends ToaAbstractContainerRemovable implements Sup
 		return flag;
 	}
 
-	private void slotChanged(int slotid, int ctype, int meta) {
+	@Override
+	protected void handleClick(int slotid, boolean leftClick) {
 		if (world.isClientSide())
 			return;
-		clearIllegalVItems(entity);
+		//clearIllegalVItems(entity);
 
 		BlockPos _bpos = BlockPos.containing(x, y, z);
 		MenuProvider menu = null;
@@ -269,7 +252,7 @@ public class SkillsMenuMenu extends ToaAbstractContainerRemovable implements Sup
 		}
 
 		//temp for now since cooking skill isn't there yet
-		refreshVisualItems();
+		//refreshVisualItems();
 	}
 
 	private void refreshVisualItems() {

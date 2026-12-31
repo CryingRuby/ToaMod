@@ -85,12 +85,6 @@ public abstract class BossRngDropGUI extends ToaAbstractContainerRemovable {
 				return false;
 			}
 
-			@Override
-			public void onTake(Player entity, ItemStack stack) {
-				super.onTake(entity, stack);
-				slotChanged(slot);
-			}
-
 		}));
 		//player slots
 		for (int si = 0; si < 3; ++si)
@@ -110,9 +104,12 @@ public abstract class BossRngDropGUI extends ToaAbstractContainerRemovable {
 		//important if slotsInRow doesn't have a middle Slot (is even)
 		int rightSlotShift = -1;
 
+		System.out.println("newRow");
+
 		if (slotsInRow % 2 == 1) {
 			rightSlotShift = 0;
 			final int slotIndex = startSlotIndex + slotsPerSide;
+			System.out.println("middleslot id: "+slotIndex);
 			this.customSlots.put(slotIndex, this.addSlot(new SlotItemHandler(internal, slotIndex, middleX, upperY) {
 				private final int slot = slotIndex;
 
@@ -121,17 +118,13 @@ public abstract class BossRngDropGUI extends ToaAbstractContainerRemovable {
 					return false;
 				}
 
-				@Override
-				public void onTake(Player entity, ItemStack stack) {
-					super.onTake(entity, stack);
-					slotChanged(slot);
-				}
 			}));
 		}
 		for (int i = 1; i <= slotsPerSide; i++) {
 			final int leftSlot = startSlotIndex + slotsPerSide - i;
 			final int rightSlot = startSlotIndex + slotsPerSide + i - rightSlotShift;
 			System.out.println("placing slots at X[" + (middleX - 18 * i) + " | " + (middleX + 18 * i) + "] with ids=[" + leftSlot + " | " + rightSlot + "]");
+			System.out.println("slotleft: "+leftSlot+" | rightSlot: "+rightSlot);
 			this.customSlots.put(leftSlot, this.addSlot(new SlotItemHandler(internal, leftSlot, middleX - 18 * i, upperY) {
 				private final int slot = leftSlot;
 
@@ -140,11 +133,6 @@ public abstract class BossRngDropGUI extends ToaAbstractContainerRemovable {
 					return false;
 				}
 
-				@Override
-				public void onTake(Player entity, ItemStack stack) {
-					super.onTake(entity, stack);
-					slotChanged(slot);
-				}
 			}));
 			this.customSlots.put(rightSlot, this.addSlot(new SlotItemHandler(internal, rightSlot, middleX + 18 * i, upperY) {
 				private final int slot = rightSlot;
@@ -154,19 +142,16 @@ public abstract class BossRngDropGUI extends ToaAbstractContainerRemovable {
 					return false;
 				}
 
-				@Override
-				public void onTake(Player entity, ItemStack stack) {
-					super.onTake(entity, stack);
-					slotChanged(slot);
-				}
 			}));
 		}
 	}
 
-	private void slotChanged(int slot) {
+	@Override
+	protected void handleClick(int slot, boolean leftClick) {
 		if (world.isClientSide())
 			return;
-		clearIllegalVItems(entity);
+
+		System.out.println("handleClick at slot="+slot+" | leftClick? "+leftClick);
 		//select item
 		if (slot == slotCount - 1) {
 			BlockPos _bpos = BlockPos.containing(x, y, z);

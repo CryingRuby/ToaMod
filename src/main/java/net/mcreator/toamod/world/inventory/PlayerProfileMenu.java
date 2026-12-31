@@ -101,12 +101,6 @@ public class PlayerProfileMenu extends ToaAbstractContainerRemovable implements 
 				public boolean mayPlace(ItemStack stack) {
 					return false;
 				}
-
-				@Override
-				public void onTake(Player entity, ItemStack stack) {
-					super.onTake(entity, stack);
-					slotChanged(slot, 1, 0);
-				}
 			}));
 		}
 		for (int si = 0; si < 3; ++si)
@@ -206,11 +200,12 @@ public class PlayerProfileMenu extends ToaAbstractContainerRemovable implements 
 		return flag;
 	}
 
-	private void slotChanged(int slotid, int ctype, int meta) {
+	@Override
+	protected void handleClick(int slotid, boolean leftClick) {
 		if(world.isClientSide())
 			return;
 
-		clearIllegalVItems(entity);
+		//clearIllegalVItems(entity);
 
 		BlockPos _bpos = BlockPos.containing(x, y, z);
 		MenuProvider menu = null;
