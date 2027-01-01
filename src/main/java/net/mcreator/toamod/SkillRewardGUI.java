@@ -315,10 +315,8 @@ public abstract class SkillRewardGUI extends ToaAbstractContainerRemovable {
 
 	@Override
 	protected void handleClick(int slotid, boolean leftClick) {
-		if (world.isClientSide() || slotid != this.nonVItemSlot)
+		if (world.isClientSide() || (slotid != this.nonVItemSlot && slotid != this.slotCount - 1))
 			return;
-
-		//clearIllegalVItems(entity);
 
 		System.out.println("going Back -> open SkillsMenu");
 		BlockPos _bpos = BlockPos.containing(x, y, z);

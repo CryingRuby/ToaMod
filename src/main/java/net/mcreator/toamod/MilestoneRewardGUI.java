@@ -284,10 +284,8 @@ public abstract class MilestoneRewardGUI extends ToaAbstractContainerRemovable {
 
 	@Override
 	protected void handleClick(int slot, boolean leftClick) {
-		if (world.isClientSide() || slot != this.nonVItemSlot)
+		if (world.isClientSide() || (slot != this.nonVItemSlot && slot != this.slotCount-1))
 			return;
-
-		clearIllegalVItems(entity);
 		
 		System.out.println("going Back -> open MilestonesMenu");
 		BlockPos _bpos = BlockPos.containing(x, y, z);
